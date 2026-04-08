@@ -1,0 +1,56 @@
+{
+  "search-input": {
+    "slots": {
+      "border-radius": {
+        "value": "{border-radius.rounded-full}",
+        "type": "borderRadius"
+      },
+      "search-icon": {
+        "color": {
+          "value": "{palettes.slate-blue.300}",
+          "type": "color"
+        },
+        "density": {
+          "value": "default",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "search",
+          "type": "other"
+        }
+      },
+      "clear-icon": {
+        "color": {
+          "value": "{palettes.slate-blue.650}",
+          "type": "color"
+        }
+      },
+      "clear-button": {
+        "density": {
+          "value": "default",
+          "type": "other"
+        },
+        "size": {
+          "value": "24dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "close",
+          "type": "other"
+        }
+      },
+      "padding-right": {
+        "value": "{padding.p-3}",
+        "type": "spacing"
+      },
+      "padding-left": {
+        "value": "{padding.p-4}",
+        "type": "spacing"
+      }
+    }
+  }
+}

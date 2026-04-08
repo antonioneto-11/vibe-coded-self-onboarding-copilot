@@ -1,0 +1,15 @@
+.catalyst-app {
+  --table-body-cell-title-slots-icon-size: 16dp;
+  --table-body-cell-title-slots-icon-density: compact;
+  --table-body-cell-title-slots-icon-on-surface: var(--palettes-brand-color-400);
+  --table-body-cell-title-slots-subtitle-font-weight: var(--font-weight-normal);
+  --table-body-cell-title-slots-title-font-weight: var(--font-weight-medium);
+  --table-body-cell-title-variants-density-default-base-gap-y: var(--spacing-1);
+  --table-body-cell-title-variants-density-default-base-gap-x: var(--spacing-0);
+  --table-body-cell-title-slots-subtitle-typography: var(--font-size-text-xs);
+  --table-body-cell-title-slots-subtitle-on-surface: var(--on-surface-highlight-medium);
+  --table-body-cell-title-slots-title-typography: var(--font-size-text-sm);
+  --table-body-cell-title-slots-title-on-surface: var(--on-surface-default);
+  --table-body-cell-title-variants-density-default-base-py: var(--padding-py-4);
+  --table-body-cell-title-variants-density-default-base-px: var(--padding-px-4);
+}

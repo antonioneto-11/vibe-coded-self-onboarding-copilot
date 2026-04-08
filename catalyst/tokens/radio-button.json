@@ -1,0 +1,296 @@
+{
+  "radio-button": {
+    "slots": {
+      "box": {
+        "bg-color": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "outline-color": {
+          "value": "{palettes.slate-blue.150}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-full}",
+          "type": "borderRadius"
+        },
+        "width": {
+          "value": "{spacing.5}",
+          "type": "sizing"
+        },
+        "height": {
+          "value": "{spacing.5}",
+          "type": "sizing"
+        },
+        "outline-width": {
+          "value": "{border-width.border}",
+          "type": "borderWidth"
+        },
+        "outline-offset": {
+          "value": "-1px",
+          "type": "borderWidth"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fixed",
+          "type": "other"
+        }
+      },
+      "base": {
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "label": {
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "color": {
+          "value": "{palettes.slate-blue.600}",
+          "type": "color"
+        }
+      },
+      "icon": {
+        "color": {
+          "value": "{palettes.brand-color.0}",
+          "type": "color"
+        },
+        "density": {
+          "value": "default",
+          "type": "other"
+        },
+        "size": {
+          "value": "10dp",
+          "type": "other"
+        },
+        "display": {
+          "value": "none",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "has-value": {
+        "true": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.brand-color.400}",
+              "type": "color"
+            },
+            "outline-color": {
+              "value": "{palettes.brand-color.450}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "state": {
+        "hover": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.brand-color.25}",
+              "type": "color"
+            }
+          }
+        },
+        "active": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.brand-color.50}",
+              "type": "color"
+            }
+          }
+        },
+        "focus": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.brand-color.25}",
+              "type": "color"
+            },
+            "outline-color": {
+              "value": "{palettes.brand-color.250}",
+              "type": "color"
+            },
+            "outline-width": {
+              "value": "{border-width.border-2}",
+              "type": "borderWidth"
+            },
+            "outline-offset": {
+              "value": "-2px",
+              "type": "borderWidth"
+            }
+          }
+        },
+        "invalid": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.error.25}",
+              "type": "color"
+            },
+            "outline-color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          }
+        },
+        "invalid-hover": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.error.50}",
+              "type": "color"
+            }
+          }
+        },
+        "invalid-active": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.error.75}",
+              "type": "color"
+            }
+          }
+        },
+        "invalid-focus": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.error.50}",
+              "type": "color"
+            },
+            "outline-color": {
+              "value": "{palettes.error.250}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "disabled": {
+        "true": {
+          "box": {
+            "bg-color": {
+              "value": "{palettes.slate-blue.50}",
+              "type": "color"
+            },
+            "outline-color": {
+              "value": "{palettes.slate-blue.100}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.slate-blue.300}",
+              "type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "value": "{palettes.slate-blue.500}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "checked": {
+        "true": {
+          "icon": {
+            "glyph": {
+              "value": "circle",
+              "type": "other"
+            },
+            "display": {
+              "value": "block",
+              "type": "other"
+            }
+          }
+        }
+      }
+    },
+    "compound-variants": {
+      "has-value-true-and-state-hover": {
+        "box": {
+          "bg-color": {
+            "value": "{palettes.brand-color.450}",
+            "type": "color"
+          }
+        }
+      },
+      "has-value-true-and-state-active": {
+        "box": {
+          "bg-color": {
+            "value": "{palettes.brand-color.500}",
+            "type": "color"
+          }
+        }
+      },
+      "has-value-true-and-state-focus": {
+        "box": {
+          "bg-color": {
+            "value": "{palettes.brand-color.450}",
+            "type": "color"
+          },
+          "outline-color": {
+            "value": "{palettes.brand-color.250}",
+            "type": "color"
+          }
+        }
+      },
+      "has-value-true-and-state-invalid": {
+        "box": {
+          "bg-color": {
+            "value": "{palettes.error.500}",
+            "type": "color"
+          }
+        }
+      },
+      "has-value-true-and-state-invalid-hover": {
+        "box": {
+          "bg-color": {
+            "value": "{palettes.error.525}",
+            "type": "color"
+          }
+        }
+      },
+      "has-value-true-and-state-invalid-active": {
+        "box": {
+          "bg-color": {
+            "value": "{palettes.error.550}",
+            "type": "color"
+          }
+        }
+      },
+      "has-value-true-and-state-invalid-focus": {
+        "box": {
+          "bg-color": {
+            "value": "{palettes.error.525}",
+            "type": "color"
+          }
+        }
+      }
+    }
+  }
+}

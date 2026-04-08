@@ -1,0 +1,32 @@
+{
+  "launch-checklist": {
+    "slots": {
+      "base": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-0}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.1-5}",
+          "type": "spacing"
+        }
+      }
+    }
+  }
+}

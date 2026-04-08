@@ -1,0 +1,18 @@
+{
+  "app-background": {
+    "base": {
+      "surface": {
+        "value": "{palettes.info.25}",
+        "type": "color"
+      },
+      "width": {
+        "value": "100%",
+        "type": "sizing"
+      },
+      "height": {
+        "value": "100%",
+        "type": "sizing"
+      }
+    }
+  }
+}

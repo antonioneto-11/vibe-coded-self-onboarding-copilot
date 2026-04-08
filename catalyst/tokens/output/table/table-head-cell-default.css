@@ -1,0 +1,16 @@
+.catalyst-app {
+  --table-head-cell-default-variants-sort-descending-icon-glyph: arrow_downward_alt;
+  --table-head-cell-default-variants-sort-ascending-icon-glyph: arrow_upward_alt;
+  --table-head-cell-default-slots-icon-size: 20dp;
+  --table-head-cell-default-slots-icon-density: compact;
+  --table-head-cell-default-variants-state-active-base-bg-color: var(--palettes-info-75);
+  --table-head-cell-default-variants-state-hover-icon-color: var(--palettes-slate-blue-300);
+  --table-head-cell-default-variants-state-hover-base-bg-color: var(--palettes-info-50);
+  --table-head-cell-default-slots-data-color: var(--palettes-slate-blue-525);
+  --table-head-cell-default-slots-data-font-weight: var(--font-weight-semibold);
+  --table-head-cell-default-slots-base-bg-color: var(--palettes-info-25);
+  --table-head-cell-default-slots-base-item-spacing: var(--spacing-2);
+  --table-head-cell-default-slots-data-typography: var(--font-size-text-xs);
+  --table-head-cell-default-slots-base-py: var(--padding-py-4);
+  --table-head-cell-default-slots-base-px: var(--padding-px-4);
+}

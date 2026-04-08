@@ -1,0 +1,99 @@
+{
+  "horizontal-bar": {
+    "slots": {
+      "bar-container": {
+        "default": {
+          "value": "{palettes.neutral.50}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.neutral.75}",
+          "type": "color"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "label": {
+        "color": {
+          "value": "{palettes.neutral.400}",
+          "type": "color",
+          "description": "This can be used as the default color if no color is chosen"
+        },
+        "hover": {
+          "value": "{palettes.neutral.500}",
+          "type": "color",
+          "description": "This can be used as the default color if no color is chosen"
+        }
+      },
+      "bar": {
+        "width": {
+          "value": "140",
+          "type": "sizing",
+          "description": "(this probably shouldnt exist as a token because it should be bound to the value prop)"
+        },
+        "height": {
+          "value": "{spacing.3-5}",
+          "type": "sizing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fixed",
+          "type": "other"
+        }
+      },
+      "label-container": {
+        "px": {
+          "value": "{padding.px-2}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-0}",
+          "type": "spacing"
+        }
+      },
+      "base": {
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    },
+    "base": {
+      "border-radius": {
+        "value": "{border-radius.rounded-full}",
+        "type": "borderRadius"
+      },
+      "scale": {
+        "value": "280",
+        "type": "sizing",
+        "description": "(this may not be needed)"
+      },
+      "bar-value": {
+        "value": "140",
+        "type": "sizing",
+        "description": "(this may not be needed)"
+      }
+    }
+  }
+}

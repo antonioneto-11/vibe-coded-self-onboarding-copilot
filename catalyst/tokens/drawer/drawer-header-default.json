@@ -1,0 +1,100 @@
+{
+  "drawer-header-default": {
+    "slots": {
+      "base": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h-hug": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        }
+      },
+      "divider": {
+        "height": {
+          "value": "{spacing.px}",
+          "type": "sizing"
+        },
+        "bg-color": {
+          "value": "{palettes.neutral.100}",
+          "type": "color"
+        }
+      },
+      "header-content": {
+        "pl": {
+          "value": "{padding.pl-6}",
+          "type": "spacing"
+        },
+        "pr": {
+          "value": "{padding.pr-3}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-3}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "title": {
+        "color": {
+          "value": "{palettes.slate-blue.575}",
+          "type": "color"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        },
+        "typography": {
+          "value": "{font-size.text-base}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      },
+      "close-button": {
+        "style": {
+          "value": "standard",
+          "type": "other"
+        },
+        "size": {
+          "value": "lg",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "close",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

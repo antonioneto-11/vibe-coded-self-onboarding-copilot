@@ -1,0 +1,66 @@
+{
+  "menu": {
+    "slots": {
+      "base": {
+        "border-radius": {
+          "value": "{border-radius.rounded-xl}",
+          "type": "borderRadius"
+        },
+        "box-shadow": {
+          "value": "{box-shadow.shadow-md}",
+          "type": "boxShadow"
+        },
+        "py": {
+          "value": "{padding.py-1}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "offset": {
+          "value": "{spacing.1}",
+          "type": "spacing"
+        }
+      }
+    },
+    "variants": {
+      "style": {
+        "default": {
+          "base": {
+            "value": "{surface-container.default}",
+            "type": "color"
+          }
+        },
+        "company-dropdown": {
+          "base": {
+            "value": "{palettes.info.50}",
+            "type": "color"
+          },
+          "px": {
+            "value": "{padding.px-1}",
+            "type": "spacing"
+          }
+        },
+        "action-dropdown": {
+          "px": {
+            "value": "{padding.px-1}",
+            "type": "spacing"
+          },
+          "base": {
+            "value": "{palettes.brand-color.425}",
+            "type": "color"
+          }
+        }
+      }
+    }
+  }
+}

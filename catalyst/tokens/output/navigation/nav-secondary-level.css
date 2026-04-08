@@ -1,0 +1,22 @@
+.catalyst-app {
+  --nav-secondary-level-variants-collapse-true-footer-display: none;
+  --nav-secondary-level-variants-collapse-true-header-position: absolute;
+  --nav-secondary-level-variants-collapse-true-sidebar-display: none;
+  --nav-secondary-level-slots-title-wrapper-resizing-h: resizing-h-fixed;
+  --nav-secondary-level-slots-title-wrapper-resizing-w: resizing-w-fill;
+  --nav-secondary-level-slots-title-type-position: absolute;
+  --nav-secondary-level-slots-base-resizing-h: resizing-h-fill;
+  --nav-secondary-level-slots-base-resizing-w: resizing-w-hug;
+  --nav-secondary-level-slots-base-layout: layout-col;
+  --nav-secondary-level-slots-footer-resizing-h: resizing-h-hug;
+  --nav-secondary-level-slots-footer-resizing-w: resizing-w-fill;
+  --nav-secondary-level-slots-header-resizing-h: resizing-h-hug;
+  --nav-secondary-level-slots-header-resizing-w: resizing-w-fill;
+  --nav-secondary-level-slots-title-wrapper-height: var(--spacing-9);
+  --nav-secondary-level-slots-header-default-min-height: var(--spacing-9); /** this token is for the rails version of the layout to handle when the page refreshes that the space is reserved when its first loading. */
+  --nav-secondary-level-slots-footer-pb: var(--padding-pb-6);
+  --nav-secondary-level-slots-footer-pt: var(--padding-pt-4);
+  --nav-secondary-level-slots-footer-px: var(--padding-px-4);
+  --nav-secondary-level-slots-header-py: var(--padding-py-6);
+  --nav-secondary-level-slots-header-px: var(--padding-px-4);
+}

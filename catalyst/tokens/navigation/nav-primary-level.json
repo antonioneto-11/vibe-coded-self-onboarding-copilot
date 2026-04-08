@@ -1,0 +1,106 @@
+{
+  "nav-primary-level": {
+    "slots": {
+      "header": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "pt": {
+          "value": "{padding.pt-6}",
+          "type": "spacing"
+        },
+        "pb": {
+          "value": "{padding.pb-4}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.6}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "footer": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-4}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.6}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "base": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "collapse": {
+        "true": {
+          "footer": {
+            "px": {
+              "value": "{padding.px-2}",
+              "type": "spacing"
+            }
+          },
+          "header": {
+            "px": {
+              "value": "{padding.px-3}",
+              "type": "spacing"
+            }
+          }
+        }
+      },
+      "secondary-level": {
+        "true": {
+          "base": {
+            "surface": {
+              "default": {
+                "value": "{palettes.info.50}",
+                "type": "color"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

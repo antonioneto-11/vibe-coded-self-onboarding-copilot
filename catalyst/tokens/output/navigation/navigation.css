@@ -1,0 +1,9 @@
+.catalyst-app {
+  --navigation-slots-base-default-min-width: 17.875rem; /** This is the default min-width for the nav when it loads off of a page refresh. */
+  --navigation-slots-base-resizing-h: resizing-h-fill;
+  --navigation-slots-base-resizing-w: resizing-w-hug;
+  --navigation-slots-base-layout: layout-row;
+  --navigation-variants-secondary-level-false-display: none;
+  --navigation-variants-secondary-level-true-base-default-min-width: 22rem; /** This is the default min-width of a nav on refresh when its supposed to be displaying a secondary nav */
+  --navigation-variants-secondary-level-true-display: block;
+}

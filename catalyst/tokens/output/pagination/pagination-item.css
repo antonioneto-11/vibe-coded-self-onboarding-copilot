@@ -1,0 +1,30 @@
+.catalyst-app {
+  --pagination-item-variants-sequence-last-item-icon-glyph: chevron_right;
+  --pagination-item-variants-sequence-first-item-icon-glyph: chevron_left;
+  --pagination-item-slots-icon-size: 24dp;
+  --pagination-item-slots-icon-density: compact;
+  --pagination-item-slots-base-resizing-h: resizing-h-fixed;
+  --pagination-item-slots-base-resizing-w: resizing-w-hug;
+  --pagination-item-variants-sequence-last-item-base-border-radius-r: var(--border-radius-rounded-full);
+  --pagination-item-variants-sequence-first-item-base-border-radius-l: var(--border-radius-rounded-full);
+  --pagination-item-variants-state-focus-base-bg-color: var(--palettes-neutral-50);
+  --pagination-item-variants-state-active-base-bg-color: var(--palettes-neutral-50);
+  --pagination-item-variants-state-hover-base-bg-color: var(--palettes-neutral-25);
+  --pagination-item-variants-state-disabled-base-bg-color: var(--palettes-neutral-0);
+  --pagination-item-variants-state-disabled-icon-color: var(--palettes-slate-blue-300);
+  --pagination-item-slots-border-color: var(--palettes-slate-blue-75);
+  --pagination-item-slots-icon-color-default: var(--palettes-slate-blue-700);
+  --pagination-item-slots-label-font-weight: var(--font-weight-medium);
+  --pagination-item-slots-label-color: var(--palettes-slate-blue-700);
+  --pagination-item-slots-base-bg-color: var(--palettes-neutral-0);
+  --pagination-item-slots-base-height: var(--spacing-9);
+  --pagination-item-variants-sequence-last-item-pl: var(--padding-pl-2);
+  --pagination-item-variants-sequence-last-item-border-r: var(--border-width-border);
+  --pagination-item-variants-sequence-first-item-pr: var(--padding-pr-2);
+  --pagination-item-variants-sequence-first-item-border-l: var(--border-width-border);
+  --pagination-item-slots-label-typography: var(--font-size-text-sm);
+  --pagination-item-slots-base-border-y: var(--border-width-border);
+  --pagination-item-slots-base-border-x: var(--border-width-border-0);
+  --pagination-item-slots-base-border-radius: var(--border-radius-rounded-none);
+  --pagination-item-slots-base-px: var(--padding-p-3);
+}

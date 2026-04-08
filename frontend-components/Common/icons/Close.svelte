@@ -1,0 +1,18 @@
+<svg
+  width="10"
+  height="12"
+  viewBox="2 0 10 12"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g id="x-close">
+    <path
+      id="Icon"
+      d="M9 3L3 9M3 3L9 9"
+      stroke="#667085"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>

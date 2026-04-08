@@ -1,0 +1,74 @@
+{
+  "nav-title-default": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-1-5}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "label": {
+        "color": {
+          "value": "{palettes.slate-blue.575}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-base}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      },
+      "icon": {
+        "color": {
+          "value": "{palettes.slate-blue.300}",
+          "type": "color"
+        },
+        "size": {
+          "value": "24dp",
+          "type": "other"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        }
+      },
+      "badge": {
+        "semantic": {
+          "value": "brand",
+          "type": "other"
+        },
+        "size": {
+          "value": "xs",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

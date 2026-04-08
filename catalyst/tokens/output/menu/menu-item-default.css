@@ -1,0 +1,25 @@
+.catalyst-app {
+  --menu-item-default-slots-trailing-icon-size: 20dp;
+  --menu-item-default-slots-trailing-icon-density: compact;
+  --menu-item-default-slots-leading-icon-size: 20dp;
+  --menu-item-default-slots-leading-icon-density: compact;
+  --menu-item-default-slots-label-text-overflow: truncate;
+  --menu-item-default-slots-label-resizing-h: resizing-h-hug;
+  --menu-item-default-slots-label-resizing-w: resizing-w-fill;
+  --menu-item-default-slots-base-text-overflow: truncate;
+  --menu-item-default-slots-base-resizing-h: resizing-h-hug;
+  --menu-item-default-slots-base-resizing-w: resizing-w-fixed;
+  --menu-item-default-slots-base-layout: layout-row;
+  --menu-item-default-slots-label-font-weight: var(--font-weight-normal);
+  --menu-item-default-slots-base-width: var(--spacing-56);
+  --menu-item-default-slots-base-item-spacing: var(--spacing-2);
+  --menu-item-default-slots-trailing-icon-color: var(--on-surface-highlight-low);
+  --menu-item-default-slots-leading-icon-color: var(--on-surface-highlight-low);
+  --menu-item-default-slots-label-typography: var(--font-size-text-sm);
+  --menu-item-default-slots-label-color: var(--on-surface-default);
+  --menu-item-default-slots-base-active: var(--surface-container-tint-medium);
+  --menu-item-default-slots-base-hover: var(--surface-container-tint-low);
+  --menu-item-default-slots-base-default: var(--surface-container-default);
+  --menu-item-default-slots-base-py: var(--padding-py-2);
+  --menu-item-default-slots-base-px: var(--padding-px-4);
+}

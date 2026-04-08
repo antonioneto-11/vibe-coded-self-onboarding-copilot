@@ -1,0 +1,15 @@
+export const badgeInputVariantInputValueInputSlotPx = "1rem";
+export const badgeInputVariantInputValueInputSlotPy = "0.5rem";
+export const badgeInputVariantInputValueSufixSlotPx = "0.5rem";
+export const badgeInputVariantInputValueSufixSlotPy = "0.375rem";
+export const badgeInputSlotsPx = "0px";
+export const badgeInputSlotsPy = "0px";
+export const badgeInputSlotsBaseItemSpacing = "0px";
+export const badgeInputSlotsClearIconDensity = "default";
+export const badgeInputSlotsClearIconSize = "28dp";
+export const badgeInputSlotsClearIconGlyph = "close";
+export const badgeInputSlotsInputSlotResizingW = "resizing-w-fill";
+export const badgeInputSlotsInputSlotResizingH = "resizing-h-hug";
+export const badgeInputSlotsInputSlotLayout = "layout-wrap";
+export const badgeInputSlotsSufixSlotResizingW = "resizing-w-hug";
+export const badgeInputSlotsSufixSlotResizingH = "resizing-h-fill";

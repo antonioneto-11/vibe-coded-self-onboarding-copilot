@@ -1,0 +1,19 @@
+.catalyst-app {
+  --section-variants-has-sub-steps-false: #ffffff00;
+  --section-slots-step-wrapper-resizing-h: resizing-h-hug;
+  --section-slots-step-wrapper-resizing-w: resizing-w-fill;
+  --section-slots-base-border-color: #ffffff00;
+  --section-slots-base-resizing-h: resizing-h-hug;
+  --section-slots-base-resizing-w: resizing-w-hug;
+  --section-slots-base-layout: layout-col;
+  --section-variants-has-sub-steps-true: var(--palettes-info-75);
+  --section-slots-step-wrapper-item-spacing: var(--spacing-0);
+  --section-slots-base-item-spacing: var(--spacing-0);
+  --section-slots-step-wrapper-pb: var(--padding-py-2);
+  --section-slots-step-wrapper-pt: var(--padding-pt-0);
+  --section-slots-step-wrapper-px: var(--padding-px-2);
+  --section-slots-base-py: var(--padding-py-0-5);
+  --section-slots-base-px: var(--padding-px-0-5);
+  --section-slots-base-border-radius: var(--border-radius-rounded-3xl);
+  --section-slots-base-outline-width: var(--border-width-border-2);
+}

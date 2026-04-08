@@ -1,0 +1,16 @@
+.catalyst-app {
+  --avatar-slots-base-resizing-h: resizing-h-fill;
+  --avatar-slots-base-resizing-w: resizing-w-fixed;
+  --avatar-variants-size-xl-base-height: var(--spacing-16); /** follows default flowbite component size */
+  --avatar-variants-size-xl-base-width: var(--spacing-16);
+  --avatar-variants-size-lg-base-height: var(--spacing-12); /** follows default flowbite component size */
+  --avatar-variants-size-lg-base-width: var(--spacing-12);
+  --avatar-variants-size-md-base-height: var(--spacing-10);
+  --avatar-variants-size-md-base-width: var(--spacing-10);
+  --avatar-variants-size-xs-base-height: var(--spacing-8);
+  --avatar-variants-size-xs-base-width: var(--spacing-8);
+  --avatar-variants-size-sm-base-height: var(--spacing-9);
+  --avatar-variants-size-sm-base-width: var(--spacing-9);
+  --avatar-variants-style-rounded-true-border-radius: var(--border-radius-rounded-full);
+  --avatar-variants-style-rounded-false-border-radius: var(--border-radius-rounded-lg);
+}

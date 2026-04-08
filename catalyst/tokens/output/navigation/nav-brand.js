@@ -1,0 +1,10 @@
+export const navBrandVariantsCollapseTrueBaseWidth = "2.25rem";
+export const navBrandVariantsCollapseTrueBaseResizingW = "resizing-w-fixed";
+export const navBrandVariantsCollapseTrueBasePx = "0px";
+export const navBrandSlotsBaseHeight = "2.25rem";
+export const navBrandSlotsBasePx = "0.5rem";
+export const navBrandSlotsBaseResizingW = "resizing-w-hug";
+export const navBrandSlotsBaseResizingH = "resizing-w-fixed";
+export const navBrandSlotLogomarkColor1 = "#60728e";
+export const navBrandSlotLogomarkColor2 = "#1e9a90";
+export const navBrandSlotLogotypeColor1 = "#60728e";

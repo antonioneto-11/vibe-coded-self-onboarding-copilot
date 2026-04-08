@@ -1,0 +1,170 @@
+{
+  "toggle": {
+    "variants": {
+      "state": {
+        "hover": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.25}",
+              "type": "color"
+            }
+          }
+        },
+        "active": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.50}",
+              "type": "color"
+            }
+          }
+        },
+        "focus": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.50}",
+              "type": "color"
+            }
+          }
+        },
+        "selected": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.400}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.brand-color.0}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "sequence": {
+        "first-item": {
+          "border-l": {
+            "value": "{border-width.border}",
+            "type": "borderWidth"
+          },
+          "base": {
+            "border-radius-l": {
+              "value": "{border-radius.rounded-full}",
+              "type": "borderRadius"
+            }
+          }
+        },
+        "last-item": {
+          "border-r": {
+            "value": "{border-width.border}",
+            "type": "borderWidth"
+          },
+          "base": {
+            "border-radius-r": {
+              "value": "{border-radius.rounded-full}",
+              "type": "borderRadius"
+            }
+          }
+        }
+      },
+      "size": {
+        "32dp": {
+          "base": {
+            "px": {
+              "value": "{padding.px-4}",
+              "type": "spacing"
+            },
+            "height": {
+              "value": "{spacing.8}",
+              "type": "sizing"
+            }
+          },
+          "label": {
+            "typography": {
+              "value": "{font-size.text-xs}",
+              "type": "typography"
+            }
+          }
+        },
+        "40dp": {
+          "base": {
+            "px": {
+              "value": "{padding.px-5}",
+              "type": "spacing"
+            },
+            "height": {
+              "value": "{spacing.10}",
+              "type": "sizing"
+            }
+          },
+          "label": {
+            "typography": {
+              "value": "{font-size.text-sm}",
+              "type": "typography"
+            }
+          }
+        },
+        "56dp": {
+          "base": {
+            "px": {
+              "value": "{padding.px-6}",
+              "type": "spacing"
+            },
+            "height": {
+              "value": "{spacing.14}",
+              "type": "sizing"
+            }
+          },
+          "label": {
+            "typography": {
+              "value": "{font-size.text-lg}",
+              "type": "typography"
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "base": {
+        "bg-color": {
+          "value": "{palettes.brand-color.0}",
+          "type": "color"
+        },
+        "outline-color": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "border-x": {
+          "value": "{border-width.border-0}",
+          "type": "borderWidth"
+        },
+        "border-y": {
+          "value": "{border-width.border}",
+          "type": "borderWidth"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-none}",
+          "type": "borderRadius"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fixed",
+          "type": "other"
+        }
+      },
+      "label": {
+        "color": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        }
+      }
+    }
+  }
+}

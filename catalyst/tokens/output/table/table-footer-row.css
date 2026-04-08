@@ -1,0 +1,4 @@
+.catalyst-app {
+  --table-footer-row-slots-base-height: var(--spacing-14);
+  --table-footer-row-slots-base-bg-color: var(--palettes-info-25);
+}

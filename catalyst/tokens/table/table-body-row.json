@@ -1,0 +1,44 @@
+{
+  "table-body-row": {
+    "slots": {
+      "base": {
+        "bg-color": {
+          "value": "{palettes.brand-color.0}",
+          "type": "color"
+        }
+      },
+      "divider": {
+        "bg-color": {
+          "value": "{palettes.slate-blue.75}",
+          "type": "color"
+        }
+      }
+    },
+    "variants": {
+      "state": {
+        "hover": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.25}",
+              "type": "color"
+            }
+          }
+        },
+        "active": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.50}",
+              "type": "color"
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "border-width": {
+        "value": "{border-width.border}",
+        "type": "borderWidth"
+      }
+    }
+  }
+}

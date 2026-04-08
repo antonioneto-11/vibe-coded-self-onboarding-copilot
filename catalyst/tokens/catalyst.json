@@ -1,0 +1,189 @@
+{
+  "primary": {
+    "default": {
+      "value": "{palettes.brand-color.400}",
+      "type": "color"
+    },
+    "tint-low": {
+      "value": "{palettes.brand-color.450}",
+      "type": "color"
+    },
+    "tint-medium": {
+      "value": "{palettes.brand-color.500}",
+      "type": "color"
+    },
+    "tint-high": {
+      "value": "{palettes.brand-color.550}",
+      "type": "color"
+    },
+    "outline": {
+      "value": "{palettes.brand-color.250}",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{palettes.neutral.200}",
+      "type": "color"
+    }
+  },
+  "on-primary": {
+    "default": {
+      "value": "{palettes.brand-color.0}",
+      "type": "color"
+    },
+    "tint-low": {
+      "value": "{palettes.brand-color.25}",
+      "type": "color"
+    },
+    "tint-medium": {
+      "value": "{palettes.brand-color.50}",
+      "type": "color"
+    },
+    "tint-high": {
+      "value": "{palettes.brand-color.75}",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{palettes.neutral.400}",
+      "type": "color"
+    }
+  },
+  "primary-container": {
+    "default": {
+      "value": "{palettes.brand-color.75}",
+      "type": "color"
+    },
+    "tint-low": {
+      "value": "{palettes.brand-color.100}",
+      "type": "color"
+    },
+    "tint-medium": {
+      "value": "{palettes.brand-color.125}",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{palettes.neutral.50}",
+      "type": "color"
+    }
+  },
+  "border-width": {
+    "border-3": {
+      "value": "{spacing.1} /4*3",
+      "type": "borderWidth",
+      "description": "3px - This doesnt exist as an option in tailwind so its a custom value"
+    }
+  },
+  "on-primary-container": {
+    "default": {
+      "value": "{palettes.brand-color.600}",
+      "type": "color"
+    },
+    "tint-low": {
+      "value": "{palettes.brand-color.650}",
+      "type": "color"
+    },
+    "tint-medium": {
+      "value": "{palettes.brand-color.700}",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{palettes.neutral.200}",
+      "type": "color"
+    }
+  },
+  "surface": {
+    "default": {
+      "value": "{palettes.neutral.50}",
+      "type": "color"
+    },
+    "tint-low": {
+      "value": "{palettes.neutral.75}",
+      "type": "color"
+    },
+    "tint-medium": {
+      "value": "{palettes.neutral.100}",
+      "type": "color"
+    },
+    "tint-high": {
+      "value": "{palettes.neutral.125}",
+      "type": "color"
+    },
+    "outline": {
+      "value": "{palettes.neutral.500}",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{palettes.neutral.50}",
+      "type": "color"
+    }
+  },
+  "on-surface": {
+    "default": {
+      "value": "{palettes.neutral.675}",
+      "type": "color"
+    },
+    "tint-low": {
+      "value": "{palettes.neutral.700}",
+      "type": "color"
+    },
+    "tint-medium": {
+      "value": "{palettes.neutral.725}",
+      "type": "color"
+    },
+    "highlight-low": {
+      "value": "{palettes.neutral.550}",
+      "type": "color"
+    },
+    "highlight-medium": {
+      "value": "{palettes.neutral.450}",
+      "type": "color"
+    },
+    "disabled": {
+      "value": "{palettes.neutral.200}",
+      "type": "color"
+    }
+  },
+  "surface-container": {
+    "default": {
+      "value": "{palettes.neutral.0}",
+      "type": "color"
+    },
+    "tint-low": {
+      "value": "{palettes.neutral.50}",
+      "type": "color"
+    },
+    "tint-medium": {
+      "value": "{palettes.neutral.75}",
+      "type": "color"
+    },
+    "tint-high": {
+      "value": "{palettes.neutral.100}",
+      "type": "color"
+    },
+    "outline": {
+      "value": "{palettes.neutral.500}",
+      "type": "color"
+    }
+  },
+  "opacity": {
+    "opacity-none": {
+      "value": "{opacity.opacity-0}",
+      "type": "opacity"
+    },
+    "opacity-low": {
+      "value": "{opacity.opacity-8}",
+      "type": "opacity"
+    },
+    "opacity-medium": {
+      "value": "{opacity.opacity-12}",
+      "type": "opacity"
+    },
+    "opacity-high": {
+      "value": "{opacity.opacity-16}",
+      "type": "opacity"
+    },
+    "opacity-disabled": {
+      "value": "{opacity.opacity-24}",
+      "type": "opacity"
+    }
+  }
+}

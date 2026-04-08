@@ -1,0 +1,36 @@
+.catalyst-app {
+  --rocket-button-slots-connector-top-height: 1.375rem;
+  --rocket-button-slots-connector-top-top: -0.5rem;
+  --rocket-button-slots-connector-top-left: 1.563rem;
+  --rocket-button-slots-label-text-overlay: truncate;
+  --rocket-button-slots-label-resizing-w: resizing-w-fill;
+  --rocket-button-slots-leading-icon-glyph: rocket_launch;
+  --rocket-button-slots-leading-icon-size: 24dp;
+  --rocket-button-slots-leading-icon-density: compact;
+  --rocket-button-slots-container-text-overlay: truncate;
+  --rocket-button-slots-container-resizing-h: resizing-h-hug;
+  --rocket-button-slots-container-resizing-w: resizing-w-fixed;
+  --rocket-button-slots-container-width: 15.25rem;
+  --rocket-button-slots-base-bg-color-disabled: #FFFFFF00;
+  --rocket-button-slots-base-bg-color-default: #FFFFFF00;
+  --rocket-button-slots-base-resizing-h: resizing-h-hug;
+  --rocket-button-slots-base-resizing-w: resizing-w-hug;
+  --rocket-button-slots-base-layout: layout-row;
+  --rocket-button-slots-connector-top-width: var(--spacing-0-5);
+  --rocket-button-slots-connector-top-bg-color: var(--palettes-slate-blue-200);
+  --rocket-button-slots-label-font-weight: var(--font-weight-medium);
+  --rocket-button-slots-label-color-disabled: var(--palettes-slate-blue-200);
+  --rocket-button-slots-label-color-default: var(--palettes-slate-blue-500);
+  --rocket-button-slots-leading-icon-color-disabled: var(--palettes-slate-blue-100);
+  --rocket-button-slots-leading-icon-color-default: var(--palettes-brand-color-450);
+  --rocket-button-slots-container-border-radius: var(--border-radius-rounded-full);
+  --rocket-button-slots-base-bg-color-focus: var(--palettes-brand-color-75);
+  --rocket-button-slots-base-bg-color-active: var(--palettes-brand-color-75);
+  --rocket-button-slots-base-bg-color-hover: var(--palettes-brand-color-50);
+  --rocket-button-slots-label-typography: var(--font-size-text-sm);
+  --rocket-button-slots-container-item-spacing: var(--padding-py-2);
+  --rocket-button-slots-container-py: var(--padding-py-3-5);
+  --rocket-button-slots-container-px: var(--padding-px-4);
+  --rocket-button-slots-base-py: var(--padding-py-0-5);
+  --rocket-button-slots-base-px: var(--padding-px-0-5);
+}

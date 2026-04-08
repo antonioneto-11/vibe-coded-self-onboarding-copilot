@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .styled-scrollbar {
+    @apply scrollbar-w-[0.375rem] scrollbar scrollbar-thumb-[#d4d4d4] scrollbar-track-transparent scrollbar-thumb-rounded-full;
+  }
+  .styled-scrollbar-inset {
+    @apply scrollbar-w-[0.375rem] scrollbar scrollbar-thumb-[#d4d4d4] scrollbar-track-transparent scrollbar-thumb-rounded-full;
+    &::-webkit-scrollbar-track,
+    &::-moz-scrollbar-track,
+    &::scrollbar-track {
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+  }
+}

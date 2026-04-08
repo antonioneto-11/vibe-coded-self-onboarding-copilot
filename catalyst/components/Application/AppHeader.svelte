@@ -1,0 +1,45 @@
+<div
+  class={`
+    grid
+    grid-cols-3
+    w-[--app-header-slots-base-width]
+    h-[--app-header-slots-base-height]
+  `}
+>
+  <div
+    class={`
+      col-span-1
+      [text-align:--app-header-slots-left-slot-text-align]
+      space-x-[--app-header-slots-left-slot-item-spacing]
+      py-[--app-header-slots-left-slot-py]
+      pr-[--app-header-slots-left-slot-pr]
+      pl-[--app-header-slots-left-slot-pl]
+    `}
+  >
+    <slot name="left" />
+  </div>
+  <div
+    class={`
+      col-span-1
+      [text-align:--app-header-slots-center-slot-text-align]
+      space-x-[--app-header-slots-center-slot-item-spacing]
+      py-[--app-header-slots-center-slot-py]
+      pr-[--app-header-slots-center-slot-pr]
+      pl-[--app-header-slots-center-slot-pl]
+    `}
+  >
+    <slot name="center" />
+  </div>
+  <div
+    class={`
+      col-span-1
+      [text-align:--app-header-slots-right-slot-text-align]
+      space-x-[--app-header-slots-right-slot-item-spacing]
+      py-[--app-header-slots-right-slot-py]
+      pr-[--app-header-slots-right-slot-pr]
+      pl-[--app-header-slots-right-slot-pl]
+    `}
+  >
+    <slot name="right" />
+  </div>
+</div>

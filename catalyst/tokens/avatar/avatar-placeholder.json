@@ -1,0 +1,18 @@
+{
+  "avatar-placeholder": {
+    "slots": {
+      "base": {
+        "surface": {
+          "value": "{palettes.slate-blue.75}",
+          "type": "color"
+        }
+      },
+      "shape": {
+        "color": {
+          "value": "{palettes.slate-blue.400}",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

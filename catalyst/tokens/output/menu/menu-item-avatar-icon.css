@@ -1,0 +1,35 @@
+.catalyst-app {
+  --menu-item-avatar-icon-variants-trailing-icon-true-trailing-icon-display: initial; /** Im not sure if this should be initial or block or inline - just want it to be the opposite of none */
+  --menu-item-avatar-icon-slots-trailing-icon-display: none; /** Default state of this would be to not display the trailling icon. */
+  --menu-item-avatar-icon-slots-trailing-icon-glyph: open_in_new;
+  --menu-item-avatar-icon-slots-trailing-icon-size: 20dp;
+  --menu-item-avatar-icon-slots-trailing-icon-density: default;
+  --menu-item-avatar-icon-slots-label-text-overflow: truncate;
+  --menu-item-avatar-icon-slots-label-resizing-h: resizing-h-hug;
+  --menu-item-avatar-icon-slots-label-resizing-w: resizing-w-filled;
+  --menu-item-avatar-icon-slots-icon-density: compact;
+  --menu-item-avatar-icon-slots-icon-size: 20dp;
+  --menu-item-avatar-icon-slots-base-text-overflow: truncate;
+  --menu-item-avatar-icon-slots-base-resizing-h: resizing-h-hug;
+  --menu-item-avatar-icon-slots-base-resizing-w: resizing-w-fixed;
+  --menu-item-avatar-icon-slots-base-layout: layout-row;
+  --menu-item-avatar-icon-slots-label-font-weight: var(--font-weight-semibold);
+  --menu-item-avatar-icon-slots-icon-wrapper-color: var(--palettes-info-25);
+  --menu-item-avatar-icon-slots-base-width: var(--spacing-60);
+  --menu-item-avatar-icon-slots-base-focus: var(--palettes-info-100);
+  --menu-item-avatar-icon-slots-base-active: var(--palettes-info-100);
+  --menu-item-avatar-icon-slots-base-hover: var(--palettes-info-75);
+  --menu-item-avatar-icon-slots-base-default: var(--palettes-info-50);
+  --menu-item-avatar-icon-slots-base-item-spacing: var(--spacing-2);
+  --menu-item-avatar-icon-variants-trailing-icon-true-base-pr: var(--padding-pr-4);
+  --menu-item-avatar-icon-slots-trailing-icon-color: var(--on-surface-highlight-medium);
+  --menu-item-avatar-icon-slots-label-typography: var(--font-size-text-sm);
+  --menu-item-avatar-icon-slots-label-color: var(--on-surface-default);
+  --menu-item-avatar-icon-slots-icon-color: var(--on-surface-highlight-medium);
+  --menu-item-avatar-icon-slots-icon-wrapper-border-radius: var(--border-radius-rounded-lg);
+  --menu-item-avatar-icon-slots-icon-wrapper-py: var(--padding-py-2-5);
+  --menu-item-avatar-icon-slots-icon-wrapper-px: var(--padding-px-2-5);
+  --menu-item-avatar-icon-slots-base-border-radius: var(--border-radius-rounded-xl);
+  --menu-item-avatar-icon-slots-base-py: var(--padding-py-2);
+  --menu-item-avatar-icon-slots-base-px: var(--padding-px-2);
+}

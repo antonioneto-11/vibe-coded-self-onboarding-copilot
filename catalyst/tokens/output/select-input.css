@@ -1,0 +1,28 @@
+.catalyst-app {
+  --select-input-compound-variants-style-filled-and-size-56dp-and-state-focus-trailing-icon-wrapper-height: 3.25rem;
+  --select-input-slots-trailling-icon-glyph: expand_more;
+  --select-input-slots-trailling-icon-size: 20dp;
+  --select-input-slots-trailling-icon-density: compact;
+  --select-input-variants-style-filled-trailing-icon-wrapper-outline-width: 2px;
+  --select-input-variants-state-focus-trailing-icon-glyph: expand_less;
+  --select-input-compound-variants-style-filled-and-state-invalid-active-trailing-icon-wrapper-bg-color: var(--palettes-error-100);
+  --select-input-compound-variants-style-filled-and-state-invalid-hover-trailing-icon-wrapper-bg-color: var(--palettes-error-75);
+  --select-input-compound-variants-style-filled-and-state-invalid-trailing-icon-wrapper-bg-color: var(--palettes-error-50);
+  --select-input-compound-variants-style-filled-and-disabled-true-trailing-icon-wrapper-bg-color: var(--palettes-neutral-100);
+  --select-input-compound-variants-style-filled-and-state-active-trailing-icon-wrapper-bg-color: var(--palettes-brand-color-100);
+  --select-input-compound-variants-style-filled-and-state-hover-trailing-icon-wrapper-bg-color: var(--palettes-brand-color-75);
+  --select-input-compound-variants-style-filled-and-size-40dp-trailing-icon-wrapper-height: var(--spacing-10);
+  --select-input-compound-variants-style-filled-and-size-40dp-and-state-focus-trailing-icon-wrapper-height: var(--spacing-9);
+  --select-input-compound-variants-style-filled-and-size-56dp-trailing-icon-wrapper-height: var(--spacing-14);
+  --select-input-slots-trailing-icon-color: var(--palettes-neutral-600);
+  --select-input-variants-style-filled-trailing-icon-wrapper-bg-color: var(--palettes-neutral-50);
+  --select-input-variants-disabled-true-trailing-icon-color: var(--palettes-neutral-300);
+  --select-input-variants-state-invalid-trailing-icon-color: var(--palettes-error-500);
+  --select-input-compound-variants-style-filled-and-state-focus-base-pr: var(--padding-pr-0-5);
+  --select-input-compound-variants-style-filled-and-size-40dp-trailing-icon-wrapper-px: var(--padding-px-2);
+  --select-input-compound-variants-style-filled-and-size-56dp-and-state-focus-trailing-icon-wrapper-pr: var(--padding-pr-3);
+  --select-input-compound-variants-style-filled-and-size-56dp-trailing-icon-wrapper-px: var(--padding-px-3-5);
+  --select-input-variants-style-filled-base-pr: var(--padding-pr-0);
+  --select-input-variants-style-filled-trailing-icon-wrapper-border-radius-br: var(--border-radius-rounded-lg);
+  --select-input-variants-style-filled-trailing-icon-wrapper-border-radius-tr: var(--border-radius-rounded-lg);
+}

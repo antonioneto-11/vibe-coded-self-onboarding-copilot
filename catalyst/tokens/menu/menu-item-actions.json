@@ -1,0 +1,100 @@
+{
+  "menu-item-actions": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-2}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-2}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "default": {
+          "value": "{palettes.brand-color.425}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.brand-color.450}",
+          "type": "color"
+        },
+        "active": {
+          "value": "{palettes.brand-color.475}",
+          "type": "color"
+        },
+        "focus": {
+          "value": "{palettes.brand-color.475}",
+          "type": "color"
+        },
+        "width": {
+          "value": "8.75rem",
+          "type": "sizing"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-xl}",
+          "type": "borderRadius"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "label": {
+        "color": {
+          "value": "{palettes.brand-color.0}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.normal}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "leading-icon": {
+        "color": {
+          "value": "{palettes.brand-color.0}",
+          "type": "color"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

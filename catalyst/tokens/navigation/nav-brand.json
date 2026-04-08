@@ -1,0 +1,62 @@
+{
+  "nav-brand": {
+    "variants": {
+      "collapse": {
+        "true": {
+          "base": {
+            "width": {
+              "value": "{spacing.9}",
+              "type": "sizing"
+            },
+            "resizing-w": {
+              "value": "resizing-w-fixed",
+              "type": "other"
+            },
+            "px": {
+              "value": "{padding.px-0}",
+              "type": "spacing"
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "base": {
+        "height": {
+          "value": "{spacing.9}",
+          "type": "sizing"
+        },
+        "px": {
+          "value": "{padding.px-2}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        }
+      }
+    },
+    "slot": {
+      "logomark": {
+        "color-1": {
+          "value": "{palettes.slate-blue.525}",
+          "type": "color"
+        },
+        "color-2": {
+          "value": "{palettes.brand-color.425}",
+          "type": "color"
+        }
+      },
+      "logotype": {
+        "color-1": {
+          "value": "{palettes.slate-blue.525}",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

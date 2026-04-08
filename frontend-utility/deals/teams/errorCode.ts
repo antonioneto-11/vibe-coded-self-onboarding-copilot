@@ -1,0 +1,3 @@
+export enum ErrorCode {
+  SIGNATORY_IS_INVESTOR = 'SIGNATORY_IS_INVESTOR',
+}

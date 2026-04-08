@@ -1,0 +1,9 @@
+.catalyst-app {
+  --sidebar-wrapper-base-resizing-h: resizing-h-fill;
+  --sidebar-wrapper-base-resizing-w: resizing-w-hug;
+  --sidebar-wrapper-base-layout: layout-col;
+  --sidebar-wrapper-slots-base-item-spacing: var(--spacing-4);
+  --sidebar-wrapper-variants-collapse-true-base-px: var(--padding-px-3);
+  --sidebar-wrapper-slots-base-py: var(--padding-py-0);
+  --sidebar-wrapper-slots-base-px: var(--padding-px-4);
+}

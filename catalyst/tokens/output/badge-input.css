@@ -1,0 +1,17 @@
+.catalyst-app {
+  --badge-input-slots-sufix-slot-resizing-h: resizing-h-fill;
+  --badge-input-slots-sufix-slot-resizing-w: resizing-w-hug;
+  --badge-input-slots-input-slot-layout: layout-wrap;
+  --badge-input-slots-input-slot-resizing-h: resizing-h-hug;
+  --badge-input-slots-input-slot-resizing-w: resizing-w-fill;
+  --badge-input-slots-clear-icon-glyph: close;
+  --badge-input-slots-clear-icon-size: 28dp;
+  --badge-input-slots-clear-icon-density: default;
+  --badge-input-slots-base-item-spacing: var(--padding-p-0);
+  --badge-input-slots-py: var(--padding-p-0);
+  --badge-input-slots-px: var(--padding-p-0);
+  --badge-input-variant-input-value-sufix-slot-py: var(--padding-p-1-5);
+  --badge-input-variant-input-value-sufix-slot-px: var(--padding-p-2);
+  --badge-input-variant-input-value-input-slot-py: var(--padding-p-2);
+  --badge-input-variant-input-value-input-slot-px: var(--padding-p-4);
+}

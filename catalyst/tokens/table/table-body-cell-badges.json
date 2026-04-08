@@ -1,0 +1,22 @@
+{
+  "table-body-cell-badges": {
+    "variants": {
+      "density": {
+        "default": {
+          "px": {
+            "value": "{padding.px-4}",
+            "type": "spacing"
+          },
+          "py": {
+            "value": "{padding.py-2-5}",
+            "type": "spacing"
+          },
+          "item-spacing": {
+            "value": "{spacing.1}",
+            "type": "spacing"
+          }
+        }
+      }
+    }
+  }
+}

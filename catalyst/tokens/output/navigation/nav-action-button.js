@@ -1,0 +1,12 @@
+export const navActionButtonSlotsButtonLeadingIcon = "true";
+export const navActionButtonSlotsButtonLeadingIconGlyph = "add";
+export const navActionButtonSlotsButtonTraillingIconGlyph = "expand_more";
+export const navActionButtonSlotsButtonSize = "sm";
+export const navActionButtonSlotsButtonStyle = "filled";
+export const navActionButtonSlotsButtonTrailingIcon = "true";
+export const navActionButtonSlotsBaseResizingW = "resizing-w-hug";
+export const navActionButtonSlotsBaseResizingH = "resizing-h-hug";
+export const navActionButtonVariantsCollapseTrueButtonTrailingIcon = "false";
+export const navActionButtonVariantsCollapseTrueButtonPx = "0.625rem"; // overrides existing button size sm spacing
+export const navActionButtonVariantsCollapseTrueButtonPy = "0.625rem"; // overrides existing button size sm spacing
+export const navActionButtonVariantsCollapseTrueButtonLabelDisplay = "none"; // This is a manual override of the "display" css property on our existing button component as this is not a normally supported component level property or behavior - its very custom and bespoke to this situation.

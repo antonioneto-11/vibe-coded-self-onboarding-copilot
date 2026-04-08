@@ -1,0 +1,16 @@
+export const calButtonSlotsBaseWidth = "2.25rem";
+export const calButtonSlotsBaseHeight = "2.25rem";
+export const calButtonSlotsBaseBgColorDefault = "#fff";
+export const calButtonSlotsBaseBgColorHover = "#f3faf9";
+export const calButtonSlotsBaseBgColorActive = "#e2f4f1";
+export const calButtonSlotsBaseBgColorSelected = "#00857c";
+export const calButtonSlotsBaseBgColorInRange = "#e2f4f1";
+export const calButtonSlotsBaseBgColorCurrentDate = "#fff";
+export const calButtonSlotsBaseColorDefault = "#474747";
+export const calButtonSlotsBaseColorSelected = "#fff";
+export const calButtonSlotsBaseOutlineColor = "#a7dfd8";
+export const calButtonSlotsBaseOutlineWidth = "0.125rem";
+export const calButtonSlotsBaseOutlineOffset = "-2px";
+export const calButtonSlotsBaseBorderRadius = "9999px";
+export const calButtonSlotsLabelTypography = "1rem/1.5rem Inter";
+export const calButtonSlotsLabelFontWeight = "400";

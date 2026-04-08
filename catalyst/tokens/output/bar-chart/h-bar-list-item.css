@@ -1,0 +1,31 @@
+.catalyst-app {
+  --h-bar-list-item-slots-base-resizing-h: resizing-h-hug;
+  --h-bar-list-item-slots-base-resizing-w: resizing-w-fill;
+  --h-bar-list-item-slots-base-layout: layout-row;
+  --h-bar-list-item-slots-content-wrapper-resizing-h: resizing-h-hug;
+  --h-bar-list-item-slots-content-wrapper-resizing-w: resizing-w-fill;
+  --h-bar-list-item-slots-content-wrapper-layout: layout-row;
+  --h-bar-list-item-slots-action-wrapper-resizing-h: resizing-h-hug;
+  --h-bar-list-item-slots-action-wrapper-resizing-w: resizing-w-fixed;
+  --h-bar-list-item-slots-action-wrapper-layout: layout-row;
+  --h-bar-list-item-slots-bar-value-text-overflow: truncate;
+  --h-bar-list-item-slots-bar-value-resizing-h: resizing-h-hug;
+  --h-bar-list-item-slots-bar-value-resizing-w: resizing-w-fixed;
+  --h-bar-list-item-slots-label-text-overflow: truncate;
+  --h-bar-list-item-slots-label-resizing-h: resizing-h-hug;
+  --h-bar-list-item-slots-label-resizing-w: resizing-w-fixed;
+  --h-bar-list-item-variants-hover-base-color: var(--palettes-neutral-25);
+  --h-bar-list-item-slots-base-border-radius: var(--border-radius-rounded-full);
+  --h-bar-list-item-slots-content-wrapper-item-spacing: var(--spacing-6);
+  --h-bar-list-item-slots-action-wrapper-width: var(--spacing-28);
+  --h-bar-list-item-slots-bar-value-width: var(--spacing-24);
+  --h-bar-list-item-slots-bar-value-font-weight: var(--font-weight-normal);
+  --h-bar-list-item-slots-label-width: var(--spacing-36);
+  --h-bar-list-item-slots-label-color: var(--palettes-neutral-650);
+  --h-bar-list-item-slots-label-font-weight: var(--font-weight-normal);
+  --h-bar-list-item-slots-base-pr: var(--padding-pl-1);
+  --h-bar-list-item-slots-base-pl: var(--padding-pl-3);
+  --h-bar-list-item-slots-base-py: var(--padding-pl-1);
+  --h-bar-list-item-slots-bar-value-typography: var(--font-size-text-sm);
+  --h-bar-list-item-slots-label-typography: var(--font-size-text-sm);
+}

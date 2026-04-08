@@ -1,0 +1,30 @@
+{
+  "table": {
+    "base": {
+      "border-radius": {
+        "value": "{border-radius.rounded-2xl}",
+        "type": "borderRadius"
+      }
+    },
+    "slots": {
+      "base": {
+        "bg-color": {
+          "value": "{palettes.slate-blue.0}",
+          "type": "color"
+        },
+        "outline-color": {
+          "value": "{palettes.slate-blue.75}",
+          "type": "color"
+        },
+        "outline-width": {
+          "value": "{border-width.border}",
+          "type": "borderWidth"
+        },
+        "outline-offset": {
+          "value": "-1px",
+          "type": "borderWidth"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+export const avatarVariantsStyleRoundedFalseBorderRadius = "0.5rem";
+export const avatarVariantsStyleRoundedTrueBorderRadius = "9999px";
+export const avatarVariantsSizeSmBaseWidth = "2.25rem";
+export const avatarVariantsSizeSmBaseHeight = "2.25rem";
+export const avatarVariantsSizeXsBaseWidth = "2rem";
+export const avatarVariantsSizeXsBaseHeight = "2rem";
+export const avatarVariantsSizeMdBaseWidth = "2.5rem";
+export const avatarVariantsSizeMdBaseHeight = "2.5rem";
+export const avatarVariantsSizeLgBaseWidth = "3rem";
+export const avatarVariantsSizeLgBaseHeight = "3rem"; // follows default flowbite component size
+export const avatarVariantsSizeXlBaseWidth = "4rem";
+export const avatarVariantsSizeXlBaseHeight = "4rem"; // follows default flowbite component size
+export const avatarSlotsBaseResizingW = "resizing-w-fixed";
+export const avatarSlotsBaseResizingH = "resizing-h-fill";

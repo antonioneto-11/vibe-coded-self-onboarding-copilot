@@ -1,0 +1,41 @@
+.catalyst-app {
+  --application-slots-floating-action-slot-z-index: 99999; /** looking for feedback on how to handle this */
+  --application-slots-floating-action-slot-position: absolute;
+  --application-slots-layout-layout-sections-panel-overflow-y: auto;
+  --application-slots-layout-layout-sections-panel-overflow-x: hidden;
+  --application-slots-layout-layout-sections-panel-height: 100%;
+  --application-slots-layout-layout-sections-panel-width: fit-content;
+  --application-slots-layout-layout-sections-content-overflow-y: auto;
+  --application-slots-layout-layout-sections-content-overflow-x: hidden;
+  --application-slots-layout-layout-sections-content-height: 100%;
+  --application-slots-layout-layout-sections-content-width: 100%;
+  --application-slots-layout-layout-sections-height: 100%;
+  --application-slots-layout-layout-sections-width: 100%;
+  --application-slots-layout-height: 100%;
+  --application-slots-layout-width: 100%;
+  --application-slots-navigation-slot-height: 100%; /** this may be redundant as the navigation component has this baked in */
+  --application-slots-navigation-slot-width: fit-content; /** this may be redundant as the navigation component has this baked in */
+  --application-slots-base-height: 100%;
+  --application-slots-base-width: 100%;
+  --application-slots-floating-action-slot-right: var(--spacing-10);
+  --application-slots-floating-action-slot-bottom: var(--spacing-10);
+  --application-slots-layout-layout-sections-panel-surface: var(--palettes-neutral-0);
+  --application-slots-layout-layout-sections-content-surface: var(--palettes-neutral-0);
+  --application-slots-layout-layout-sections-item-spacing: var(--spacing-4);
+  --application-slots-layout-layout-sections-panel-border-bottom-left-radius: var(--border-radius-rounded-3xl);
+  --application-slots-layout-layout-sections-panel-border-bottom-right-radius: var(--border-radius-rounded-2xl);
+  --application-slots-layout-layout-sections-panel-border-top-right-radius: var(--border-radius-rounded-3xl);
+  --application-slots-layout-layout-sections-panel-border-top-left-radius: var(--border-radius-rounded-3xl);
+  --application-slots-layout-layout-sections-panel-py: var(--padding-py-4);
+  --application-slots-layout-layout-sections-panel-px: var(--padding-px-4);
+  --application-slots-layout-layout-sections-content-py: var(--padding-py-4);
+  --application-slots-layout-layout-sections-content-px: var(--padding-px-4);
+  --application-slots-layout-layout-sections-content-border-bottom-left-radius: var(--border-radius-rounded-3xl);
+  --application-slots-layout-layout-sections-content-border-bottom-right-radius: var(--border-radius-rounded-2xl);
+  --application-slots-layout-layout-sections-content-border-top-right-radius: var(--border-radius-rounded-3xl);
+  --application-slots-layout-layout-sections-content-border-top-left-radius: var(--border-radius-rounded-3xl);
+  --application-slots-layout-layout-sections-pr: var(--padding-pr-4);
+  --application-slots-layout-layout-sections-pl: var(--padding-pl-0);
+  --application-slots-layout-layout-sections-pb: var(--padding-pb-4);
+  --application-slots-layout-layout-sections-pt: var(--padding-pt-0);
+}

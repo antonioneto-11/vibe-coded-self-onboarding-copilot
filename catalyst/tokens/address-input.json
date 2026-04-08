@@ -1,0 +1,66 @@
+{
+  "address-input": {
+    "variants": {
+      "state": {
+        "invalid": {
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "disabled": {
+        "true": {
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.slate-blue.300}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "size": {
+        "56dp": {
+          "leading-icon": {
+            "size": {
+              "value": "24dp",
+              "type": "other"
+            }
+          }
+        }
+      }
+    },
+    "compound-variants": {
+      "style-filled-and-state-invalid": {
+        "leading-icon": {
+          "color": {
+            "value": "{palettes.error.600}",
+            "type": "color"
+          }
+        }
+      }
+    },
+    "slots": {
+      "leading-icon": {
+        "color": {
+          "value": "{palettes.slate-blue.600}",
+          "type": "color"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "location_on",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

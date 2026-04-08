@@ -1,0 +1,7 @@
+.catalyst-app {
+  --table-slots-base-outline-offset: -1px;
+  --table-slots-base-outline-color: var(--palettes-slate-blue-75);
+  --table-slots-base-bg-color: var(--palettes-slate-blue-0);
+  --table-slots-base-outline-width: var(--border-width-border);
+  --table-base-border-radius: var(--border-radius-rounded-2xl);
+}

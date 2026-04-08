@@ -1,0 +1,7 @@
+.catalyst-app {
+  --toggle-select-slots-base-resizing-h: resizing-h-hug;
+  --toggle-select-slots-base-resizing-w: resizing-w-hug;
+  --toggle-select-slots-base-layout: layout-row;
+  --toggle-select-slots-divide-width: var(--spacing-px);
+  --toggle-select-slots-divide-bg-color: var(--palettes-brand-color-400);
+}

@@ -1,0 +1,86 @@
+{
+  "form-control": {
+    "slots": {
+      "helper-text": {
+        "typography": {
+          "value": "{font-size.text-xs}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.normal}",
+          "type": "fontWeights"
+        },
+        "color": {
+          "value": "{palettes.slate-blue.450}",
+          "type": "color"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "base": {
+        "item-spacing": {
+          "value": "{spacing.1}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-column",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "helper-text-wrapper": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "56dp": {
+          "helper-text": {
+            "typography": {
+              "value": "{font-size.text-sm}",
+              "type": "typography"
+            }
+          }
+        }
+      },
+      "invalid": {
+        "true": {
+          "helper-text": {
+            "color": {
+              "value": "{palettes.error.600}",
+              "type": "color"
+            }
+          }
+        }
+      }
+    }
+  }
+}

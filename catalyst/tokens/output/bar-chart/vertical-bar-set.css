@@ -1,0 +1,6 @@
+.catalyst-app {
+  --vertical-bar-set-slots-axis-lines-color: var(--palettes-neutral-150);
+  --vertical-bar-set-slots-axis-labels-color: var(--palettes-neutral-375);
+  --vertical-bar-set-slots-axis-labels-font-weight: var(--font-weight-medium);
+  --vertical-bar-set-slots-axis-labels-typography: var(--font-size-text-xs);
+}

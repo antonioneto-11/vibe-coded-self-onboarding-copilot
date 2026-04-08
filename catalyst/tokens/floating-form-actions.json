@@ -1,0 +1,102 @@
+{
+  "floating-form-actions": {
+    "slots": {
+      "container": {
+        "bg-color": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "box-shadow": {
+          "value": "{box-shadow.shadow-md}",
+          "type": "boxShadow"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-full}",
+          "type": "borderRadius"
+        },
+        "px": {
+          "value": "{padding.px-2}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-2}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "base": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "py": {
+          "value": "{padding.py-0}",
+          "type": "spacing"
+        }
+      },
+      "primary-action": {
+        "style": {
+          "value": "filled",
+          "type": "other"
+        },
+        "size": {
+          "value": "sm",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "min-width": {
+          "value": "{spacing.32}",
+          "type": "sizing"
+        }
+      },
+      "secondary-action": {
+        "style": {
+          "value": "tonal",
+          "type": "other"
+        },
+        "size": {
+          "value": "sm",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "min-width": {
+          "value": "{spacing.32}",
+          "type": "sizing"
+        }
+      }
+    }
+  }
+}

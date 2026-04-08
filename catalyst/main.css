@@ -1,0 +1,107 @@
+@import './index.css';
+
+/* intlTelInput for the phone input */
+@import './intlTelInput.min.css';
+
+/* Fontello */
+@import './fontello/css/animation.css';
+@import './fontello/css/fontello-codes.css';
+@import './fontello/css/fontello-embedded.css';
+@import './fontello/css/fontello-ie7-codes.css';
+@import './fontello/css/fontello-ie7.css';
+@import './fontello/css/fontello.css';
+
+/* Catalyst's core */
+@import './tokens/output/catalyst.css';
+@import './tokens/output/key-variables.css';
+@import './tokens/output/tailwind-config.css';
+@import './tokens/output/tailwind-utilities.css';
+
+/* Catalyst's components */
+@import './tokens/output/application/app-background.css';
+@import './tokens/output/application/app-header.css';
+@import './tokens/output/application/application.css';
+@import './tokens/output/avatar/avatar-placeholder.css';
+@import './tokens/output/avatar/avatar.css';
+@import './tokens/output/badge.css';
+@import './tokens/output/bar-chart/data-color-sets.css';
+@import './tokens/output/bar-chart/h-bar-list-item.css';
+@import './tokens/output/bar-chart/horizontal-bar.css';
+@import './tokens/output/bar-chart/vertical-bar-set.css';
+@import './tokens/output/bar-chart/vertical-bar.css';
+@import './tokens/output/button.css';
+@import './tokens/output/card.css';
+@import './tokens/output/date-range-picker/cal-button.css';
+@import './tokens/output/date-range-picker/date-range-picker.css';
+@import './tokens/output/drawer/drawer-header-default.css';
+@import './tokens/output/drawer/drawer.css';
+@import './tokens/output/floating-form-actions.css';
+@import './tokens/output/form-control.css';
+@import './tokens/output/icon-button.css';
+@import './tokens/output/icon.css';
+@import './tokens/output/launch-checklist/launch-checklist.css';
+@import './tokens/output/launch-checklist/rocket-button.css';
+@import './tokens/output/launch-checklist/section-header.css';
+@import './tokens/output/launch-checklist/section-step.css';
+@import './tokens/output/launch-checklist/section.css';
+@import './tokens/output/menu/menu-divider.css';
+@import './tokens/output/menu/menu-group.css';
+@import './tokens/output/menu/menu-item-actions.css';
+@import './tokens/output/menu/menu-item-avatar-icon.css';
+@import './tokens/output/menu/menu-item-avatar-image.css';
+@import './tokens/output/menu/menu-item-default.css';
+@import './tokens/output/menu/menu.css';
+@import './tokens/output/modal/modal-footer-default.css';
+@import './tokens/output/modal/modal-footer-full.css';
+@import './tokens/output/modal/modal-sidebar-content.css';
+@import './tokens/output/modal/modal.css';
+@import './tokens/output/navigation/nav-action-button.css';
+@import './tokens/output/navigation/nav-brand.css';
+@import './tokens/output/navigation/nav-collapse-button.css';
+@import './tokens/output/navigation/nav-company-selector.css';
+@import './tokens/output/navigation/nav-primary-level.css';
+@import './tokens/output/navigation/nav-secondary-level.css';
+@import './tokens/output/navigation/nav-title-deal.css';
+@import './tokens/output/navigation/nav-title-default.css';
+@import './tokens/output/navigation/navigation.css';
+@import './tokens/output/popover.css';
+@import './tokens/output/sidebar/sidebar-group-title.css';
+@import './tokens/output/sidebar/sidebar-group.css';
+@import './tokens/output/sidebar/sidebar-item.css';
+@import './tokens/output/sidebar/sidebar-wrapper.css';
+@import './tokens/output/sidebar/sidebar.css';
+@import './tokens/output/switch.css';
+@import './tokens/output/switch.css';
+@import './tokens/output/table/table-body-cell-badges.css';
+@import './tokens/output/table/table-body-cell-checkbox.css';
+@import './tokens/output/table/table-body-cell-default.css';
+@import './tokens/output/table/table-body-cell-title.css';
+@import './tokens/output/table/table-body-row.css';
+@import './tokens/output/table/table-head-cell-checkbox.css';
+@import './tokens/output/table/table-head-cell-default.css';
+@import './tokens/output/table/table-body-cell-profile.css';
+@import './tokens/output/table/table.css';
+@import './tokens/output/template-tile.css';
+@import './tokens/output/base-input/base-input.css';
+@import './tokens/output/base-input/input-button.css';
+@import './tokens/output/search-input.css';
+@import './tokens/output/toggle-select/toggle-select.css';
+@import './tokens/output/toggle-select/toggle.css';
+@import './tokens/output/tooltip.css';
+@import './tokens/output/checkbox.css';
+@import './tokens/output/section-notice.css';
+@import './tokens/output/pagination/pagination-item.css';
+@import './tokens/output/pagination/pagination.css';
+@import './tokens/output/carousel/carousel-card.css';
+@import './tokens/output/carousel/carousel.css';
+@import './tokens/output/select-input.css';
+@import './tokens/output/phone-input/country-code-selector.css';
+@import './tokens/output/phone-input/phone-input.css';
+@import './tokens/output/toast.css';
+@import './tokens/output/radio-button.css';
+
+
+::before,
+::after {
+  --tw-content: '';
+}

@@ -1,0 +1,96 @@
+{
+  "ag-grid": {
+    "accent-color": {
+      "value": "{checkbox.variants.has-value.true.box.bg-color}",
+      "type": "color",
+      "description": "This is the color of the checkbox and what the row selected hover and pressed color states are based off of"
+    },
+    "border-color": {
+      "value": "{table.slots.base.outline-color}",
+      "type": "color",
+      "description": "This is the outer table and line between each row"
+    },
+    "border-radius": {
+      "value": "{checkbox.slots.box.border-radius}",
+      "type": "borderRadius",
+      "description": "This is the checkbox border radius"
+    },
+    "row-vertical-padding-scale": {
+      "value": "2",
+      "type": "number"
+    },
+    "cell-horizontal-padding-scale": {
+      "value": "1",
+      "type": "number"
+    },
+    "cell-text-color": {
+      "value": "{table-body-cell-default.slots.data.color}",
+      "type": "color"
+    },
+    "spacing": {
+      "value": "{spacing.2}",
+      "type": "spacing",
+      "description": "This is the root value that AG Grid bases its spacing scales off of as multiples of this value."
+    },
+    "checkbox-indeterminate-background-color": {
+      "value": "{checkbox.variants.has-value.true.box.bg-color}",
+      "type": "color"
+    },
+    "checkbox-unchecked-border-color": {
+      "value": "{checkbox.slots.box.outline-color}",
+      "type": "color"
+    },
+    "font-family": {
+      "value": "{font-family}",
+      "type": "fontFamilies"
+    },
+    "header-typography": {
+      "value": "{table-head-cell-default.slots.data.typography}",
+      "type": "typography"
+    },
+    "header-font-weight": {
+      "value": "{table-head-cell-default.slots.data.font-weight}",
+      "type": "fontWeights"
+    },
+    "header-height": {
+      "value": "{spacing.12}",
+      "type": "sizing"
+    },
+    "header-background-color": {
+      "value": "{table-head-cell-default.slots.base.bg-color}",
+      "type": "color"
+    },
+    "header-row-border": {
+      "value": "true",
+      "type": "boolean"
+    },
+    "header-text-color": {
+      "value": "{table-head-cell-default.slots.data.color}",
+      "type": "color"
+    },
+    "icon-size": {
+      "value": "16",
+      "type": "number"
+    },
+    "row-border": {
+      "value": "true",
+      "type": "boolean"
+    },
+    "wrapper-border": {
+      "value": "true",
+      "type": "boolean"
+    },
+    "wrapper-border-radius": {
+      "value": "{table.base.border-radius}",
+      "type": "borderRadius"
+    },
+    "typography": {
+      "value": "{table-body-cell-default.slots.data.typography}",
+      "type": "typography"
+    },
+    "background-color": {
+      "value": "{table.slots.base.bg-color}",
+      "type": "color"
+    }
+  }
+}

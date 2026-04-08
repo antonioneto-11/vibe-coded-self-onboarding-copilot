@@ -1,0 +1,16 @@
+{
+  "table-footer-row": {
+    "slots": {
+      "base": {
+        "bg-color": {
+          "value": "{palettes.info.25}",
+          "type": "color"
+        },
+        "height": {
+          "value": "{spacing.14}",
+          "type": "sizing"
+        }
+      }
+    }
+  }
+}

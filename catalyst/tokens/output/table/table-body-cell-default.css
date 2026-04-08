@@ -1,0 +1,8 @@
+.catalyst-app {
+  --table-body-cell-default-slots-data-color: var(--palettes-neutral-675);
+  --table-body-cell-default-slots-data-font-weight: var(--font-weight-normal);
+  --table-body-cell-default-slots-base-item-spacing: var(--spacing-2);
+  --table-body-cell-default-slots-data-typography: var(--font-size-text-sm);
+  --table-body-cell-default-slots-base-py: var(--padding-py-4);
+  --table-body-cell-default-slots-base-px: var(--padding-px-4);
+}

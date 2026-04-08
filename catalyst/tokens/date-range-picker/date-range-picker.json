@@ -1,0 +1,98 @@
+{
+  "date-range-picker": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-4}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "bg-color": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-2xl}",
+          "type": "borderRadius"
+        },
+        "box-shadow": {
+          "value": "{box-shadow.shadow-md}",
+          "type": "boxShadow"
+        }
+      },
+      "month-year-label": {
+        "color": {
+          "value": "{palettes.neutral.700}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-base}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      },
+      "grid-header-label": {
+        "color": {
+          "value": "{palettes.neutral.700}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      },
+      "grid-header": {
+        "width": {
+          "value": "{spacing.9}",
+          "type": "sizing"
+        },
+        "height": {
+          "value": "{spacing.9}",
+          "type": "sizing"
+        }
+      },
+      "button-previous": {
+        "style": {
+          "value": "standard",
+          "type": "other"
+        },
+        "size": {
+          "value": "sm",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "chevron_left",
+          "type": "other"
+        }
+      },
+      "button-next": {
+        "style": {
+          "value": "standard",
+          "type": "other"
+        },
+        "size": {
+          "value": "sm",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "chevron_right",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

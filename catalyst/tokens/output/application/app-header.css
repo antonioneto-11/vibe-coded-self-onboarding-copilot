@@ -1,0 +1,21 @@
+.catalyst-app {
+  --app-header-slots-center-slot-text-align: center;
+  --app-header-slots-right-slot-avatar-rounded: true;
+  --app-header-slots-right-slot-avatar-size: sm;
+  --app-header-slots-right-slot-text-align: right;
+  --app-header-slots-left-slot-text-align: left;
+  --app-header-slots-base-height: fit-content;
+  --app-header-slots-base-width: 100%;
+  --app-header-slots-center-slot-item-spacing: var(--spacing-2);
+  --app-header-slots-right-slot-item-spacing: var(--spacing-2);
+  --app-header-slots-left-slot-item-spacing: var(--spacing-2);
+  --app-header-slots-center-slot-pr: var(--padding-pr-0);
+  --app-header-slots-center-slot-pl: var(--padding-pl-0);
+  --app-header-slots-center-slot-py: var(--padding-py-6);
+  --app-header-slots-right-slot-pr: var(--padding-pr-6);
+  --app-header-slots-right-slot-pl: var(--padding-pl-0);
+  --app-header-slots-right-slot-py: var(--padding-py-6);
+  --app-header-slots-left-slot-pr: var(--padding-pr-0);
+  --app-header-slots-left-slot-pl: var(--padding-pl-0);
+  --app-header-slots-left-slot-py: var(--padding-py-6);
+}

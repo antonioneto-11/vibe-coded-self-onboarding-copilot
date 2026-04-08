@@ -1,0 +1,20 @@
+export const navPrimaryLevelSlotsHeaderPx = "1rem";
+export const navPrimaryLevelSlotsHeaderPt = "1.5rem";
+export const navPrimaryLevelSlotsHeaderPb = "1rem";
+export const navPrimaryLevelSlotsHeaderItemSpacing = "1.5rem";
+export const navPrimaryLevelSlotsHeaderLayout = "layout-col";
+export const navPrimaryLevelSlotsHeaderResizingW = "resizing-w-fill";
+export const navPrimaryLevelSlotsHeaderResizingH = "resizing-h-hug";
+export const navPrimaryLevelSlotsFooterPx = "1rem";
+export const navPrimaryLevelSlotsFooterPy = "1rem";
+export const navPrimaryLevelSlotsFooterItemSpacing = "1.5rem";
+export const navPrimaryLevelSlotsFooterLayout = "layout-col";
+export const navPrimaryLevelSlotsFooterResizingW = "resizing-w-fill";
+export const navPrimaryLevelSlotsFooterResizingH = "resizing-h-hug";
+export const navPrimaryLevelSlotsBaseLayout = "layout-col";
+export const navPrimaryLevelSlotsBaseResizingW = "resizing-w-hug";
+export const navPrimaryLevelSlotsBaseResizingH = "resizing-h-fill";
+export const navPrimaryLevelVariantsCollapseTrueFooterPx = "0.5rem";
+export const navPrimaryLevelVariantsCollapseTrueHeaderPx = "0.75rem";
+export const navPrimaryLevelVariantsSecondaryLevelTrueBaseSurfaceDefault =
+  "#ecf1fb";

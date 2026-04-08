@@ -1,0 +1,18 @@
+{
+  "menu-divider": {
+    "base": {
+      "default": {
+        "value": "{palettes.neutral.100}",
+        "type": "color"
+      },
+      "height": {
+        "value": "{spacing.px}",
+        "type": "sizing"
+      },
+      "my": {
+        "value": "{margin.my-1}",
+        "type": "spacing"
+      }
+    }
+  }
+}

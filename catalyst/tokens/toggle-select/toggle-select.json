@@ -1,0 +1,30 @@
+{
+  "toggle-select": {
+    "slots": {
+      "base": {
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "divide": {
+        "bg-color": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "width": {
+          "value": "{spacing.px}",
+          "type": "sizing"
+        }
+      }
+    }
+  }
+}

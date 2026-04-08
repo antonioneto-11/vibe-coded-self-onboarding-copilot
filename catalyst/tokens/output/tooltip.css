@@ -1,0 +1,14 @@
+.catalyst-app {
+  --tooltip-slots-text-text-overflow: ellipsis;
+  --tooltip-slots-text-width: fit-content;
+  --tooltip-slots-base-offset: var(--spacing-1); /** this is for the popper.js offset */
+  --tooltip-slots-base-max-width: var(--spacing-96);
+  --tooltip-slots-base-surface: var(--palettes-neutral-1000);
+  --tooltip-slots-text-font-weight: var(--font-weight-medium);
+  --tooltip-slots-text-color: var(--palettes-neutral-0);
+  --tooltip-slots-base-box-shadow: var(--box-shadow-shadow-sm);
+  --tooltip-slots-base-py: var(--padding-py-2); /** this is for the popper.js offset */
+  --tooltip-slots-base-px: var(--padding-px-3); /** this is for the popper.js offset */
+  --tooltip-slots-base-border-radius: var(--border-radius-rounded-lg);
+  --tooltip-slots-text-typography: var(--font-size-text-sm);
+}

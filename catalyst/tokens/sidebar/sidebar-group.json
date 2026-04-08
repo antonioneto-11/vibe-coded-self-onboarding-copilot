@@ -1,0 +1,20 @@
+{
+  "sidebar-group": {
+    "slots": {
+      "base": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

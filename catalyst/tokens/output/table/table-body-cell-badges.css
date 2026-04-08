@@ -1,0 +1,5 @@
+.catalyst-app {
+  --table-body-cell-badges-variants-density-default-item-spacing: var(--spacing-1);
+  --table-body-cell-badges-variants-density-default-py: var(--padding-py-2-5);
+  --table-body-cell-badges-variants-density-default-px: var(--padding-px-4);
+}

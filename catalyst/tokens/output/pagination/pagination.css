@@ -1,0 +1,7 @@
+.catalyst-app {
+  --pagination-slots-base-resizing-h: resizing-h-hug;
+  --pagination-slots-base-resizing-w: resizing-w-hug;
+  --pagination-slots-base-layout: layout-row;
+  --pagination-slots-divide-bg-color: var(--palettes-slate-blue-75);
+  --pagination-slots-divide-width: var(--spacing-px);
+}

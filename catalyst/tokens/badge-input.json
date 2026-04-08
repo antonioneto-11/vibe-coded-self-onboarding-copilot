@@ -1,0 +1,82 @@
+{
+  "badge-input": {
+    "variant": {
+      "input-value": {
+        "input-slot": {
+          "px": {
+            "value": "{padding.p-4}",
+            "type": "spacing"
+          },
+          "py": {
+            "value": "{padding.p-2}",
+            "type": "spacing"
+          }
+        },
+        "sufix-slot": {
+          "px": {
+            "value": "{padding.p-2}",
+            "type": "spacing"
+          },
+          "py": {
+            "value": "{padding.p-1-5}",
+            "type": "spacing"
+          }
+        }
+      }
+    },
+    "slots": {
+      "px": {
+        "value": "{padding.p-0}",
+        "type": "spacing"
+      },
+      "py": {
+        "value": "{padding.p-0}",
+        "type": "spacing"
+      },
+      "base": {
+        "item-spacing": {
+          "value": "{padding.p-0}",
+          "type": "spacing"
+        }
+      },
+      "clear-icon": {
+        "density": {
+          "value": "default",
+          "type": "other"
+        },
+        "size": {
+          "value": "28dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "close",
+          "type": "other"
+        }
+      },
+      "input-slot": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "layout": {
+          "value": "layout-wrap",
+          "type": "other"
+        }
+      },
+      "sufix-slot": {
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "menu-item-default": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-2}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "default": {
+          "value": "{surface-container.default}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{surface-container.tint-low}",
+          "type": "color"
+        },
+        "active": {
+          "value": "{surface-container.tint-medium}",
+          "type": "color"
+        },
+        "width": {
+          "value": "{spacing.56}",
+          "type": "sizing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "label": {
+        "color": {
+          "value": "{on-surface.default}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.normal}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "leading-icon": {
+        "color": {
+          "value": "{on-surface.highlight-low}",
+          "type": "color"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        }
+      },
+      "trailing-icon": {
+        "color": {
+          "value": "{on-surface.highlight-low}",
+          "type": "color"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

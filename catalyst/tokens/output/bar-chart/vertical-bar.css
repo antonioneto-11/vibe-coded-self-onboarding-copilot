@@ -1,0 +1,29 @@
+.catalyst-app {
+  --vertical-bar-base-bar-value: 75px; /** (this may not be needed) */
+  --vertical-bar-base-scale: 150px; /** (this may not be needed) */
+  --vertical-bar-slots-base-resizing-h: resizing-h-fill;
+  --vertical-bar-slots-base-resizing-w: resizing-w-hug;
+  --vertical-bar-slots-base-layout: layout-row;
+  --vertical-bar-slots-label-container-rotate: -rotate-90;
+  --vertical-bar-slots-label-container-resizing-h: resizing-h-hug;
+  --vertical-bar-slots-label-container-resizing-w: resizing-w-fill;
+  --vertical-bar-slots-label-container-layout: layout-row;
+  --vertical-bar-slots-bar-resizing-h: resizing-h-fixed;
+  --vertical-bar-slots-bar-resizing-w: resizing-w-fixed;
+  --vertical-bar-slots-bar-height: 75px; /** (this probably shouldnt exist as a token because it should be bound to the value prop) */
+  --vertical-bar-slots-label-text-overflow: truncate;
+  --vertical-bar-slots-label-resizing-h: resizing-h-hug;
+  --vertical-bar-slots-label-resizing-w: resizing-w-fill;
+  --vertical-bar-slots-bar-container-resizing-h: resizing-h-fill;
+  --vertical-bar-slots-bar-container-resizing-w: resizing-w-hug;
+  --vertical-bar-base-border-radius: var(--border-radius-rounded-full);
+  --vertical-bar-slots-bar-width: var(--spacing-4);
+  --vertical-bar-slots-label-font-weight: var(--font-weight-semibold);
+  --vertical-bar-slots-label-hover: var(--palettes-neutral-500); /** This can be used as the default color if no color is chosen */
+  --vertical-bar-slots-label-color: var(--palettes-neutral-400); /** This can be used as the default color if no color is chosen */
+  --vertical-bar-slots-bar-container-hover: var(--palettes-neutral-75);
+  --vertical-bar-slots-bar-container-default: var(--palettes-neutral-50);
+  --vertical-bar-slots-label-container-py: var(--padding-py-0);
+  --vertical-bar-slots-label-container-px: var(--padding-px-2);
+  --vertical-bar-slots-label-typography: var(--font-size-text-sm);
+}

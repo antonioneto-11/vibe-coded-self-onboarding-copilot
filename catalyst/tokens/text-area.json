@@ -1,0 +1,60 @@
+{
+  "text-area": {
+    "variant": {
+      "input-value": {
+        "input-slot": {
+          "px": {
+            "value": "{padding.p-4}",
+            "type": "spacing"
+          },
+          "py": {
+            "value": "{padding.p-2-5}",
+            "type": "spacing"
+          }
+        }
+      }
+    },
+    "slots": {
+      "base": {
+        "item-spacing": {
+          "value": "{padding.p-0}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        }
+      },
+      "label-wrapper": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "layout": {
+          "value": "layout-wrap",
+          "type": "other"
+        }
+      },
+      "size": {
+        "base": {
+          "minimum-height": {
+            "value": "{spacing.20}",
+            "type": "sizing"
+          }
+        }
+      }
+    }
+  }
+}

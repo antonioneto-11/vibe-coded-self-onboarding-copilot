@@ -1,0 +1,115 @@
+{
+  "drawer": {
+    "slots": {
+      "drawer": {
+        "max-width": {
+          "value": "100%",
+          "type": "sizing"
+        },
+        "max-height": {
+          "value": "100%",
+          "type": "sizing",
+          "description": "This token is so that the dialog doesn't grow past the top padding of its parent. (it shouldn't keep growing in height past the visual screen overflow)"
+        },
+        "bg-color": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "border-radius-top": {
+          "value": "{border-radius.rounded-2xl}",
+          "type": "borderRadius"
+        },
+        "border-radius-bottom": {
+          "value": "{border-radius.rounded-none}",
+          "type": "borderRadius"
+        },
+        "box-shadow": {
+          "value": "{box-shadow.shadow-2xl}",
+          "type": "boxShadow"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "drawer-wrapper": {
+        "px": {
+          "value": "{padding.px-8}",
+          "type": "spacing"
+        },
+        "pt": {
+          "value": "{padding.pt-8}",
+          "type": "spacing"
+        },
+        "pb": {
+          "value": "{padding.pb-0}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "backdrop": {
+        "bg-color": {
+          "value": "#354764a8",
+          "type": "color"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        },
+        "backdrop-filter-blur": {
+          "value": "{spacing.0-5}",
+          "type": "other"
+        }
+      },
+      "base": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "header": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "content": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

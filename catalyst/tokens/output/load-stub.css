@@ -1,0 +1,11 @@
+.catalyst-app {
+  --load-stub-base-border-radius: var(--border-radius-rounded-full);
+  --load-stub-base-surface-default: var(--palettes-neutral-50);
+  --load-stub-base-min-width: var(--spacing-16);
+  --load-stub-variants-size-24dp-14pt-stub-height: var(--spacing-3-5);
+  --load-stub-variants-size-24dp-14pt-base-height: var(--spacing-6);
+  --load-stub-variants-size-20dp-14pt-copy-stub-height: var(--spacing-3-5);
+  --load-stub-variants-size-20dp-14pt-copy-base-height: var(--spacing-5);
+  --load-stub-variants-size-16dp-12pt-stub-height: var(--spacing-3);
+  --load-stub-variants-size-16dp-12pt-base-height: var(--spacing-4);
+}

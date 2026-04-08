@@ -1,0 +1,15 @@
+export const navTitleDefaultSlotsBasePx = "1rem";
+export const navTitleDefaultSlotsBasePy = "0.375rem";
+export const navTitleDefaultSlotsBaseItemSpacing = "0.5rem";
+export const navTitleDefaultSlotsBaseLayout = "layout-row";
+export const navTitleDefaultSlotsBaseResizingW = "resizing-w-hug";
+export const navTitleDefaultSlotsBaseResizingH = "resizing-h-hug";
+export const navTitleDefaultSlotsLabelColor = "#526582";
+export const navTitleDefaultSlotsLabelTypography = "1rem/1.5rem Inter";
+export const navTitleDefaultSlotsLabelFontWeight = "600";
+export const navTitleDefaultSlotsIconColor = "#a0acbe";
+export const navTitleDefaultSlotsIconSize = "24dp";
+export const navTitleDefaultSlotsIconDensity = "compact";
+export const navTitleDefaultSlotsBadgeSemantic = "brand";
+export const navTitleDefaultSlotsBadgeSize = "xs";
+export const navTitleDefaultSlotsBadgeLeadingIcon = "false";

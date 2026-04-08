@@ -1,0 +1,17 @@
+.catalyst-app {
+  --semantic-colors-neutral: #000000;
+  --semantic-colors-info: #3C64B9;
+  --semantic-colors-error: #D24B4E;
+  --semantic-colors-warning: #E07315;
+  --semantic-colors-success: #339970;
+  --key-dimension-dppx-2-4: 2.4;
+  --key-dimension-dppx-2-5: 2.5;
+  --key-dimension-dppx-3: 3;
+  --key-dimension-dppx-2: 2;
+  --key-dimension-dppx-1: 1;
+  --key-colors-pale-silver: #eff3f3;
+  --key-colors-slate-blue: #374a67;
+  --key-colors-aqua-lime: #5cffad;
+  --key-colors-brand-color: #2AA298;
+  --key-dimension-dpr: var(--key-dimension-dppx-1);
+}

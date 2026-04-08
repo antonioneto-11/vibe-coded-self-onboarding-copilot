@@ -1,0 +1,277 @@
+{
+  "icon-button": {
+    "base": {
+      "border-radius": {
+        "value": "{border-radius.rounded-full}",
+        "type": "borderRadius"
+      },
+      "focus-ring-color": {
+        "value": "{primary.outline}",
+        "type": "color"
+      },
+      "focus-ring-width": {
+        "value": "{border-width.border-3}",
+        "type": "borderWidth"
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "px": {
+            "value": "{padding.px-2}",
+            "type": "spacing",
+            "description": "x-padding for small buttons"
+          },
+          "py": {
+            "value": "{padding.py-2}",
+            "type": "spacing",
+            "description": "y-padding for small buttons"
+          },
+          "icons": {
+            "density": {
+              "value": "default",
+              "type": "other"
+            },
+            "size": {
+              "value": "20dp",
+              "type": "other"
+            }
+          }
+        },
+        "md": {
+          "px": {
+            "value": "{padding.px-2-5}",
+            "type": "spacing",
+            "description": "x-padding for medium buttons"
+          },
+          "py": {
+            "value": "{padding.py-2-5}",
+            "type": "spacing",
+            "description": "y-padding for medium buttons"
+          },
+          "icons": {
+            "density": {
+              "value": "default",
+              "type": "other"
+            },
+            "size": {
+              "value": "20dp",
+              "type": "other"
+            }
+          }
+        },
+        "lg": {
+          "px": {
+            "value": "{padding.px-3}",
+            "type": "spacing",
+            "description": "x-padding for large buttons"
+          },
+          "py": {
+            "value": "{padding.py-3}",
+            "type": "spacing",
+            "description": "y-padding for large buttons"
+          },
+          "icons": {
+            "density": {
+              "value": "default",
+              "type": "other"
+            },
+            "size": {
+              "value": "24dp",
+              "type": "other"
+            }
+          }
+        },
+        "xl": {
+          "px": {
+            "value": "{padding.px-4}",
+            "type": "spacing",
+            "description": "x-padding for large buttons"
+          },
+          "py": {
+            "value": "{padding.py-4}",
+            "type": "spacing",
+            "description": "y-padding for large buttons"
+          },
+          "icons": {
+            "density": {
+              "value": "default",
+              "type": "other"
+            },
+            "size": {
+              "value": "24dp",
+              "type": "other"
+            }
+          }
+        }
+      },
+      "style": {
+        "standard": {
+          "surface": {
+            "default": {
+              "value": "rgba(76,76,76,0)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-none}"
+            },
+            "hover": {
+              "value": "rgba(76,76,76,0.08)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-low}"
+            },
+            "active": {
+              "value": "rgba(76,76,76,0.12)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-medium}"
+            },
+            "focus": {
+              "value": "rgba(76,76,76,0)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-none}"
+            },
+            "disabled": {
+              "value": "rgba(76,76,76,0)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-none}"
+            }
+          },
+          "on-surface": {
+            "default": {
+              "value": "{on-surface.default}",
+              "type": "color"
+            },
+            "disabled": {
+              "value": "rgba(76,76,76,0.24)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-disabled}"
+            }
+          }
+        },
+        "outlined": {
+          "surface": {
+            "default": {
+              "value": "rgba(76,76,76,0)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-none}"
+            },
+            "hover": {
+              "value": "rgba(41,161,151,0.12)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-low}"
+            },
+            "active": {
+              "value": "rgba(41,161,151,0.24)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-medium}"
+            },
+            "focus": {
+              "value": "rgba(76,76,76,0)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-none}"
+            },
+            "disabled": {
+              "value": "rgba(76,76,76,0)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-none}"
+            }
+          },
+          "on-surface": {
+            "default": {
+              "value": "{primary.tint-high}",
+              "type": "color"
+            },
+            "disabled": {
+              "value": "rgba(76,76,76,0.24)",
+              "type": "color",
+              "description": "{on-surface.default}x{opacity.opacity-disabled}"
+            }
+          },
+          "border-width": {
+            "value": "{border-width.border}",
+            "type": "borderWidth",
+            "description": "1px"
+          }
+        },
+        "tonal": {
+          "surface": {
+            "default": {
+              "value": "{primary-container.default}",
+              "type": "color"
+            },
+            "hover": {
+              "value": "{primary-container.tint-low}",
+              "type": "color"
+            },
+            "active": {
+              "value": "{primary-container.tint-medium}",
+              "type": "color"
+            },
+            "focus": {
+              "value": "{primary-container.tint-low}",
+              "type": "color"
+            },
+            "disabled": {
+              "value": "{primary-container.disabled}",
+              "type": "color"
+            }
+          },
+          "on-surface": {
+            "default": {
+              "value": "{on-primary-container.default}",
+              "type": "color"
+            },
+            "disabled": {
+              "value": "{on-primary-container.disabled}",
+              "type": "color"
+            }
+          }
+        },
+        "filled": {
+          "surface": {
+            "default": {
+              "value": "{primary.default}",
+              "type": "color"
+            },
+            "hover": {
+              "value": "{primary.tint-low}",
+              "type": "color"
+            },
+            "active": {
+              "value": "{primary.tint-medium}",
+              "type": "color"
+            },
+            "focus": {
+              "value": "{primary.tint-low}",
+              "type": "color"
+            },
+            "disabled": {
+              "value": "{primary.disabled}",
+              "type": "color"
+            }
+          },
+          "on-surface": {
+            "default": {
+              "value": "{on-primary.default}",
+              "type": "color"
+            },
+            "disabled": {
+              "value": "{on-primary.disabled}",
+              "type": "color"
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "base": {
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

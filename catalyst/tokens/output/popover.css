@@ -1,0 +1,32 @@
+.catalyst-app {
+  --popover-slots-badge-close-icon: false;
+  --popover-slots-badge-leading-icon: false;
+  --popover-slots-badge-size: sm;
+  --popover-slots-badge-semantic: brand;
+  --popover-slots-header-text-overflow: truncate;
+  --popover-slots-header-resizing-h: resizing-h-hug;
+  --popover-slots-header-resizing-w: resizing-w-fill;
+  --popover-slots-header-layout: layout-row;
+  --popover-slots-label-text-overflow: truncate;
+  --popover-slots-label-resizing-h: resizing-h-hug;
+  --popover-slots-label-resizing-w: resizing-w-fill;
+  --popover-slots-base-resizing-h: resizing-h-hug;
+  --popover-slots-base-resizing-w: resizing-w-hug;
+  --popover-slots-base-layout: layout-col;
+  --popover-variants-size-sm-header-item-spacing: var(--spacing-2);
+  --popover-slots-header-surface: var(--palettes-slate-blue-25);
+  --popover-slots-header-item-spacing: var(--spacing-2);
+  --popover-slots-label-font-weight: var(--font-weight-semibold);
+  --popover-slots-label-color: var(--palettes-slate-blue-650);
+  --popover-slots-base-offset: var(--spacing-1); /** this is for the popper.js offset */
+  --popover-slots-base-stroke: var(--palettes-slate-blue-75);
+  --popover-slots-base-surface: var(--palettes-slate-blue-0);
+  --popover-variants-size-sm-header-py: var(--padding-py-2);
+  --popover-variants-size-sm-header-px: var(--padding-px-4);
+  --popover-variants-size-sm-label-typography: var(--font-size-text-sm);
+  --popover-slots-header-py: var(--padding-py-4);
+  --popover-slots-header-px: var(--padding-px-6);
+  --popover-slots-label-typography: var(--font-size-text-base);
+  --popover-slots-base-border-radius: var(--border-radius-rounded-lg);
+  --popover-slots-base-box-shadow: var(--box-shadow-shadow-lg);
+}

@@ -1,0 +1,17 @@
+.catalyst-app {
+  --form-control-slots-helper-text-wrapper-text-overflow: truncate;
+  --form-control-slots-helper-text-wrapper-resizing-h: resizing-h-hug;
+  --form-control-slots-helper-text-wrapper-resizing-w: resizing-w-fill;
+  --form-control-slots-base-resizing-h: resizing-h-hug;
+  --form-control-slots-base-resizing-w: resizing-w-fixed;
+  --form-control-slots-base-layout: layout-column;
+  --form-control-slots-helper-text-text-overflow: truncate;
+  --form-control-slots-helper-text-resizing-h: resizing-h-hug;
+  --form-control-slots-helper-text-resizing-w: resizing-w-fill;
+  --form-control-variants-invalid-true-helper-text-color: var(--palettes-error-600);
+  --form-control-slots-base-item-spacing: var(--spacing-1);
+  --form-control-slots-helper-text-color: var(--palettes-slate-blue-450);
+  --form-control-slots-helper-text-font-weight: var(--font-weight-normal);
+  --form-control-variants-size-56dp-helper-text-typography: var(--font-size-text-sm);
+  --form-control-slots-helper-text-typography: var(--font-size-text-xs);
+}

@@ -1,0 +1,18 @@
+.catalyst-app {
+  --card-slots-base-resizing-h: resizing-h-hug;
+  --card-slots-base-resizing-w: resizing-w-hug;
+  --card-slots-base-layout: layout-column;
+  --card-slots-base-outline-offset: -1px;
+  --card-variants-elevation-0-base-box-shadow: var(--box-shadow-shadow-none);
+  --card-slots-base-outline-color: var(--palettes-slate-blue-75);
+  --card-slots-base-bg-color: var(--palettes-neutral-0);
+  --card-variants-full-width-content-true-base-py: var(--padding-py-0);
+  --card-variants-full-width-content-true-base-px: var(--padding-px-0);
+  --card-variants-elevation-3-base-box-shadow: var(--box-shadow-shadow-lg);
+  --card-variants-elevation-2-base-box-shadow: var(--box-shadow-shadow-md);
+  --card-variants-elevation-1-base-box-shadow: var(--box-shadow-shadow-sm);
+  --card-slots-base-border-radius: var(--border-radius-rounded-2xl);
+  --card-slots-base-outline-width: var(--border-width-border);
+  --card-slots-base-py: var(--padding-py-6);
+  --card-slots-base-px: var(--padding-px-6);
+}

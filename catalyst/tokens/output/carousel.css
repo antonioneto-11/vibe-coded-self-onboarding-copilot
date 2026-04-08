@@ -1,0 +1,9 @@
+.catalyst-app {
+  --carousel-slots-base-item-spacing: var(--spacing-3);
+  --carousel-card-variants-state-selected-outline-color: var(--palettes-brand-color-325);
+  --carousel-card-slots-base-border: var(--spacing-px);
+  --carousel-card-slots-base-bg-color: var(--palettes-brand-color-0);
+  --carousel-card-slots-base-outline-color: var(--palettes-slate-blue-300);
+  --carousel-slots-base-py: var(--padding-py-4);
+  --carousel-card-slots-base-border-radius: var(--border-radius-rounded-2xl);
+}

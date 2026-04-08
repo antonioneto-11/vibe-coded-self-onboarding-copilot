@@ -1,0 +1,11 @@
+.catalyst-app {
+  --modal-sidebar-content-slots-content-resizing-h: resizing-h-fill;
+  --modal-sidebar-content-slots-content-resizing-w: resizing-w-fill;
+  --modal-sidebar-content-slots-base-resizing-h: resizing-h-fill;
+  --modal-sidebar-content-slots-base-resizing-w: resizing-w-fill;
+  --modal-sidebar-content-slots-base-layout: layout-row;
+  --modal-sidebar-content-slots-sidebar-item-leading-icon: false; /** This is an override to setting leading icons on the nav items are false */
+  --modal-sidebar-content-slots-sidebar-resizing-h: resizing-h-fill;
+  --modal-sidebar-content-slots-sidebar-resizing-w: resizing-w-hug;
+  --modal-sidebar-content-slots-sidebar-py: var(--spacing-4);
+}

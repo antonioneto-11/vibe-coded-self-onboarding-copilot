@@ -1,0 +1,140 @@
+{
+  "data-color-sets": {
+    "default": {
+      "default": {
+        "default": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.brand-color.450}",
+          "type": "color"
+        }
+      }
+    },
+    "color-set-1": {
+      "data-point-1": {
+        "default": {
+          "value": "{palettes.info.200}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.info.250}",
+          "type": "color"
+        }
+      },
+      "data-point-2": {
+        "default": {
+          "value": "{palettes.info.400}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.info.450}",
+          "type": "color"
+        }
+      },
+      "data-point-3": {
+        "default": {
+          "value": "{palettes.info.600}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.info.650}",
+          "type": "color"
+        }
+      },
+      "data-point-4": {
+        "default": {
+          "value": "{palettes.info.800}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.info.850}",
+          "type": "color"
+        }
+      },
+      "data-point-5": {
+        "default": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.brand-color.450}",
+          "type": "color"
+        }
+      }
+    },
+    "color-set-2": {
+      "data-point-1": {
+        "default": {
+          "value": "{palettes.neutral.200}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.neutral.300}",
+          "type": "color"
+        }
+      },
+      "data-point-2": {
+        "default": {
+          "value": "{palettes.neutral.400}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.neutral.500}",
+          "type": "color"
+        }
+      },
+      "data-point-3": {
+        "default": {
+          "value": "{palettes.neutral.600}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.neutral.700}",
+          "type": "color"
+        }
+      },
+      "data-point-4": {
+        "default": {
+          "value": "{palettes.neutral.800}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.neutral.900}",
+          "type": "color"
+        }
+      },
+      "data-point-5": {
+        "default": {
+          "value": "{palettes.neutral.900}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.neutral.800}",
+          "type": "color"
+        }
+      },
+      "data-point-6": {
+        "default": {
+          "value": "{palettes.aqua-lime.100}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.aqua-lime.150}",
+          "type": "color"
+        }
+      },
+      "data-point-7": {
+        "default": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.brand-color.450}",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

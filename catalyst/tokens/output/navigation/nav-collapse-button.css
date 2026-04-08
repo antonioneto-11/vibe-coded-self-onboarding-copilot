@@ -1,0 +1,17 @@
+.catalyst-app {
+  --nav-collapse-button-variants-collapse-true-icon-glyph: chevron_right;
+  --nav-collapse-button-slots-base-resizing-h: resizing-h-hug;
+  --nav-collapse-button-slots-base-resizing-w: resizing-w-hug;
+  --nav-collapse-button-slots-icon-glyph: chevron_left;
+  --nav-collapse-button-slots-icon-density: compact;
+  --nav-collapse-button-slots-icon-size: 16dp;
+  --nav-collapse-button-slots-base-border-radius: var(--border-radius-rounded-full);
+  --nav-collapse-button-slots-base-border-color: var(--palettes-info-25);
+  --nav-collapse-button-slots-base-on-surface-default: var(--palettes-neutral-425);
+  --nav-collapse-button-slots-base-surface-active: var(--palettes-info-75);
+  --nav-collapse-button-slots-base-surface-hover: var(--palettes-info-50);
+  --nav-collapse-button-slots-base-surface-default: var(--palettes-info-0);
+  --nav-collapse-button-base-border-width: var(--border-width-border);
+  --nav-collapse-button-slots-base-py: var(--padding-py-1);
+  --nav-collapse-button-slots-base-px: var(--padding-px-1);
+}

@@ -1,0 +1,186 @@
+{
+  "select-input": {
+    "variants": {
+      "state": {
+        "focus": {
+          "trailing-icon": {
+            "glyph": {
+              "value": "expand_less",
+              "type": "other"
+            }
+          }
+        },
+        "invalid": {
+          "trailing-icon": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "disabled": {
+        "true": {
+          "trailing-icon": {
+            "color": {
+              "value": "{palettes.neutral.300}",
+              "type": "color"
+            }
+          }
+        }
+      },
+      "style": {
+        "filled": {
+          "trailing-icon-wrapper": {
+            "bg-color": {
+              "value": "{palettes.neutral.50}",
+              "type": "color"
+            },
+            "border-radius-tr": {
+              "value": "{border-radius.rounded-lg}",
+              "type": "borderRadius"
+            },
+            "border-radius-br": {
+              "value": "{border-radius.rounded-lg}",
+              "type": "borderRadius"
+            },
+            "outline-width": {
+              "value": "2px",
+              "type": "borderWidth"
+            }
+          },
+          "base": {
+            "pr": {
+              "value": "{padding.pr-0}",
+              "type": "spacing"
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "trailing-icon": {
+        "color": {
+          "value": "{palettes.neutral.600}",
+          "type": "color"
+        }
+      },
+      "trailling-icon": {
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "expand_more",
+          "type": "other"
+        }
+      }
+    },
+    "compound-variants": {
+      "style-filled-and-size-56dp": {
+        "trailing-icon-wrapper": {
+          "height": {
+            "value": "{spacing.14}",
+            "type": "sizing"
+          },
+          "px": {
+            "value": "{padding.px-3-5}",
+            "type": "spacing"
+          }
+        }
+      },
+      "style-filled-and-size-56dp-and-state-focus": {
+        "trailing-icon-wrapper": {
+          "height": {
+            "value": "3.25rem",
+            "type": "sizing"
+          },
+          "pr": {
+            "value": "{padding.pr-3}",
+            "type": "spacing"
+          }
+        }
+      },
+      "style-filled-and-size-40dp-and-state-focus": {
+        "trailing-icon-wrapper": {
+          "height": {
+            "value": "{spacing.9}",
+            "type": "sizing"
+          }
+        }
+      },
+      "style-filled-and-size-40dp": {
+        "trailing-icon-wrapper": {
+          "height": {
+            "value": "{spacing.10}",
+            "type": "sizing"
+          },
+          "px": {
+            "value": "{padding.px-2}",
+            "type": "spacing"
+          }
+        }
+      },
+      "style-filled-and-state-hover": {
+        "trailing-icon-wrapper": {
+          "bg-color": {
+            "value": "{palettes.brand-color.75}",
+            "type": "color"
+          }
+        }
+      },
+      "style-filled-and-state-active": {
+        "trailing-icon-wrapper": {
+          "bg-color": {
+            "value": "{palettes.brand-color.100}",
+            "type": "color"
+          }
+        }
+      },
+      "style-filled-and-disabled-true": {
+        "trailing-icon-wrapper": {
+          "bg-color": {
+            "value": "{palettes.neutral.100}",
+            "type": "color"
+          }
+        }
+      },
+      "style-filled-and-state-invalid": {
+        "trailing-icon-wrapper": {
+          "bg-color": {
+            "value": "{palettes.error.50}",
+            "type": "color"
+          }
+        }
+      },
+      "style-filled-and-state-invalid-hover": {
+        "trailing-icon-wrapper": {
+          "bg-color": {
+            "value": "{palettes.error.75}",
+            "type": "color"
+          }
+        }
+      },
+      "style-filled-and-state-invalid-active": {
+        "trailing-icon-wrapper": {
+          "bg-color": {
+            "value": "{palettes.error.100}",
+            "type": "color"
+          }
+        }
+      },
+      "style-filled-and-state-focus": {
+        "base": {
+          "pr": {
+            "value": "{padding.pr-0-5}",
+            "type": "spacing"
+          }
+        }
+      }
+    }
+  }
+}

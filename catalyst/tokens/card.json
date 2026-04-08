@@ -1,0 +1,98 @@
+{
+  "card": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-6}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-6}",
+          "type": "spacing"
+        },
+        "bg-color": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "outline-color": {
+          "value": "{palettes.slate-blue.75}",
+          "type": "color"
+        },
+        "outline-width": {
+          "value": "{border-width.border}",
+          "type": "borderWidth"
+        },
+        "outline-offset": {
+          "value": "-1px",
+          "type": "borderWidth"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-2xl}",
+          "type": "borderRadius"
+        },
+        "layout": {
+          "value": "layout-column",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "elevation": {
+        "0": {
+          "base": {
+            "box-shadow": {
+              "value": "{box-shadow.shadow-none}",
+              "type": "boxShadow"
+            }
+          }
+        },
+        "1": {
+          "base": {
+            "box-shadow": {
+              "value": "{box-shadow.shadow-sm}",
+              "type": "boxShadow"
+            }
+          }
+        },
+        "2": {
+          "base": {
+            "box-shadow": {
+              "value": "{box-shadow.shadow-md}",
+              "type": "boxShadow"
+            }
+          }
+        },
+        "3": {
+          "base": {
+            "box-shadow": {
+              "value": "{box-shadow.shadow-lg}",
+              "type": "boxShadow"
+            }
+          }
+        }
+      },
+      "full-width-content": {
+        "true": {
+          "base": {
+            "px": {
+              "value": "{padding.px-0}",
+              "type": "spacing"
+            },
+            "py": {
+              "value": "{padding.py-0}",
+              "type": "spacing"
+            }
+          }
+        }
+      }
+    }
+  }
+}

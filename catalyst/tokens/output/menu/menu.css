@@ -1,0 +1,14 @@
+.catalyst-app {
+  --menu-slots-base-resizing-h: resizing-h-hug;
+  --menu-slots-base-resizing-w: resizing-w-hug;
+  --menu-slots-base-layout: layout-col;
+  --menu-variants-style-action-dropdown-base: var(--palettes-brand-color-425);
+  --menu-variants-style-company-dropdown-base: var(--palettes-info-50);
+  --menu-slots-base-offset: var(--spacing-1);
+  --menu-variants-style-action-dropdown-px: var(--padding-px-1);
+  --menu-variants-style-company-dropdown-px: var(--padding-px-1);
+  --menu-variants-style-default-base: var(--surface-container-default);
+  --menu-slots-base-py: var(--padding-py-1);
+  --menu-slots-base-box-shadow: var(--box-shadow-shadow-md);
+  --menu-slots-base-border-radius: var(--border-radius-rounded-xl);
+}

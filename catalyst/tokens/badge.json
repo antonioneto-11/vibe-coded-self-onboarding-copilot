@@ -1,0 +1,376 @@
+{
+  "badge": {
+    "variants": {
+      "size": {
+        "24dp": {
+          "base": {
+            "px": {
+              "value": "{spacing.2}",
+              "type": "spacing"
+            },
+            "item-spacing": {
+              "value": "{spacing.1}",
+              "type": "spacing"
+            },
+            "height": {
+              "value": "{spacing.6}",
+              "type": "sizing"
+            }
+          },
+          "label": {
+            "typography": {
+              "value": "{font-size.text-xs}",
+              "type": "typography"
+            }
+          },
+          "leading-emoji": {
+            "typography": {
+              "value": "{font-size.text-base}",
+              "type": "typography"
+            }
+          },
+          "leading-icon": {
+            "size": {
+              "value": "16dp",
+              "type": "other"
+            }
+          },
+          "close-icon": {
+            "size": {
+              "value": "16dp",
+              "type": "other"
+            }
+          }
+        },
+        "20dp": {
+          "base": {
+            "px": {
+              "value": "{spacing.1-5}",
+              "type": "spacing"
+            },
+            "item-spacing": {
+              "value": "{spacing.0-75}",
+              "type": "spacing"
+            },
+            "height": {
+              "value": "{spacing.5}",
+              "type": "sizing"
+            }
+          },
+          "label": {
+            "typography": {
+              "value": "{font-size.text-xs}",
+              "type": "typography"
+            }
+          },
+          "leading-emoji": {
+            "typography": {
+              "value": "{font-size.text-base}",
+              "type": "typography"
+            }
+          },
+          "leading-icon": {
+            "size": {
+              "value": "16dp",
+              "type": "other"
+            }
+          },
+          "close-icon": {
+            "size": {
+              "value": "16dp",
+              "type": "other"
+            }
+          }
+        },
+        "32dp": {
+          "base": {
+            "height": {
+              "value": "{spacing.8}",
+              "type": "sizing"
+            },
+            "px": {
+              "value": "{spacing.3}",
+              "type": "spacing"
+            },
+            "item-spacing": {
+              "value": "{spacing.1-5}",
+              "type": "spacing"
+            }
+          },
+          "label": {
+            "typography": {
+              "value": "{font-size.text-xs}",
+              "type": "typography"
+            }
+          },
+          "leading-emoji": {
+            "typography": {
+              "value": "{font-size.text-base}",
+              "type": "typography"
+            }
+          },
+          "leading-icon": {
+            "size": {
+              "value": "16dp",
+              "type": "other"
+            }
+          },
+          "close-icon": {
+            "size": {
+              "value": "16dp",
+              "type": "other"
+            }
+          }
+        },
+        "40dp": {
+          "base": {
+            "height": {
+              "value": "{spacing.10}",
+              "type": "sizing"
+            },
+            "px": {
+              "value": "{spacing.3}",
+              "type": "spacing"
+            },
+            "item-spacing": {
+              "value": "{spacing.2}",
+              "type": "spacing"
+            }
+          },
+          "label": {
+            "typography": {
+              "value": "{font-size.text-sm}",
+              "type": "typography"
+            }
+          },
+          "leading-emoji": {
+            "typography": {
+              "value": "{font-size.text-lg}",
+              "type": "typography"
+            }
+          },
+          "leading-icon": {
+            "size": {
+              "value": "20dp",
+              "type": "other"
+            }
+          },
+          "close-icon": {
+            "size": {
+              "value": "20dp",
+              "type": "other"
+            }
+          }
+        }
+      },
+      "semantic": {
+        "brand": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.50}",
+              "type": "color"
+            }
+          },
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.brand-color.500}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.brand-color.500}",
+              "type": "color"
+            }
+          },
+          "close-icon": {
+            "color": {
+              "value": "{palettes.brand-color.500}",
+              "type": "color"
+            }
+          }
+        },
+        "success": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.success.50}",
+              "type": "color"
+            }
+          },
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.success.500}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.success.500}",
+              "type": "color"
+            }
+          },
+          "close-icon": {
+            "color": {
+              "value": "{palettes.success.500}",
+              "type": "color"
+            }
+          }
+        },
+        "warning": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.warning.50}",
+              "type": "color"
+            }
+          },
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.warning.500}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.warning.500}",
+              "type": "color"
+            }
+          },
+          "close-icon": {
+            "color": {
+              "value": "{palettes.warning.500}",
+              "type": "color"
+            }
+          }
+        },
+        "error": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.error.50}",
+              "type": "color"
+            }
+          },
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          },
+          "close-icon": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          }
+        },
+        "info": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.info.50}",
+              "type": "color"
+            }
+          },
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.info.500}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.info.500}",
+              "type": "color"
+            }
+          },
+          "close-icon": {
+            "color": {
+              "value": "{palettes.info.500}",
+              "type": "color"
+            }
+          }
+        },
+        "neutral": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.neutral.50}",
+              "type": "color"
+            }
+          },
+          "leading-icon": {
+            "color": {
+              "value": "{palettes.neutral.500}",
+              "type": "color"
+            }
+          },
+          "label": {
+            "color": {
+              "value": "{palettes.neutral.500}",
+              "type": "color"
+            }
+          },
+          "close-icon": {
+            "color": {
+              "value": "{palettes.neutral.500}",
+              "type": "color"
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "label": {
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "base": {
+        "border-radius": {
+          "value": "{border-radius.rounded-lg}",
+          "type": "borderRadius"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "leading-icon": {
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "fiber_manual_record",
+          "type": "other"
+        }
+      },
+      "close-icon": {
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "close",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

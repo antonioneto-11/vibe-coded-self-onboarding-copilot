@@ -1,0 +1,13 @@
+.catalyst-app {
+  --carousel-slots-right-button-glyph: chevron_right;
+  --carousel-slots-right-button-size: sm;
+  --carousel-slots-right-button-style: outlined;
+  --carousel-slots-right-button-position: relative;
+  --carousel-slots-left-button-glyph: chevron_left;
+  --carousel-slots-left-button-size: sm;
+  --carousel-slots-left-button-style: outlined;
+  --carousel-slots-left-button-position: relative;
+  --carousel-slots-layout: layout-col;
+  --carousel-slots-base-gradient-mask: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5) 21%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0.5) 79%, rgba(0, 0, 0, 0));
+  --carousel-slots-base-item-spacing: var(--spacing-3);
+}

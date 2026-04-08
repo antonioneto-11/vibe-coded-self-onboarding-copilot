@@ -1,0 +1,145 @@
+{
+  "popover": {
+    "slots": {
+      "base": {
+        "box-shadow": {
+          "value": "{box-shadow.shadow-lg}",
+          "type": "boxShadow"
+        },
+        "surface": {
+          "value": "{palettes.slate-blue.0}",
+          "type": "color"
+        },
+        "stroke": {
+          "value": "{palettes.slate-blue.75}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-lg}",
+          "type": "borderRadius"
+        },
+        "offset": {
+          "value": "{spacing.1}",
+          "type": "spacing",
+          "description": "this is for the popper.js offset"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "label": {
+        "color": {
+          "value": "{palettes.slate-blue.650}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-base}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "header": {
+        "px": {
+          "value": "{padding.px-6}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-4}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "surface": {
+          "value": "{palettes.slate-blue.25}",
+          "type": "color"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "badge": {
+        "semantic": {
+          "value": "brand",
+          "type": "other"
+        },
+        "size": {
+          "value": "sm",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "boolean"
+        },
+        "close-icon": {
+          "value": "false",
+          "type": "boolean"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "sm": {
+          "label": {
+            "typography": {
+              "value": "{font-size.text-sm}",
+              "type": "typography"
+            }
+          },
+          "header": {
+            "px": {
+              "value": "{padding.px-4}",
+              "type": "spacing"
+            },
+            "py": {
+              "value": "{padding.py-2}",
+              "type": "spacing"
+            },
+            "item-spacing": {
+              "value": "{spacing.2}",
+              "type": "spacing"
+            }
+          }
+        }
+      }
+    }
+  }
+}

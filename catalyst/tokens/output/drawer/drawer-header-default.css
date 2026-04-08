@@ -1,0 +1,23 @@
+.catalyst-app {
+  --drawer-header-default-slots-close-button-glyph: close;
+  --drawer-header-default-slots-close-button-size: lg;
+  --drawer-header-default-slots-close-button-style: standard;
+  --drawer-header-default-slots-title-text-overflow: truncate;
+  --drawer-header-default-slots-title-resizing-h: resizing-h-hug;
+  --drawer-header-default-slots-title-resizing-w: resizing-w-fill;
+  --drawer-header-default-slots-header-content-text-overflow: truncate;
+  --drawer-header-default-slots-header-content-resizing-h: resizing-h-hug;
+  --drawer-header-default-slots-header-content-resizing-w: resizing-w-fill;
+  --drawer-header-default-slots-header-content-layout: layout-row;
+  --drawer-header-default-slots-base-resizing-h-hug: resizing-w-fill;
+  --drawer-header-default-slots-base-resizing-w: resizing-w-fill;
+  --drawer-header-default-slots-base-layout: layout-col;
+  --drawer-header-default-slots-title-font-weight: var(--font-weight-semibold);
+  --drawer-header-default-slots-title-color: var(--palettes-slate-blue-575);
+  --drawer-header-default-slots-divider-bg-color: var(--palettes-neutral-100);
+  --drawer-header-default-slots-divider-height: var(--spacing-px);
+  --drawer-header-default-slots-title-typography: var(--font-size-text-base);
+  --drawer-header-default-slots-header-content-py: var(--padding-py-3);
+  --drawer-header-default-slots-header-content-pr: var(--padding-pr-3);
+  --drawer-header-default-slots-header-content-pl: var(--padding-pl-6);
+}

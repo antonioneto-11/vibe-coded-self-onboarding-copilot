@@ -1,0 +1,28 @@
+.catalyst-app {
+  --data-color-sets-color-set-2-data-point-7-hover: var(--palettes-brand-color-450);
+  --data-color-sets-color-set-2-data-point-7-default: var(--palettes-brand-color-400);
+  --data-color-sets-color-set-2-data-point-6-hover: var(--palettes-aqua-lime-150);
+  --data-color-sets-color-set-2-data-point-6-default: var(--palettes-aqua-lime-100);
+  --data-color-sets-color-set-2-data-point-5-hover: var(--palettes-neutral-800);
+  --data-color-sets-color-set-2-data-point-5-default: var(--palettes-neutral-900);
+  --data-color-sets-color-set-2-data-point-4-hover: var(--palettes-neutral-900);
+  --data-color-sets-color-set-2-data-point-4-default: var(--palettes-neutral-800);
+  --data-color-sets-color-set-2-data-point-3-hover: var(--palettes-neutral-700);
+  --data-color-sets-color-set-2-data-point-3-default: var(--palettes-neutral-600);
+  --data-color-sets-color-set-2-data-point-2-hover: var(--palettes-neutral-500);
+  --data-color-sets-color-set-2-data-point-2-default: var(--palettes-neutral-400);
+  --data-color-sets-color-set-2-data-point-1-hover: var(--palettes-neutral-300);
+  --data-color-sets-color-set-2-data-point-1-default: var(--palettes-neutral-200);
+  --data-color-sets-color-set-1-data-point-5-hover: var(--palettes-brand-color-450);
+  --data-color-sets-color-set-1-data-point-5-default: var(--palettes-brand-color-400);
+  --data-color-sets-color-set-1-data-point-4-hover: var(--palettes-info-850);
+  --data-color-sets-color-set-1-data-point-4-default: var(--palettes-info-800);
+  --data-color-sets-color-set-1-data-point-3-hover: var(--palettes-info-650);
+  --data-color-sets-color-set-1-data-point-3-default: var(--palettes-info-600);
+  --data-color-sets-color-set-1-data-point-2-hover: var(--palettes-info-450);
+  --data-color-sets-color-set-1-data-point-2-default: var(--palettes-info-400);
+  --data-color-sets-color-set-1-data-point-1-hover: var(--palettes-info-250);
+  --data-color-sets-color-set-1-data-point-1-default: var(--palettes-info-200);
+  --data-color-sets-default-default-hover: var(--palettes-brand-color-450);
+  --data-color-sets-default-default-default: var(--palettes-brand-color-400);
+}

@@ -1,0 +1,61 @@
+{
+  "tooltip": {
+    "slots": {
+      "text": {
+        "color": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "width": {
+          "value": "fit-content",
+          "type": "sizing"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "text-overflow": {
+          "value": "ellipsis",
+          "type": "other"
+        }
+      },
+      "base": {
+        "surface": {
+          "value": "{palettes.neutral.1000}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-lg}",
+          "type": "borderRadius"
+        },
+        "max-width": {
+          "value": "{spacing.96}",
+          "type": "sizing"
+        },
+        "px": {
+          "value": "{padding.px-3}",
+          "type": "spacing",
+          "description": "this is for the popper.js offset"
+        },
+        "py": {
+          "value": "{padding.py-2}",
+          "type": "spacing",
+          "description": "this is for the popper.js offset"
+        },
+        "offset": {
+          "value": "{spacing.1}",
+          "type": "spacing",
+          "description": "this is for the popper.js offset"
+        },
+        "box-shadow": {
+          "value": "{box-shadow.shadow-sm}",
+          "type": "boxShadow"
+        }
+      }
+    }
+  }
+}

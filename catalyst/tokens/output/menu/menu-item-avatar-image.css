@@ -1,0 +1,32 @@
+.catalyst-app {
+  --menu-item-avatar-image-slots-content-text-overflow: truncate;
+  --menu-item-avatar-image-slots-content-resizing-h: resizing-w-hug;
+  --menu-item-avatar-image-slots-content-resizing-w: resizing-w-fill;
+  --menu-item-avatar-image-slots-content-layout: layout-col;
+  --menu-item-avatar-image-slots-avatar-rounded: false;
+  --menu-item-avatar-image-slots-avatar-size: sm;
+  --menu-item-avatar-image-slots-header-text-overflow: truncate;
+  --menu-item-avatar-image-slots-header-resizing-h: resizing-w-hug;
+  --menu-item-avatar-image-slots-header-resizing-w: resizing-w-fill;
+  --menu-item-avatar-image-slots-label-text-overflow: truncate;
+  --menu-item-avatar-image-slots-label-resizing-h: resizing-w-hug;
+  --menu-item-avatar-image-slots-label-resizing-w: resizing-w-fill;
+  --menu-item-avatar-image-slots-base-resizing-h: resizing-w-hug;
+  --menu-item-avatar-image-slots-base-resizing-w: resizing-w-fixed;
+  --menu-item-avatar-image-slots-base-layout: layout-row;
+  --menu-item-avatar-image-slots-header-font-weight: var(--font-weight-medium);
+  --menu-item-avatar-image-slots-label-font-weight: var(--font-weight-semibold);
+  --menu-item-avatar-image-slots-base-width: var(--spacing-60);
+  --menu-item-avatar-image-slots-base-focus: var(--palettes-info-100);
+  --menu-item-avatar-image-slots-base-active: var(--palettes-info-100);
+  --menu-item-avatar-image-slots-base-hover: var(--palettes-info-75);
+  --menu-item-avatar-image-slots-base-default: var(--palettes-info-50);
+  --menu-item-avatar-image-slots-base-item-spacing: var(--spacing-2);
+  --menu-item-avatar-image-slots-header-typography: var(--font-size-text-xs);
+  --menu-item-avatar-image-slots-header-color: var(--on-surface-highlight-medium);
+  --menu-item-avatar-image-slots-label-typography: var(--font-size-text-sm);
+  --menu-item-avatar-image-slots-label-color: var(--on-surface-default);
+  --menu-item-avatar-image-slots-base-border-radius: var(--border-radius-rounded-xl);
+  --menu-item-avatar-image-slots-base-py: var(--padding-py-2);
+  --menu-item-avatar-image-slots-base-px: var(--padding-px-2);
+}

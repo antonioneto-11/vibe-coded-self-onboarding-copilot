@@ -1,0 +1,12 @@
+.catalyst-app {
+  --table-body-cell-checkbox-variants-style-default-on-surface-hover: var(--palettes-neutral-300);
+  --table-body-cell-checkbox-variants-density-default-font-weight: var(--font-weight-normal);
+  --table-body-cell-checkbox-variants-density-default-item-spacing: var(--spacing-2);
+  --table-body-cell-checkbox-variants-style-default-on-surface-default: var(--on-surface-default);
+  --table-body-cell-checkbox-variants-style-default-surface-active: var(--surface-tint-medium);
+  --table-body-cell-checkbox-variants-style-default-surface-hover: var(--surface-tint-low);
+  --table-body-cell-checkbox-variants-style-default-surface-default: var(--surface-container-default);
+  --table-body-cell-checkbox-variants-density-default-typography: var(--font-size-text-sm);
+  --table-body-cell-checkbox-variants-density-default-py: var(--padding-py-0-5);
+  --table-body-cell-checkbox-variants-density-default-px: var(--padding-px-0);
+}

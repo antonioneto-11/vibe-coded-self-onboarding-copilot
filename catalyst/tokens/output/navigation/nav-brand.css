@@ -1,0 +1,12 @@
+.catalyst-app {
+  --nav-brand-slots-base-resizing-h: resizing-w-fixed;
+  --nav-brand-slots-base-resizing-w: resizing-w-hug;
+  --nav-brand-variants-collapse-true-base-resizing-w: resizing-w-fixed;
+  --nav-brand-slot-logotype-color-1: var(--palettes-slate-blue-525);
+  --nav-brand-slot-logomark-color-2: var(--palettes-brand-color-425);
+  --nav-brand-slot-logomark-color-1: var(--palettes-slate-blue-525);
+  --nav-brand-slots-base-height: var(--spacing-9);
+  --nav-brand-variants-collapse-true-base-width: var(--spacing-9);
+  --nav-brand-slots-base-px: var(--padding-px-2);
+  --nav-brand-variants-collapse-true-base-px: var(--padding-px-0);
+}

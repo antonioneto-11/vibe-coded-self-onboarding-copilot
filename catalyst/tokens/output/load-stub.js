@@ -1,0 +1,9 @@
+export const loadStubVariantsSize16dp12ptBaseHeight = "1rem";
+export const loadStubVariantsSize16dp12ptStubHeight = "0.75rem";
+export const loadStubVariantsSize20dp14ptCopyBaseHeight = "1.25rem";
+export const loadStubVariantsSize20dp14ptCopyStubHeight = "0.875rem";
+export const loadStubVariantsSize24dp14ptBaseHeight = "1.5rem";
+export const loadStubVariantsSize24dp14ptStubHeight = "0.875rem";
+export const loadStubBaseMinWidth = "4rem";
+export const loadStubBaseSurfaceDefault = "#f1f1f1";
+export const loadStubBaseBorderRadius = "9999px";

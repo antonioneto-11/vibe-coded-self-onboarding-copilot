@@ -1,0 +1,75 @@
+body {
+  margin: 0;
+}
+
+button:focus {
+  outline: none;
+}
+
+.layout-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.layout-wrap {
+  flex-wrap: wrap;
+}
+
+/* Column oriented */
+
+.layout-col > .resizing-w-fill {
+  align-self: stretch;
+}
+
+.layout-col > .resizing-w-fixed,
+.layout-col > .resizing-w-hug {
+  flex: 1 1 0%;
+}
+
+.layout-col > .resizing-h-fill {
+  flex: 1 1 auto;
+  align-self: flex-start;
+}
+
+.layout-col > .resizing-h-fixed,
+.layout-col > .resizing-h-hug {
+  flex: 0 1 auto;
+}
+
+/* Column - conflicts */
+
+.layout-col > .resizing-w-fill.resizing-h-fill {
+  flex: 1 1 auto;
+  align-self: stretch;
+}
+
+.layout-col > .resizing-w-fixed.resizing-h-fixed,
+.layout-col > .resizing-w-hug.resizing-h-hug {
+  flex: 0 1 auto;
+  align-self: flex-start;
+}
+
+/* Row oriented */
+
+.layout-row > .resizing-h-fill {
+  align-self: stretch;
+}
+
+.layout-row > .resizing-h-fixed,
+.layout-row > .resizing-h-hug {
+  align-self: flex-start;
+}
+
+.layout-row > .resizing-w-fill {
+  flex: 1 1 0%;
+}
+
+.layout-row > .resizing-w-fixed,
+.layout-row > .resizing-w-hug {
+  flex: none;
+}

@@ -1,0 +1,86 @@
+{
+  "modal-footer-default": {
+    "slots": {
+      "content": {
+        "px": {
+          "value": "{padding.px-6}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.px-6}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.3}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "align": {
+          "value": "right",
+          "type": "other"
+        }
+      },
+      "primary-button": {
+        "style": {
+          "value": "filled",
+          "type": "other"
+        },
+        "size": {
+          "value": "md",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      },
+      "secondary-button": {
+        "style": {
+          "value": "outlined",
+          "type": "other"
+        },
+        "size": {
+          "value": "md",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      },
+      "base": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

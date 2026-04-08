@@ -1,0 +1,11 @@
+export const searchInputSlotsBorderRadius = "9999px";
+export const searchInputSlotsSearchIconColor = "#a0acbe";
+export const searchInputSlotsSearchIconDensity = "default";
+export const searchInputSlotsSearchIconSize = "20dp";
+export const searchInputSlotsSearchIconGlyph = "search";
+export const searchInputSlotsClearIconColor = "#405370";
+export const searchInputSlotsClearButtonDensity = "default";
+export const searchInputSlotsClearButtonSize = "24dp";
+export const searchInputSlotsClearButtonGlyph = "close";
+export const searchInputSlotsPaddingRight = "0.75rem";
+export const searchInputSlotsPaddingLeft = "1rem";

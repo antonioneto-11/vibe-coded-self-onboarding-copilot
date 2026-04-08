@@ -1,0 +1,22 @@
+.catalyst-app {
+  --date-range-picker-slots-button-next-glyph: chevron_right;
+  --date-range-picker-slots-button-next-size: sm;
+  --date-range-picker-slots-button-next-style: standard;
+  --date-range-picker-slots-button-previous-glyph: chevron_left;
+  --date-range-picker-slots-button-previous-size: sm;
+  --date-range-picker-slots-button-previous-style: standard;
+  --date-range-picker-slots-grid-header-height: var(--spacing-9);
+  --date-range-picker-slots-grid-header-width: var(--spacing-9);
+  --date-range-picker-slots-grid-header-label-font-weight: var(--font-weight-semibold);
+  --date-range-picker-slots-grid-header-label-color: var(--palettes-neutral-700);
+  --date-range-picker-slots-month-year-label-font-weight: var(--font-weight-semibold);
+  --date-range-picker-slots-month-year-label-color: var(--palettes-neutral-700);
+  --date-range-picker-slots-base-bg-color: var(--palettes-neutral-0);
+  --date-range-picker-slots-base-item-spacing: var(--spacing-2);
+  --date-range-picker-slots-grid-header-label-typography: var(--font-size-text-sm);
+  --date-range-picker-slots-month-year-label-typography: var(--font-size-text-base);
+  --date-range-picker-slots-base-box-shadow: var(--box-shadow-shadow-md);
+  --date-range-picker-slots-base-border-radius: var(--border-radius-rounded-2xl);
+  --date-range-picker-slots-base-py: var(--padding-py-4);
+  --date-range-picker-slots-base-px: var(--padding-px-4);
+}

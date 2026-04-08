@@ -1,0 +1,692 @@
+.catalyst-app {
+  --box-shadow-shadow-none: 0 0 0 0 rgba(0,0,0,0); /** shadow-none	box-shadow: 0 0 #0000 */
+  --font-family: var(--theme-font-family, 'Inter');
+  --font-weight-black: 900;
+  --font-weight-extrabold: 800;
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --font-weight-light: 300;
+  --font-weight-extralight: 200;
+  --font-weight-font-thin: 100;
+  --border-radius-rounded-full: 9999px;
+  --opacity-opacity-100: 1;
+  --opacity-opacity-95: 0.95;
+  --opacity-opacity-90: 0.9;
+  --opacity-opacity-80: 0.8;
+  --opacity-opacity-70: 0.7;
+  --opacity-opacity-60: 0.6;
+  --opacity-opacity-50: 0.5;
+  --opacity-opacity-40: 0.4;
+  --opacity-opacity-3: 0.3;
+  --opacity-opacity-25: 0.25;
+  --opacity-opacity-20: 0.2;
+  --opacity-opacity-10: 0.1;
+  --opacity-opacity-5: 0.05;
+  --opacity-opacity-0: 0;
+  --box-shadow-shadow-inner: inset 0 var(--spacing-0-5) var(--spacing-1) 0 rgba(0,0,0,0.05); /** box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05) */
+  --box-shadow-shadow-2xl: 0 var(--spacing-6) var(--spacing-12) var(--spacing-neg3) rgba(0,0,0,0.25); /** box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25) */
+  --box-shadow-shadow-xl: 0 var(--spacing-5) var(--spacing-6) var(--spacing-neg1-5) rgba(0,0,0,0.1), 0 var(--spacing-2) var(--spacing-2-5) var(--spacing-neg1-5) rgba(0,0,0,0.1); /** box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1) */
+  --box-shadow-shadow-lg: 0 var(--spacing-2-5) var(--spacing-3-5) var(--spacing-neg0-75) rgba(0,0,0,0.1), 0 var(--spacing-1) var(--spacing-1-5) var(--spacing-neg1) rgba(0,0,0,0.1); /** box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) */
+  --box-shadow-shadow-md: 0 var(--spacing-1) var(--spacing-1-5) var(--spacing-neg0-25) rgba(0,0,0,0.1), 0 var(--spacing-0-5) var(--spacing-1) var(--spacing-neg0-5) rgba(0,0,0,0.1); /** box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1) */
+  --box-shadow-shadow: 0 var(--spacing-0-25) var(--spacing-0-75) 0 rgba(0,0,0,0.1), 0 var(--spacing-0-25) var(--spacing-0-5) var(--spacing-neg0-25) rgba(0,0,0,0.1); /** box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1) */
+  --box-shadow-shadow-sm: 0 var(--spacing-0-25) var(--spacing-0-5) 0 rgba(0,0,0,0.05);
+  --border-width-border-8: var(--spacing-2); /** 8px */
+  --border-width-border-4: var(--spacing-1); /** 4px */
+  --border-width-border-2: var(--spacing-0-5); /** 2px */
+  --border-width-border: var(--spacing-px); /** 1px */
+  --border-width-border-0: var(--spacing-0); /** 0px */
+  --font-size-text-9xl: 8rem var(--font-family); /** 128px @ 1dpr (lineheight is default) */
+  --font-size-text-8xl: 6rem var(--font-family); /** 96px @ 1dpr (lineheight is default) */
+  --font-size-text-7xl: 4.5rem var(--font-family); /** 72px @ 1dpr (lineheight is default) */
+  --font-size-text-6xl: 3.75rem var(--font-family); /** 60px @ 1dpr (lineheight is default) */
+  --font-size-text-5xl: 3rem var(--font-family); /** 48px @ 1dpr (lineheight is default) */
+  --font-size-text-4xl: 2.25rem/2.5rem var(--font-family); /** 36px & 40px @ 1dpr */
+  --font-size-text-3xl: 1.875rem/2.25rem var(--font-family); /** 30px & 36px @ 1dpr */
+  --font-size-text-2xl: 1.5rem/2rem var(--font-family); /** 24px & 32px @ 1dpr */
+  --font-size-text-xl: 1.25rem/1.75rem var(--font-family); /** 20px & 28px @ 1dpr */
+  --font-size-text-lg: 1.125rem/1.75rem var(--font-family); /** 18px & 28px @ 1dpr */
+  --font-size-text-base: 1rem/1.5rem var(--font-family); /** 16px & 24px @ 1dpr */
+  --font-size-text-sm: 0.875rem/1.25rem var(--font-family); /** 14px & 20px @ 1dpr */
+  --font-size-text-xs: 0.75rem/1rem var(--font-family); /** 12px & 16px @ 1dpr */
+  --font-size-text-2xs: 0.625rem/1rem var(--font-family); /** 12px & 16px @ 1dpr */
+  --margin-ml-96: var(--spacing-96); /** margin-left: 24rem; 384px @1dpr */
+  --margin-mb-96: var(--spacing-96); /** margin-bottom: 24rem; 384px @1dpr */
+  --margin-mr-96: var(--spacing-96); /** margin-right: 24rem; 384px @1dpr */
+  --margin-mt-96: var(--spacing-96); /** margin-top: 24rem; 384px @1dpr */
+  --margin-me-96: var(--spacing-96); /** margin-inline-end: 24rem; 384px @1dpr */
+  --margin-ms-96: var(--spacing-96); /** margin-inline-start: 24rem; 384px @1dpr */
+  --margin-my-96: var(--spacing-96); /** margin-top: 24rem; 384px @1dpr margin-bottom: 24rem; 384px @1dpr */
+  --margin-mx-96: var(--spacing-96); /** margin-left: 24rem; 384px @1dpr margin-right: 24rem; 384px @1dpr */
+  --margin-m-96: var(--spacing-96); /** margin: 24rem; 384px @1dpr */
+  --margin-ml-80: var(--spacing-80); /** margin-left: 20rem; 320px @1dpr */
+  --margin-mb-80: var(--spacing-80); /** margin-bottom: 20rem; 320px @1dpr */
+  --margin-mr-80: var(--spacing-80); /** margin-right: 20rem; 320px @1dpr */
+  --margin-mt-80: var(--spacing-80); /** margin-top: 20rem; 320px @1dpr */
+  --margin-me-80: var(--spacing-80); /** margin-inline-end: 20rem; 320px @1dpr */
+  --margin-ms-80: var(--spacing-80); /** margin-inline-start: 20rem; 320px @1dpr */
+  --margin-my-80: var(--spacing-80); /** margin-top: 20rem; 320px @1dpr margin-bottom: 20rem; 320px @1dpr */
+  --margin-mx-80: var(--spacing-80); /** margin-left: 20rem; 320px @1dpr margin-right: 20rem; 320px @1dpr */
+  --margin-m-80: var(--spacing-80); /** margin: 20rem; 320px @1dpr */
+  --margin-ml-72: var(--spacing-72); /** margin-left: 18rem; 288px @1dpr */
+  --margin-mb-72: var(--spacing-72); /** margin-bottom: 18rem; 288px @1dpr */
+  --margin-mr-72: var(--spacing-72); /** margin-right: 18rem; 288px @1dpr */
+  --margin-mt-72: var(--spacing-72); /** margin-top: 18rem; 288px @1dpr */
+  --margin-me-72: var(--spacing-72); /** margin-inline-end: 18rem; 288px @1dpr */
+  --margin-ms-72: var(--spacing-72); /** margin-inline-start: 18rem; 288px @1dpr */
+  --margin-my-72: var(--spacing-72); /** margin-top: 18rem; 288px @1dpr margin-bottom: 18rem; 288px @1dpr */
+  --margin-mx-72: var(--spacing-72); /** margin-left: 18rem; 288px @1dpr margin-right: 18rem; 288px @1dpr */
+  --margin-m-72: var(--spacing-72); /** margin: 18rem; 288px @1dpr */
+  --margin-ml-64: var(--spacing-64); /** margin-left: 16rem; 256px @1dpr */
+  --margin-mb-64: var(--spacing-64); /** margin-bottom: 16rem; 256px @1dpr */
+  --margin-mr-64: var(--spacing-64); /** margin-right: 16rem; 256px @1dpr */
+  --margin-mt-64: var(--spacing-64); /** margin-top: 16rem; 256px @1dpr */
+  --margin-me-64: var(--spacing-64); /** margin-inline-end: 16rem; 256px @1dpr */
+  --margin-ms-64: var(--spacing-64); /** margin-inline-start: 16rem; 256px @1dpr */
+  --margin-my-64: var(--spacing-64); /** margin-top: 16rem; 256px @1dpr margin-bottom: 16rem; 256px @1dpr */
+  --margin-mx-64: var(--spacing-64); /** margin-left: 16rem; 256px @1dpr margin-right: 16rem; 256px @1dpr */
+  --margin-m-64: var(--spacing-64); /** margin: 16rem; 256px @1dpr */
+  --margin-ml-60: var(--spacing-60); /** margin-left: 15rem; 240px @1dpr */
+  --margin-mb-60: var(--spacing-60); /** margin-bottom: 15rem; 240px @1dpr */
+  --margin-mr-60: var(--spacing-60); /** margin-right: 15rem; 240px @1dpr */
+  --margin-mt-60: var(--spacing-60); /** margin-top: 15rem; 240px @1dpr */
+  --margin-me-60: var(--spacing-60); /** margin-inline-end: 15rem; 240px @1dpr */
+  --margin-ms-60: var(--spacing-60); /** margin-inline-start: 15rem; 240px @1dpr */
+  --margin-my-60: var(--spacing-60); /** margin-top: 15rem; 240px @1dpr margin-bottom: 15rem; 240px @1dpr */
+  --margin-mx-60: var(--spacing-60); /** margin-left: 15rem; 240px @1dpr margin-right: 15rem; 240px @1dpr */
+  --margin-m-60: var(--spacing-60); /** margin: 15rem; 240px @1dpr */
+  --margin-ml-56: var(--spacing-56); /** margin-left: 14rem; 224px @1dpr */
+  --margin-mb-56: var(--spacing-56); /** margin-bottom: 14rem; 224px @1dpr */
+  --margin-mr-56: var(--spacing-56); /** margin-right: 14rem; 224px @1dpr */
+  --margin-mt-56: var(--spacing-56); /** margin-top: 14rem; 224px @1dpr */
+  --margin-me-56: var(--spacing-56); /** margin-inline-end: 14rem; 224px @1dpr */
+  --margin-ms-56: var(--spacing-56); /** margin-inline-start: 14rem; 224px @1dpr */
+  --margin-my-56: var(--spacing-56); /** margin-top: 14rem; 224px @1dpr margin-bottom: 14rem; 224px @1dpr */
+  --margin-mx-56: var(--spacing-56); /** margin-left: 14rem; 224px @1dpr margin-right: 14rem; 224px @1dpr */
+  --margin-m-56: var(--spacing-56); /** margin: 14rem; 224px @1dpr */
+  --margin-ml-52: var(--spacing-52); /** margin-left: 13rem; 208px @1dpr */
+  --margin-mb-52: var(--spacing-52); /** margin-bottom: 13rem; 208px @1dpr */
+  --margin-mr-52: var(--spacing-52); /** margin-right: 13rem; 208px @1dpr */
+  --margin-mt-52: var(--spacing-52); /** margin-top: 13rem; 208px @1dpr */
+  --margin-me-52: var(--spacing-52); /** margin-inline-end: 13rem; 208px @1dpr */
+  --margin-ms-52: var(--spacing-52); /** margin-inline-start: 13rem; 208px @1dpr */
+  --margin-my-52: var(--spacing-52); /** margin-top: 13rem; 208px @1dpr margin-bottom: 13rem; 208px @1dpr */
+  --margin-mx-52: var(--spacing-52); /** margin-left: 13rem; 208px @1dpr margin-right: 13rem; 208px @1dpr */
+  --margin-m-52: var(--spacing-52); /** margin: 13rem; 208px @1dpr */
+  --margin-ml-48: var(--spacing-48); /** margin-left: 12rem; 192px @1dpr */
+  --margin-mb-48: var(--spacing-48); /** margin-bottom: 12rem; 192px @1dpr */
+  --margin-mr-48: var(--spacing-48); /** margin-right: 12rem; 192px @1dpr */
+  --margin-mt-48: var(--spacing-48); /** margin-top: 12rem; 192px @1dpr */
+  --margin-me-48: var(--spacing-48); /** margin-inline-end: 12rem; 192px @1dpr */
+  --margin-ms-48: var(--spacing-48); /** margin-inline-start: 12rem; 192px @1dpr */
+  --margin-my-48: var(--spacing-48); /** margin-top: 12rem; 192px @1dpr margin-bottom: 12rem; 192px @1dpr */
+  --margin-mx-48: var(--spacing-48); /** margin-left: 12rem; 192px @1dpr margin-right: 12rem; 192px @1dpr */
+  --margin-m-48: var(--spacing-48); /** margin: 12rem; 192px @1dpr */
+  --margin-ml-44: var(--spacing-44); /** margin-left: 11rem; 176px @1dpr */
+  --margin-mb-44: var(--spacing-44); /** margin-bottom: 11rem; 176px @1dpr */
+  --margin-mr-44: var(--spacing-44); /** margin-right: 11rem; 176px @1dpr */
+  --margin-mt-44: var(--spacing-44); /** margin-top: 11rem; 176px @1dpr */
+  --margin-me-44: var(--spacing-44); /** margin-inline-end: 11rem; 176px @1dpr */
+  --margin-ms-44: var(--spacing-44); /** margin-inline-start: 11rem; 176px @1dpr */
+  --margin-my-44: var(--spacing-44); /** margin-top: 11rem; 176px @1dpr margin-bottom: 11rem; 176px @1dpr */
+  --margin-mx-44: var(--spacing-44); /** margin-left: 11rem; 176px @1dpr margin-right: 11rem; 176px @1dpr */
+  --margin-m-44: var(--spacing-44); /** margin: 11rem; 176px @1dpr */
+  --margin-ml-40: var(--spacing-40); /** margin-left: 10rem; 160px @1dpr */
+  --margin-mb-40: var(--spacing-40); /** margin-bottom: 10rem; 160px @1dpr */
+  --margin-mr-40: var(--spacing-40); /** margin-right: 10rem; 160px @1dpr */
+  --margin-mt-40: var(--spacing-40); /** margin-top: 10rem; 160px @1dpr */
+  --margin-me-40: var(--spacing-40); /** margin-inline-end: 10rem; 160px @1dpr */
+  --margin-ms-40: var(--spacing-40); /** margin-inline-start: 10rem; 160px @1dpr */
+  --margin-my-40: var(--spacing-40); /** margin-top: 10rem; 160px @1dpr margin-bottom: 10rem; 160px @1dpr */
+  --margin-mx-40: var(--spacing-40); /** margin-left: 10rem; 160px @1dpr margin-right: 10rem; 160px @1dpr */
+  --margin-m-40: var(--spacing-40); /** margin: 10rem; 160px @1dpr */
+  --margin-ml-36: var(--spacing-36); /** margin-left: 9rem; 144px @1dpr */
+  --margin-mb-36: var(--spacing-36); /** margin-bottom: 9rem; 144px @1dpr */
+  --margin-mr-36: var(--spacing-36); /** margin-right: 9rem; 144px @1dpr */
+  --margin-mt-36: var(--spacing-36); /** margin-top: 9rem; 144px @1dpr */
+  --margin-me-36: var(--spacing-36); /** margin-inline-end: 9rem; 144px @1dpr */
+  --margin-ms-36: var(--spacing-36); /** margin-inline-start: 9rem; 144px @1dpr */
+  --margin-my-36: var(--spacing-36); /** margin-top: 9rem; 144px @1dpr margin-bottom: 9rem; 144px @1dpr */
+  --margin-mx-36: var(--spacing-36); /** margin-left: 9rem; 144px @1dpr margin-right: 9rem; 144px @1dpr */
+  --margin-m-36: var(--spacing-36); /** margin: 9rem; 144px @1dpr */
+  --margin-ml-32: var(--spacing-32); /** margin-left: 8rem; 128px @1dpr */
+  --margin-mb-32: var(--spacing-32); /** margin-bottom: 8rem; 128px @1dpr */
+  --margin-mr-32: var(--spacing-32); /** margin-right: 8rem; 128px @1dpr */
+  --margin-mt-32: var(--spacing-32); /** margin-top: 8rem; 128px @1dpr */
+  --margin-me-32: var(--spacing-32); /** margin-inline-end: 8rem; 128px @1dpr */
+  --margin-ms-32: var(--spacing-32); /** margin-inline-start: 8rem; 128px @1dpr */
+  --margin-my-32: var(--spacing-32); /** margin-top: 8rem; 128px @1dpr margin-bottom: 8rem; 128px @1dpr */
+  --margin-mx-32: var(--spacing-32); /** margin-left: 8rem; 128px @1dpr margin-right: 8rem; 128px @1dpr */
+  --margin-m-32: var(--spacing-32); /** margin: 8rem; 128px @1dpr */
+  --margin-ml-28: var(--spacing-28); /** margin-left: 7rem; 112px @1dpr */
+  --margin-mb-28: var(--spacing-28); /** margin-bottom: 7rem; 112px @1dpr */
+  --margin-mr-28: var(--spacing-28); /** margin-right: 7rem; 112px @1dpr */
+  --margin-mt-28: var(--spacing-28); /** margin-top: 7rem; 112px @1dpr */
+  --margin-me-28: var(--spacing-28); /** margin-inline-end: 7rem; 112px @1dpr */
+  --margin-ms-28: var(--spacing-28); /** margin-inline-start: 7rem; 112px @1dpr */
+  --margin-my-28: var(--spacing-28); /** margin-top: 7rem; 112px @1dpr margin-bottom: 7rem; 112px @1dpr */
+  --margin-mx-28: var(--spacing-28); /** margin-left: 7rem; 112px @1dpr margin-right: 7rem; 112px @1dpr */
+  --margin-m-28: var(--spacing-28); /** margin: 7rem; 112px @1dpr */
+  --margin-ml-24: var(--spacing-24); /** margin-left: 6rem; 96px @1dpr */
+  --margin-mb-24: var(--spacing-24); /** margin-bottom: 6rem; 96px @1dpr */
+  --margin-mr-24: var(--spacing-24); /** margin-right: 6rem; 96px @1dpr */
+  --margin-mt-24: var(--spacing-24); /** margin-top: 6rem; 96px @1dpr */
+  --margin-me-24: var(--spacing-24); /** margin-inline-end: 6rem; 96px @1dpr */
+  --margin-ms-24: var(--spacing-24); /** margin-inline-start: 6rem; 96px @1dpr */
+  --margin-my-24: var(--spacing-24); /** margin-top: 6rem; 96px @1dpr margin-bottom: 6rem; 96px @1dpr */
+  --margin-mx-24: var(--spacing-24); /** margin-left: 6rem; 96px @1dpr margin-right: 6rem; 96px @1dpr */
+  --margin-m-24: var(--spacing-24); /** margin: 6rem; 96px @1dpr */
+  --margin-ml-20: var(--spacing-20); /** margin-left: 5rem; 80px @1dpr */
+  --margin-mb-20: var(--spacing-20); /** margin-bottom: 5rem; 80px @1dpr */
+  --margin-mr-20: var(--spacing-20); /** margin-right: 5rem; 80px @1dpr */
+  --margin-mt-20: var(--spacing-20); /** margin-top: 5rem; 80px @1dpr */
+  --margin-me-20: var(--spacing-20); /** margin-inline-end: 5rem; 80px @1dpr */
+  --margin-ms-20: var(--spacing-20); /** margin-inline-start: 5rem; 80px @1dpr */
+  --margin-my-20: var(--spacing-20); /** margin-top: 5rem; 80px @1dpr margin-bottom: 5rem; 80px @1dpr */
+  --margin-mx-20: var(--spacing-20); /** margin-left: 5rem; 80px @1dpr margin-right: 5rem; 80px @1dpr */
+  --margin-m-20: var(--spacing-20); /** margin: 5rem; 80px @1dpr */
+  --margin-ml-16: var(--spacing-16); /** margin-left: 4rem; 64px @1dpr */
+  --margin-mb-16: var(--spacing-16); /** margin-bottom: 4rem; 64px @1dpr */
+  --margin-mr-16: var(--spacing-16); /** margin-right: 4rem; 64px @1dpr */
+  --margin-mt-16: var(--spacing-16); /** margin-top: 4rem; 64px @1dpr */
+  --margin-me-16: var(--spacing-16); /** margin-inline-end: 4rem; 64px @1dpr */
+  --margin-ms-16: var(--spacing-16); /** margin-inline-start: 4rem; 64px @1dpr */
+  --margin-my-16: var(--spacing-16); /** margin-top: 4rem; 64px @1dpr margin-bottom: 4rem; 64px @1dpr */
+  --margin-mx-16: var(--spacing-16); /** margin-left: 4rem; 64px @1dpr margin-right: 4rem; 64px @1dpr */
+  --margin-m-16: var(--spacing-16); /** margin: 4rem; 64px @1dpr */
+  --margin-ml-14: var(--spacing-14); /** margin-left: 3.5rem; 56px @1dpr */
+  --margin-mb-14: var(--spacing-14); /** margin-bottom: 3.5rem; 56px @1dpr */
+  --margin-mr-14: var(--spacing-14); /** margin-right: 3.5rem; 56px @1dpr */
+  --margin-mt-14: var(--spacing-14); /** margin-top: 3.5rem; 56px @1dpr */
+  --margin-me-14: var(--spacing-14); /** margin-inline-end: 3.5rem; 56px @1dpr */
+  --margin-ms-14: var(--spacing-14); /** margin-inline-start: 3.5rem; 56px @1dpr */
+  --margin-my-14: var(--spacing-14); /** margin-top: 3.5rem; 56px @1dpr margin-bottom: 3.5rem; 56px @1dpr */
+  --margin-mx-14: var(--spacing-14); /** margin-left: 3.5rem; 56px @1dpr margin-right: 3.5rem; 56px @1dpr */
+  --margin-m-14: var(--spacing-14); /** margin: 3.5rem; 56px @1dpr */
+  --margin-ml-12: var(--spacing-12); /** margin-left: 3rem; 48px @1dpr */
+  --margin-mb-12: var(--spacing-12); /** margin-bottom: 3rem; 48px @1dpr */
+  --margin-mr-12: var(--spacing-12); /** margin-right: 3rem; 48px @1dpr */
+  --margin-mt-12: var(--spacing-12); /** margin-top: 3rem; 48px @1dpr */
+  --margin-me-12: var(--spacing-12); /** margin-inline-end: 3rem; 48px @1dpr */
+  --margin-ms-12: var(--spacing-12); /** margin-inline-start: 3rem; 48px @1dpr */
+  --margin-my-12: var(--spacing-12); /** margin-top: 3rem; 48px @1dpr margin-bottom: 3rem; 48px @1dpr */
+  --margin-mx-12: var(--spacing-12); /** margin-left: 3rem; 48px @1dpr margin-right: 3rem; 48px @1dpr */
+  --margin-m-12: var(--spacing-12); /** margin: 3rem; 48px @1dpr */
+  --margin-ml-11: var(--spacing-11); /** margin-left: 2.75rem; 44px @1dpr */
+  --margin-mb-11: var(--spacing-11); /** margin-bottom: 2.75rem; 44px @1dpr */
+  --margin-mr-11: var(--spacing-11); /** margin-right: 2.75rem; 44px @1dpr */
+  --margin-mt-11: var(--spacing-11); /** margin-top: 2.75rem; 44px @1dpr */
+  --margin-me-11: var(--spacing-11); /** margin-inline-end: 2.75rem; 44px @1dpr */
+  --margin-ms-11: var(--spacing-11); /** margin-inline-start: 2.75rem; 44px @1dpr */
+  --margin-my-11: var(--spacing-11); /** margin-top: 2.75rem; 44px @1dpr margin-bottom: 2.75rem; 44px @1dpr */
+  --margin-mx-11: var(--spacing-11); /** margin-left: 2.75rem; 44px @1dpr margin-right: 2.75rem; 44px @1dpr */
+  --margin-m-11: var(--spacing-11); /** margin: 2.75rem; 44px @1dpr */
+  --margin-ml-10: var(--spacing-10); /** margin-left: 2.5rem; 40px @1dpr */
+  --margin-mb-10: var(--spacing-10); /** margin-bottom: 2.5rem; 40px @1dpr */
+  --margin-mr-10: var(--spacing-10); /** margin-right: 2.5rem; 40px @1dpr */
+  --margin-mt-10: var(--spacing-10); /** margin-top: 2.5rem; 40px @1dpr */
+  --margin-me-10: var(--spacing-10); /** margin-inline-end: 2.5rem; 40px @1dpr */
+  --margin-ms-10: var(--spacing-10); /** margin-inline-start: 2.5rem; 40px @1dpr */
+  --margin-my-10: var(--spacing-10); /** margin-top: 2.5rem; 40px @1dpr margin-bottom: 2.5rem; 40px @1dpr */
+  --margin-mx-10: var(--spacing-10); /** margin-left: 2.5rem; 40px @1dpr margin-right: 2.5rem; 40px @1dpr */
+  --margin-m-10: var(--spacing-10); /** margin: 2.5rem; 40px @1dpr */
+  --margin-ml-9: var(--spacing-9); /** margin-left: 2.25rem; 36px @1dpr */
+  --margin-mb-9: var(--spacing-9); /** margin-bottom: 2.25rem; 36px @1dpr */
+  --margin-mr-9: var(--spacing-9); /** margin-right: 2.25rem; 36px @1dpr */
+  --margin-mt-9: var(--spacing-9); /** margin-top: 2.25rem; 36px @1dpr */
+  --margin-me-9: var(--spacing-9); /** margin-inline-end: 2.25rem; 36px @1dpr */
+  --margin-ms-9: var(--spacing-9); /** margin-inline-start: 2.25rem; 36px @1dpr */
+  --margin-my-9: var(--spacing-9); /** margin-top: 2.25rem; 36px @1dpr margin-bottom: 2.25rem; 36px @1dpr */
+  --margin-mx-9: var(--spacing-9); /** margin-left: 2.25rem; 36px @1dpr margin-right: 2.25rem; 36px @1dpr */
+  --margin-m-9: var(--spacing-9); /** margin: 2.25rem; 36px @1dpr */
+  --margin-ml-8: var(--spacing-8); /** margin-left: 2rem; 32px @1dpr */
+  --margin-mb-8: var(--spacing-8); /** margin-bottom: 2rem; 32px @1dpr */
+  --margin-mr-8: var(--spacing-8); /** margin-right: 2rem; 32px @1dpr */
+  --margin-mt-8: var(--spacing-8); /** margin-top: 2rem; 32px @1dpr */
+  --margin-me-8: var(--spacing-8); /** margin-inline-end: 2rem; 32px @1dpr */
+  --margin-ms-8: var(--spacing-8); /** margin-inline-start: 2rem; 32px @1dpr */
+  --margin-my-8: var(--spacing-8); /** margin-top: 2rem; 32px @1dpr margin-bottom: 2rem; 32px @1dpr */
+  --margin-mx-8: var(--spacing-8); /** margin-left: 2rem; 32px @1dpr margin-right: 2rem; 32px @1dpr */
+  --margin-m-8: var(--spacing-8); /** margin: 2rem; 32px @1dpr */
+  --margin-ml-7: var(--spacing-7); /** margin-left: 1.75rem; 28px @1dpr */
+  --margin-mb-7: var(--spacing-7); /** margin-bottom: 1.75rem; 28px @1dpr */
+  --margin-mr-7: var(--spacing-7); /** margin-right: 1.75rem; 28px @1dpr */
+  --margin-mt-7: var(--spacing-7); /** margin-top: 1.75rem; 28px @1dpr */
+  --margin-me-7: var(--spacing-7); /** margin-inline-end: 1.75rem; 28px @1dpr */
+  --margin-ms-7: var(--spacing-7); /** margin-inline-start: 1.75rem; 28px @1dpr */
+  --margin-my-7: var(--spacing-7); /** margin-top: 1.75rem; 28px @1dpr margin-bottom: 1.75rem; 28px @1dpr */
+  --margin-mx-7: var(--spacing-7); /** margin-left: 1.75rem; 28px @1dpr margin-right: 1.75rem; 28px @1dpr */
+  --margin-m-7: var(--spacing-7); /** margin: 1.75rem; 28px @1dpr */
+  --margin-ml-6: var(--spacing-6); /** margin-left: 1.5rem; 24px @1dpr */
+  --margin-mb-6: var(--spacing-6); /** margin-bottom: 1.5rem; 24px @1dpr */
+  --margin-mr-6: var(--spacing-6); /** margin-right: 1.5rem; 24px @1dpr */
+  --margin-mt-6: var(--spacing-6); /** margin-top: 1.5rem; 24px @1dpr */
+  --margin-me-6: var(--spacing-6); /** margin-inline-end: 1.5rem; 24px @1dpr */
+  --margin-ms-6: var(--spacing-6); /** margin-inline-start: 1.5rem; 24px @1dpr */
+  --margin-my-6: var(--spacing-6); /** margin-top: 1.5rem; 24px @1dpr margin-bottom: 1.5rem; 24px @1dpr */
+  --margin-mx-6: var(--spacing-6); /** margin-left: 1.5rem; 24px @1dpr margin-right: 1.5rem; 24px @1dpr */
+  --margin-m-6: var(--spacing-6); /** margin: 1.5rem; 24px @1dpr */
+  --margin-ml-5: var(--spacing-5); /** margin-left: 1.25rem; 20px @1dpr */
+  --margin-mb-5: var(--spacing-5); /** margin-bottom: 1.25rem; 20px @1dpr */
+  --margin-mr-5: var(--spacing-5); /** margin-right: 1.25rem; 20px @1dpr */
+  --margin-mt-5: var(--spacing-5); /** margin-top: 1.25rem; 20px @1dpr */
+  --margin-me-5: var(--spacing-5); /** margin-inline-end: 1.25rem; 20px @1dpr */
+  --margin-ms-5: var(--spacing-5); /** margin-inline-start: 1.25rem; 20px @1dpr */
+  --margin-my-5: var(--spacing-5); /** margin-top: 1.25rem; 20px @1dpr margin-bottom: 1.25rem; 20px @1dpr */
+  --margin-mx-5: var(--spacing-5); /** margin-left: 1.25rem; 20px @1dpr margin-right: 1.25rem; 20px @1dpr */
+  --margin-m-5: var(--spacing-5); /** margin: 1.25rem; 20px @1dpr */
+  --margin-ml-4: var(--spacing-4); /** margin-left: 1rem; 16px @1dpr */
+  --margin-mb-4: var(--spacing-4); /** margin-bottom: 1rem; 16px @1dpr */
+  --margin-mr-4: var(--spacing-4); /** margin-right: 1rem; 16px @1dpr */
+  --margin-mt-4: var(--spacing-4); /** margin-top: 1rem; 16px @1dpr */
+  --margin-me-4: var(--spacing-4); /** margin-inline-end: 1rem; 16px @1dpr */
+  --margin-ms-4: var(--spacing-4); /** margin-inline-start: 1rem; 16px @1dpr */
+  --margin-my-4: var(--spacing-4); /** margin-top: 1rem; 16px @1dpr margin-bottom: 1rem; 16px @1dpr */
+  --margin-mx-4: var(--spacing-4); /** margin-left: 1rem; 16px @1dpr margin-right: 1rem; 16px @1dpr */
+  --margin-m-4: var(--spacing-4); /** margin: 1rem; 16px @1dpr */
+  --margin-ml-3-5: var(--spacing-3-5); /** margin-left: 0.875rem; 14px @1dpr */
+  --margin-mb-3-5: var(--spacing-3-5); /** margin-bottom: 0.875rem; 14px @1dpr */
+  --margin-mr-3-5: var(--spacing-3-5); /** margin-right: 0.875rem; 14px @1dpr */
+  --margin-mt-3-5: var(--spacing-3-5); /** margin-top: 0.875rem; 14px @1dpr */
+  --margin-me-3-5: var(--spacing-3-5); /** margin-inline-end: 0.875rem; 14px @1dpr */
+  --margin-ms-3-5: var(--spacing-3-5); /** margin-inline-start: 0.875rem; 14px @1dpr */
+  --margin-my-3-5: var(--spacing-3-5); /** margin-top: 0.875rem; 14px @1dpr margin-bottom: 0.875rem; 14px @1dpr */
+  --margin-mx-3-5: var(--spacing-3-5); /** margin-left: 0.875rem; 14px @1dpr margin-right: 0.875rem; 14px @1dpr */
+  --margin-m-3-5: var(--spacing-3-5); /** margin: 0.875rem; 14px @1dpr */
+  --margin-ml-3: var(--spacing-3); /** margin-left: 0.75rem; 12px @1dpr */
+  --margin-mb-3: var(--spacing-3); /** margin-bottom: 0.75rem; 12px @1dpr */
+  --margin-mr-3: var(--spacing-3); /** margin-right: 0.75rem; 12px @1dpr */
+  --margin-mt-3: var(--spacing-3); /** margin-top: 0.75rem; 12px @1dpr */
+  --margin-me-3: var(--spacing-3); /** margin-inline-end: 0.75rem; 12px @1dpr */
+  --margin-ms-3: var(--spacing-3); /** margin-inline-start: 0.75rem; 12px @1dpr */
+  --margin-my-3: var(--spacing-3); /** margin-top: 0.75rem; 12px @1dpr margin-bottom: 0.75rem; 12px @1dpr */
+  --margin-mx-3: var(--spacing-3); /** margin-left: 0.75rem; 12px @1dpr margin-right: 0.75rem; 12px @1dpr */
+  --margin-m-3: var(--spacing-3); /** margin: 0.75rem; 12px @1dpr */
+  --margin-ml-2-5: var(--spacing-2-5); /** margin-left: 0.625rem; 10px @1dpr */
+  --margin-mb-2-5: var(--spacing-2-5); /** margin-bottom: 0.625rem; 10px @1dpr */
+  --margin-mr-2-5: var(--spacing-2-5); /** margin-right: 0.625rem; 10px @1dpr */
+  --margin-mt-2-5: var(--spacing-2-5); /** margin-top: 0.625rem; 10px @1dpr */
+  --margin-me-2-5: var(--spacing-2-5); /** margin-inline-end: 0.625rem; 10px @1dpr */
+  --margin-ms-2-5: var(--spacing-2-5); /** margin-inline-start: 0.625rem; 10px @1dpr */
+  --margin-my-2-5: var(--spacing-2-5); /** margin-top: 0.625rem; 10px @1dpr margin-bottom: 0.625rem; 10px @1dpr */
+  --margin-mx-2-5: var(--spacing-2-5); /** margin-left: 0.625rem; 10px @1dpr margin-right: 0.625rem; 10px @1dpr */
+  --margin-m-2-5: var(--spacing-2-5); /** margin: 0.625rem; 10px @1dpr */
+  --margin-ml-2: var(--spacing-2); /** margin-left: 0.5rem; 8px @1dpr */
+  --margin-mb-2: var(--spacing-2); /** margin-bottom: 0.5rem; 8px @1dpr */
+  --margin-mr-2: var(--spacing-2); /** margin-right: 0.5rem; 8px @1dpr */
+  --margin-mt-2: var(--spacing-2); /** margin-top: 0.5rem; 8px @1dpr */
+  --margin-me-2: var(--spacing-2); /** margin-inline-end: 0.5rem; 8px @1dpr */
+  --margin-ms-2: var(--spacing-2); /** margin-inline-start: 0.5rem; 8px @1dpr */
+  --margin-my-2: var(--spacing-2); /** margin-top: 0.5rem; 8px @1dpr margin-bottom: 0.5rem; 8px @1dpr */
+  --margin-mx-2: var(--spacing-2); /** margin-left: 0.5rem; 8px @1dpr margin-right: 0.5rem; 8px @1dpr */
+  --margin-m-2: var(--spacing-2); /** margin: 0.5rem; 8px @1dpr */
+  --margin-ml-1-5: var(--spacing-1-5); /** margin-left: 0.375rem; 6px @1dpr */
+  --margin-mb-1-5: var(--spacing-1-5); /** margin-bottom: 0.375rem; 6px @1dpr */
+  --margin-mr-1-5: var(--spacing-1-5); /** margin-right: 0.375rem; 6px @1dpr */
+  --margin-mt-1-5: var(--spacing-1-5); /** margin-top: 0.375rem; 6px @1dpr */
+  --margin-me-1-5: var(--spacing-1-5); /** margin-inline-end: 0.375rem; 6px @1dpr */
+  --margin-ms-1-5: var(--spacing-1-5); /** margin-inline-start: 0.375rem; 6px @1dpr */
+  --margin-my-1-5: var(--spacing-1-5); /** margin-top: 0.375rem; 6px @1dpr margin-bottom: 0.375rem; 6px @1dpr */
+  --margin-mx-1-5: var(--spacing-1-5); /** margin-left: 0.375rem; 6px @1dpr margin-right: 0.375rem; 6px @1dpr */
+  --margin-m-1-5: var(--spacing-1-5); /** margin: 0.375rem; 6px @1dpr */
+  --margin-ml-1: var(--spacing-1); /** margin-left: 0.25rem; 4px @1dpr */
+  --margin-mb-1: var(--spacing-1); /** margin-bottom: 0.25rem; 4px @1dpr */
+  --margin-mr-1: var(--spacing-1); /** margin-right: 0.25rem; 4px @1dpr */
+  --margin-mt-1: var(--spacing-1); /** margin-top: 0.25rem; 4px @1dpr */
+  --margin-me-1: var(--spacing-1); /** margin-inline-end: 0.25rem; 4px @1dpr */
+  --margin-ms-1: var(--spacing-1); /** margin-inline-start: 0.25rem; 4px @1dpr */
+  --margin-my-1: var(--spacing-1); /** margin-top: 0.25rem; 4px @1dpr margin-bottom: 0.25rem; 4px @1dpr */
+  --margin-mx-1: var(--spacing-1); /** margin-left: 0.25rem; 4px @1dpr margin-right: 0.25rem; 4px @1dpr */
+  --margin-m-1: var(--spacing-1); /** margin: 0.25rem; 4px @1dpr */
+  --margin-ml-0-5: var(--spacing-0-5); /** margin-left: 0.125rem; 2px @1dpr */
+  --margin-mb-0-5: var(--spacing-0-5); /** margin-bottom: 0.125rem; 2px @1dpr */
+  --margin-mr-0-5: var(--spacing-0-5); /** margin-right: 0.125rem; 2px @1dpr */
+  --margin-mt-0-5: var(--spacing-0-5); /** margin-top: 0.125rem; 2px @1dpr */
+  --margin-me-0-5: var(--spacing-0-5); /** margin-inline-end: 0.125rem; 2px @1dpr */
+  --margin-ms-0-5: var(--spacing-0-5); /** margin-inline-start: 0.125rem; 2px @1dpr */
+  --margin-my-0-5: var(--spacing-0-5); /** margin-top: 0.125rem; 2px @1dpr margin-bottom: 0.125rem; 2px @1dpr */
+  --margin-mx-0-5: var(--spacing-0-5); /** margin-left: 0.125rem; 2px @1dpr margin-right: 0.125rem; 2px @1dpr */
+  --margin-m-0-5: var(--spacing-0-5); /** margin: 0.125rem; 2px @1dpr */
+  --margin-ml-px: var(--spacing-px); /** margin-left: 1px; */
+  --margin-mb-px: var(--spacing-px); /** margin-bottom: 1px; */
+  --margin-mr-px: var(--spacing-px); /** margin-right: 1px; */
+  --margin-mt-px: var(--spacing-px); /** margin-top: 1px; */
+  --margin-me-px: var(--spacing-px); /** margin-inline-end: 1px; */
+  --margin-ms-px: var(--spacing-px); /** margin-inline-start: 1px; */
+  --margin-my-px: var(--spacing-px); /** margin-top: 1px; margin-bottom: 1px; */
+  --margin-mx-px: var(--spacing-px); /** margin-left: 1px; margin-right: 1px; */
+  --margin-m-px: var(--spacing-px); /** margin: 1px; */
+  --margin-ml-0: var(--spacing-0); /** margin-left: 0px; */
+  --margin-mb-0: var(--spacing-0); /** margin-bottom: 0px; */
+  --margin-mr-0: var(--spacing-0); /** margin-right: 0px; */
+  --margin-mt-0: var(--spacing-0); /** margin-top: 0px; */
+  --margin-me-0: var(--spacing-0); /** margin-inline-end: 0px; */
+  --margin-ms-0: var(--spacing-0); /** margin-inline-start: 0px; */
+  --margin-my-0: var(--spacing-0); /** margin-top: 0px; margin-bottom: 0px; */
+  --margin-mx-0: var(--spacing-0); /** margin-left: 0px; margin-right: 0px; */
+  --margin-m-0: var(--spacing-0); /** margin: 0px; */
+  --padding-pl-96: var(--spacing-96); /** padding-left: 24rem; 384px @ 1dpr */
+  --padding-pb-96: var(--spacing-96); /** padding-bottom: 24rem; 384px @ 1dpr */
+  --padding-pr-96: var(--spacing-96); /** padding-right: 24rem; 384px @ 1dpr */
+  --padding-pt-96: var(--spacing-96); /** padding-top: 24rem; 384px @ 1dpr */
+  --padding-pe-96: var(--spacing-96); /** padding-inline-end: 24rem; 384px @ 1dpr */
+  --padding-ps-96: var(--spacing-96); /** padding-inline-start: 24rem; 384px @ 1dpr */
+  --padding-py-96: var(--spacing-96); /** padding-top: 24rem; 384px @ 1dpr; padding-bottom: 24rem; 384px @ 1dpr */
+  --padding-px-96: var(--spacing-96); /** padding-left: 24rem; 384px @ 1dpr; padding-right: 24rem; 384px @ 1dpr */
+  --padding-p-96: var(--spacing-96); /** padding: 24rem; 384px @ 1dpr */
+  --padding-pl-80: var(--spacing-80); /** padding-left: 20rem; 320px @ 1dpr */
+  --padding-pb-80: var(--spacing-80); /** padding-bottom: 20rem; 320px @ 1dpr */
+  --padding-pr-80: var(--spacing-80); /** padding-right: 20rem; 320px @ 1dpr */
+  --padding-pt-80: var(--spacing-80); /** padding-top: 20rem; 320px @ 1dpr */
+  --padding-pe-80: var(--spacing-80); /** padding-inline-end: 20rem; 320px @ 1dpr */
+  --padding-ps-80: var(--spacing-80); /** padding-inline-start: 20rem; 320px @ 1dpr */
+  --padding-py-80: var(--spacing-80); /** padding-top: 20rem; 320px @ 1dpr; padding-bottom: 20rem; 320px @ 1dpr */
+  --padding-px-80: var(--spacing-80); /** padding-left: 20rem; 320px @ 1dpr; padding-right: 20rem; 320px @ 1dpr */
+  --padding-p-80: var(--spacing-80); /** padding: 20rem; 320px @ 1dpr */
+  --padding-pl-72: var(--spacing-72); /** padding-left: 18rem; 288px @ 1dpr */
+  --padding-pb-72: var(--spacing-72); /** padding-bottom: 18rem; 288px @ 1dpr */
+  --padding-pr-72: var(--spacing-72); /** padding-right: 18rem; 288px @ 1dpr */
+  --padding-pt-72: var(--spacing-72); /** padding-top: 18rem; 288px @ 1dpr */
+  --padding-pe-72: var(--spacing-72); /** padding-inline-end: 18rem; 288px @ 1dpr */
+  --padding-ps-72: var(--spacing-72); /** padding-inline-start: 18rem; 288px @ 1dpr */
+  --padding-py-72: var(--spacing-72); /** padding-top: 18rem; 288px @ 1dpr; padding-bottom: 18rem; 288px @ 1dpr */
+  --padding-px-72: var(--spacing-72); /** padding-left: 18rem; 288px @ 1dpr; padding-right: 18rem; 288px @ 1dpr */
+  --padding-p-72: var(--spacing-72); /** padding: 18rem; 288px @ 1dpr */
+  --padding-pl-64: var(--spacing-64); /** padding-left: 16rem; 256px @ 1dpr */
+  --padding-pb-64: var(--spacing-64); /** padding-bottom: 16rem; 256px @ 1dpr */
+  --padding-pr-64: var(--spacing-64); /** padding-right: 16rem; 256px @ 1dpr */
+  --padding-pt-64: var(--spacing-64); /** padding-top: 16rem; 256px @ 1dpr */
+  --padding-pe-64: var(--spacing-64); /** padding-inline-end: 16rem; 256px @ 1dpr */
+  --padding-ps-64: var(--spacing-64); /** padding-inline-start: 16rem; 256px @ 1dpr */
+  --padding-py-64: var(--spacing-64); /** padding-top: 16rem; 256px @ 1dpr; padding-bottom: 16rem; 256px @ 1dpr */
+  --padding-px-64: var(--spacing-64); /** padding-left: 16rem; 256px @ 1dpr; padding-right: 16rem; 256px @ 1dpr */
+  --padding-p-64: var(--spacing-64); /** padding: 16rem; 256px @ 1dpr */
+  --padding-pl-60: var(--spacing-60); /** padding-left: 15rem; 240px @ 1dpr */
+  --padding-pb-60: var(--spacing-60); /** padding-bottom: 15rem; 240px @ 1dpr */
+  --padding-pr-60: var(--spacing-60); /** padding-right: 15rem; 240px @ 1dpr */
+  --padding-pt-60: var(--spacing-60); /** padding-top: 15rem; 240px @ 1dpr */
+  --padding-pe-60: var(--spacing-60); /** padding-inline-end: 15rem; 240px @ 1dpr */
+  --padding-ps-60: var(--spacing-60); /** padding-inline-start: 15rem; 240px @ 1dpr */
+  --padding-py-60: var(--spacing-60); /** padding-top: 15rem; 240px @ 1dpr; padding-bottom: 15rem; 240px @ 1dpr */
+  --padding-px-60: var(--spacing-60); /** padding-left: 15rem; 240px @ 1dpr; padding-right: 15rem; 240px @ 1dpr */
+  --padding-p-60: var(--spacing-60); /** padding: 15rem; 240px @ 1dpr */
+  --padding-pl-56: var(--spacing-56); /** padding-left: 14rem; 224px @ 1dpr */
+  --padding-pb-56: var(--spacing-56); /** padding-bottom: 14rem; 224px @ 1dpr */
+  --padding-pr-56: var(--spacing-56); /** padding-right: 14rem; 224px @ 1dpr */
+  --padding-pt-56: var(--spacing-56); /** padding-top: 14rem; 224px @ 1dpr */
+  --padding-pe-56: var(--spacing-56); /** padding-inline-end: 14rem; 224px @ 1dpr */
+  --padding-ps-56: var(--spacing-56); /** padding-inline-start: 14rem; 224px @ 1dpr */
+  --padding-py-56: var(--spacing-56); /** padding-top: 14rem; 224px @ 1dpr; padding-bottom: 14rem; 224px @ 1dpr */
+  --padding-px-56: var(--spacing-56); /** padding-left: 14rem; 224px @ 1dpr; padding-right: 14rem; 224px @ 1dpr */
+  --padding-p-56: var(--spacing-56); /** padding: 14rem; 224px @ 1dpr */
+  --padding-pl-52: var(--spacing-52); /** padding-left: 13rem; 208px @ 1dpr */
+  --padding-pb-52: var(--spacing-52); /** padding-bottom: 13rem; 208px @ 1dpr */
+  --padding-pr-52: var(--spacing-52); /** padding-right: 13rem; 208px @ 1dpr */
+  --padding-pt-52: var(--spacing-52); /** padding-top: 13rem; 208px @ 1dpr */
+  --padding-pe-52: var(--spacing-52); /** padding-inline-end: 13rem; 208px @ 1dpr */
+  --padding-ps-52: var(--spacing-52); /** padding-inline-start: 13rem; 208px @ 1dpr */
+  --padding-py-52: var(--spacing-52); /** padding-top: 13rem; 208px @ 1dpr; padding-bottom: 13rem; 208px @ 1dpr */
+  --padding-px-52: var(--spacing-52); /** padding-left: 13rem; 208px @ 1dpr; padding-right: 13rem; 208px @ 1dpr */
+  --padding-p-52: var(--spacing-52); /** padding: 13rem; 208px @ 1dpr */
+  --padding-pl-48: var(--spacing-48); /** padding-left: 12rem; 192px @ 1dpr */
+  --padding-pb-48: var(--spacing-48); /** padding-bottom: 12rem; 192px @ 1dpr */
+  --padding-pr-48: var(--spacing-48); /** padding-right: 12rem; 192px @ 1dpr */
+  --padding-pt-48: var(--spacing-48); /** padding-top: 12rem; 192px @ 1dpr */
+  --padding-pe-48: var(--spacing-48); /** padding-inline-end: 12rem; 192px @ 1dpr */
+  --padding-ps-48: var(--spacing-48); /** padding-inline-start: 12rem; 192px @ 1dpr */
+  --padding-py-48: var(--spacing-48); /** padding-top: 12rem; 192px @ 1dpr; padding-bottom: 12rem; 192px @ 1dpr */
+  --padding-px-48: var(--spacing-48); /** padding-left: 12rem; 192px @ 1dpr; padding-right: 12rem; 192px @ 1dpr */
+  --padding-p-48: var(--spacing-48); /** padding: 12rem; 192px @ 1dpr */
+  --padding-pl-44: var(--spacing-44); /** padding-left: 11rem; 176px @ 1dpr */
+  --padding-pb-44: var(--spacing-44); /** padding-bottom: 11rem; 176px @ 1dpr */
+  --padding-pr-44: var(--spacing-44); /** padding-right: 11rem; 176px @ 1dpr */
+  --padding-pt-44: var(--spacing-44); /** padding-top: 11rem; 176px @ 1dpr */
+  --padding-pe-44: var(--spacing-44); /** padding-inline-end: 11rem; 176px @ 1dpr */
+  --padding-ps-44: var(--spacing-44); /** padding-inline-start: 11rem; 176px @ 1dpr */
+  --padding-py-44: var(--spacing-44); /** padding-top: 11rem; 176px @ 1dpr; padding-bottom: 11rem; 176px @ 1dpr */
+  --padding-px-44: var(--spacing-44); /** padding-left: 11rem; 176px @ 1dpr; padding-right: 11rem; 176px @ 1dpr */
+  --padding-p-44: var(--spacing-44); /** padding: 11rem; 176px @ 1dpr */
+  --padding-pl-40: var(--spacing-40); /** padding-left: 10rem; 160px @ 1dpr */
+  --padding-pb-40: var(--spacing-40); /** padding-bottom: 10rem; 160px @ 1dpr */
+  --padding-pr-40: var(--spacing-40); /** padding-right: 10rem; 160px @ 1dpr */
+  --padding-pt-40: var(--spacing-40); /** padding-top: 10rem; 160px @ 1dpr */
+  --padding-pe-40: var(--spacing-40); /** padding-inline-end: 10rem; 160px @ 1dpr */
+  --padding-ps-40: var(--spacing-40); /** padding-inline-start: 10rem; 160px @ 1dpr */
+  --padding-py-40: var(--spacing-40); /** padding-top: 10rem; 160px @ 1dpr; padding-bottom: 10rem; 160px @ 1dpr */
+  --padding-px-40: var(--spacing-40); /** padding-left: 10rem; 160px @ 1dpr; padding-right: 10rem; 160px @ 1dpr */
+  --padding-p-40: var(--spacing-40); /** padding: 10rem; 160px @ 1dpr */
+  --padding-pl-36: var(--spacing-36); /** padding-left: 9rem; 144px @ 1dpr */
+  --padding-pb-36: var(--spacing-36); /** padding-bottom: 9rem; 144px @ 1dpr */
+  --padding-pr-36: var(--spacing-36); /** padding-right: 9rem; 144px @ 1dpr */
+  --padding-pt-36: var(--spacing-36); /** padding-top: 9rem; 144px @ 1dpr */
+  --padding-pe-36: var(--spacing-36); /** padding-inline-end: 9rem; 144px @ 1dpr */
+  --padding-ps-36: var(--spacing-36); /** padding-inline-start: 9rem; 144px @ 1dpr */
+  --padding-py-36: var(--spacing-36); /** padding-top: 9rem; 144px @ 1dpr; padding-bottom: 9rem; 144px @ 1dpr */
+  --padding-px-36: var(--spacing-36); /** padding-left: 9rem; 144px @ 1dpr; padding-right: 9rem; 144px @ 1dpr */
+  --padding-p-36: var(--spacing-36); /** padding: 9rem; 144px @ 1dpr */
+  --padding-pl-32: var(--spacing-32); /** padding-left: 8rem; 128px @ 1dpr */
+  --padding-pb-32: var(--spacing-32); /** padding-bottom: 8rem; 128px @ 1dpr */
+  --padding-pr-32: var(--spacing-32); /** padding-right: 8rem; 128px @ 1dpr */
+  --padding-pt-32: var(--spacing-32); /** padding-top: 8rem; 128px @ 1dpr */
+  --padding-pe-32: var(--spacing-32); /** padding-inline-end: 8rem; 128px @ 1dpr */
+  --padding-ps-32: var(--spacing-32); /** padding-inline-start: 8rem; 128px @ 1dpr */
+  --padding-py-32: var(--spacing-32); /** padding-top: 8rem; 128px @ 1dpr; padding-bottom: 8rem; 128px @ 1dpr */
+  --padding-px-32: var(--spacing-32); /** padding-left: 8rem; 128px @ 1dpr; padding-right: 8rem; 128px @ 1dpr */
+  --padding-p-32: var(--spacing-32); /** padding: 8rem; 128px @ 1dpr */
+  --padding-pl-28: var(--spacing-28); /** padding-left: 7rem; 112px @ 1dpr */
+  --padding-pb-28: var(--spacing-28); /** padding-bottom: 7rem; 112px @ 1dpr */
+  --padding-pr-28: var(--spacing-28); /** padding-right: 7rem; 112px @ 1dpr */
+  --padding-pt-28: var(--spacing-28); /** padding-top: 7rem; 112px @ 1dpr */
+  --padding-pe-28: var(--spacing-28); /** padding-inline-end: 7rem; 112px @ 1dpr */
+  --padding-ps-28: var(--spacing-28); /** padding-inline-start: 7rem; 112px @ 1dpr */
+  --padding-py-28: var(--spacing-28); /** padding-top: 7rem; 112px @ 1dpr; padding-bottom: 7rem; 112px @ 1dpr */
+  --padding-px-28: var(--spacing-28); /** padding-left: 7rem; 112px @ 1dpr; padding-right: 7rem; 112px @ 1dpr */
+  --padding-p-28: var(--spacing-28); /** padding: 7rem; 112px @ 1dpr */
+  --padding-pl-24: var(--spacing-24); /** padding-left: 6rem; 96px @ 1dpr */
+  --padding-pb-24: var(--spacing-24); /** padding-bottom: 6rem; 96px @ 1dpr */
+  --padding-pr-24: var(--spacing-24); /** padding-right: 6rem; 96px @ 1dpr */
+  --padding-pt-24: var(--spacing-24); /** padding-top: 6rem; 96px @ 1dpr */
+  --padding-pe-24: var(--spacing-24); /** padding-inline-end: 6rem; 96px @ 1dpr */
+  --padding-ps-24: var(--spacing-24); /** padding-inline-start: 6rem; 96px @ 1dpr */
+  --padding-py-24: var(--spacing-24); /** padding-top: 6rem; 96px @ 1dpr; padding-bottom: 6rem; 96px @ 1dpr */
+  --padding-px-24: var(--spacing-24); /** padding-left: 6rem; 96px @ 1dpr; padding-right: 6rem; 96px @ 1dpr */
+  --padding-p-24: var(--spacing-24); /** padding: 6rem; 96px @ 1dpr */
+  --padding-pl-20: var(--spacing-20); /** padding-left: 5rem; 80px @ 1dpr */
+  --padding-pb-20: var(--spacing-20); /** padding-bottom: 5rem; 80px @ 1dpr */
+  --padding-pr-20: var(--spacing-20); /** padding-right: 5rem; 80px @ 1dpr */
+  --padding-pt-20: var(--spacing-20); /** padding-top: 5rem; 80px @ 1dpr */
+  --padding-pe-20: var(--spacing-20); /** padding-inline-end: 5rem; 80px @ 1dpr */
+  --padding-ps-20: var(--spacing-20); /** padding-inline-start: 5rem; 80px @ 1dpr */
+  --padding-py-20: var(--spacing-20); /** padding-top: 5rem; 80px @ 1dpr; padding-bottom: 5rem; 80px @ 1dpr */
+  --padding-px-20: var(--spacing-20); /** padding-left: 5rem; 80px @ 1dpr; padding-right: 5rem; 80px @ 1dpr */
+  --padding-p-20: var(--spacing-20); /** padding: 5rem; 80px @ 1dpr */
+  --padding-pl-16: var(--spacing-16); /** padding-left: 4rem; 64px @ 1dpr */
+  --padding-pb-16: var(--spacing-16); /** padding-bottom: 4rem; 64px @ 1dpr */
+  --padding-pr-16: var(--spacing-16); /** padding-right: 4rem; 64px @ 1dpr */
+  --padding-pt-16: var(--spacing-16); /** padding-top: 4rem; 64px @ 1dpr */
+  --padding-pe-16: var(--spacing-16); /** padding-inline-end: 4rem; 64px @ 1dpr */
+  --padding-ps-16: var(--spacing-16); /** padding-inline-start: 4rem; 64px @ 1dpr */
+  --padding-py-16: var(--spacing-16); /** padding-top: 4rem; 64px @ 1dpr; padding-bottom: 4rem; 64px @ 1dpr */
+  --padding-px-16: var(--spacing-16); /** padding-left: 4rem; 64px @ 1dpr; padding-right: 4rem; 64px @ 1dpr */
+  --padding-p-16: var(--spacing-16); /** padding: 4rem; 64px @ 1dpr */
+  --padding-pl-14: var(--spacing-14); /** padding-left: 3.5rem; 56px @ 1dpr */
+  --padding-pb-14: var(--spacing-14); /** padding-bottom: 3.5rem; 56px @ 1dpr */
+  --padding-pr-14: var(--spacing-14); /** padding-right: 3.5rem; 56px @ 1dpr */
+  --padding-pt-14: var(--spacing-14); /** padding-top: 3.5rem; 56px @ 1dpr */
+  --padding-pe-14: var(--spacing-14); /** padding-inline-end: 3.5rem; 56px @ 1dpr */
+  --padding-ps-14: var(--spacing-14); /** padding-inline-start: 3.5rem; 56px @ 1dpr */
+  --padding-py-14: var(--spacing-14); /** padding-top: 3.5rem; 56px @ 1dpr; padding-bottom: 3.5rem; 56px @ 1dpr */
+  --padding-px-14: var(--spacing-14); /** padding-left: 3.5rem; 56px @ 1dpr; padding-right: 3.5rem; 56px @ 1dpr */
+  --padding-p-14: var(--spacing-14); /** padding: 3.5rem; 56px @ 1dpr */
+  --padding-pl-12: var(--spacing-12); /** padding-left: 3rem; 48px @ 1dpr */
+  --padding-pb-12: var(--spacing-12); /** padding-bottom: 3rem; 48px @ 1dpr */
+  --padding-pr-12: var(--spacing-12); /** padding-right: 3rem; 48px @ 1dpr */
+  --padding-pt-12: var(--spacing-12); /** padding-top: 3rem; 48px @ 1dpr */
+  --padding-pe-12: var(--spacing-12); /** padding-inline-end: 3rem; 48px @ 1dpr */
+  --padding-ps-12: var(--spacing-12); /** padding-inline-start: 3rem; 48px @ 1dpr */
+  --padding-py-12: var(--spacing-12); /** padding-top: 3rem; 48px @ 1dpr; padding-bottom: 3rem; 48px @ 1dpr */
+  --padding-px-12: var(--spacing-12); /** padding-left: 3rem; 48px @ 1dpr; padding-right: 3rem; 48px @ 1dpr */
+  --padding-p-12: var(--spacing-12); /** padding: 3rem; 48px @ 1dpr */
+  --padding-pl-11: var(--spacing-11); /** padding-left: 2.75rem; 44px @ 1dpr */
+  --padding-pb-11: var(--spacing-11); /** padding-bottom: 2.75rem; 44px @ 1dpr */
+  --padding-pr-11: var(--spacing-11); /** padding-right: 2.75rem; 44px @ 1dpr */
+  --padding-pt-11: var(--spacing-11); /** padding-top: 2.75rem; 44px @ 1dpr */
+  --padding-pe-11: var(--spacing-11); /** padding-inline-end: 2.75rem; 44px @ 1dpr */
+  --padding-ps-11: var(--spacing-11); /** padding-inline-start: 2.75rem; 44px @ 1dpr */
+  --padding-py-11: var(--spacing-11); /** padding-top: 2.75rem; 44px @ 1dpr; padding-bottom: 2.75rem; 44px @ 1dpr */
+  --padding-px-11: var(--spacing-11); /** padding-left: 2.75rem; 44px @ 1dpr; padding-right: 2.75rem; 44px @ 1dpr */
+  --padding-p-11: var(--spacing-11); /** padding: 2.75rem; 44px @ 1dpr */
+  --padding-pl-10: var(--spacing-10); /** padding-left: 2.5rem; 40px @ 1dpr */
+  --padding-pb-10: var(--spacing-10); /** padding-bottom: 2.5rem; 40px @ 1dpr */
+  --padding-pr-10: var(--spacing-10); /** padding-right: 2.5rem; 40px @ 1dpr */
+  --padding-pt-10: var(--spacing-10); /** padding-top: 2.5rem; 40px @ 1dpr */
+  --padding-pe-10: var(--spacing-10); /** padding-inline-end: 2.5rem; 40px @ 1dpr */
+  --padding-ps-10: var(--spacing-10); /** padding-inline-start: 2.5rem; 40px @ 1dpr */
+  --padding-py-10: var(--spacing-10); /** padding-top: 2.5rem; 40px @ 1dpr; padding-bottom: 2.5rem; 40px @ 1dpr */
+  --padding-px-10: var(--spacing-10); /** padding-left: 2.5rem; 40px @ 1dpr; padding-right: 2.5rem; 40px @ 1dpr */
+  --padding-p-10: var(--spacing-10); /** padding: 2.5rem; 40px @ 1dpr */
+  --padding-pl-9: var(--spacing-9); /** padding-left: 2.25rem; 36px @ 1dpr */
+  --padding-pb-9: var(--spacing-9); /** padding-bottom: 2.25rem; 36px @ 1dpr */
+  --padding-pr-9: var(--spacing-9); /** padding-right: 2.25rem; 36px @ 1dpr */
+  --padding-pt-9: var(--spacing-9); /** padding-top: 2.25rem; 36px @ 1dpr */
+  --padding-pe-9: var(--spacing-9); /** padding-inline-end: 2.25rem; 36px @ 1dpr */
+  --padding-ps-9: var(--spacing-9); /** padding-inline-start: 2.25rem; 36px @ 1dpr */
+  --padding-py-9: var(--spacing-9); /** padding-top: 2.25rem; 36px @ 1dpr; padding-bottom: 2.25rem; 36px @ 1dpr */
+  --padding-px-9: var(--spacing-9); /** padding-left: 2.25rem; 36px @ 1dpr; padding-right: 2.25rem; 36px @ 1dpr */
+  --padding-p-9: var(--spacing-9); /** padding: 2.25rem; 36px @ 1dpr */
+  --padding-pl-8: var(--spacing-8); /** padding-left: 2rem; 32px @ 1dpr */
+  --padding-pb-8: var(--spacing-8); /** padding-bottom: 2rem; 32px @ 1dpr */
+  --padding-pr-8: var(--spacing-8); /** padding-right: 2rem; 32px @ 1dpr */
+  --padding-pt-8: var(--spacing-8); /** padding-top: 2rem; 32px @ 1dpr */
+  --padding-pe-8: var(--spacing-8); /** padding-inline-end: 2rem; 32px @ 1dpr */
+  --padding-ps-8: var(--spacing-8); /** padding-inline-start: 2rem; 32px @ 1dpr */
+  --padding-py-8: var(--spacing-8); /** padding-top: 2rem; 32px @ 1dpr; padding-bottom: 2rem; 32px @ 1dpr */
+  --padding-px-8: var(--spacing-8); /** padding-left: 2rem; 32px @ 1dpr; padding-right: 2rem; 32px @ 1dpr */
+  --padding-p-8: var(--spacing-8); /** padding: 2rem; 32px @ 1dpr */
+  --padding-pl-7: var(--spacing-7); /** padding-left: 1.75rem; 28px @ 1dpr */
+  --padding-pb-7: var(--spacing-7); /** padding-bottom: 1.75rem; 28px @ 1dpr */
+  --padding-pr-7: var(--spacing-7); /** padding-right: 1.75rem; 28px @ 1dpr */
+  --padding-pt-7: var(--spacing-7); /** padding-top: 1.75rem; 28px @ 1dpr */
+  --padding-pe-7: var(--spacing-7); /** padding-inline-end: 1.75rem; 28px @ 1dpr */
+  --padding-ps-7: var(--spacing-7); /** padding-inline-start: 1.75rem; 28px @ 1dpr */
+  --padding-py-7: var(--spacing-7); /** padding-top: 1.75rem; 28px @ 1dpr; padding-bottom: 1.75rem; 28px @ 1dpr */
+  --padding-px-7: var(--spacing-7); /** padding-left: 1.75rem; 28px @ 1dpr; padding-right: 1.75rem; 28px @ 1dpr */
+  --padding-p-7: var(--spacing-7); /** padding: 1.75rem; 28px @ 1dpr */
+  --padding-pl-6: var(--spacing-6); /** padding-left: 1.5rem; 24px @ 1dpr */
+  --padding-pb-6: var(--spacing-6); /** padding-bottom: 1.5rem; 24px @ 1dpr */
+  --padding-pr-6: var(--spacing-6); /** padding-right: 1.5rem; 24px @ 1dpr */
+  --padding-pt-6: var(--spacing-6); /** padding-top: 1.5rem; 24px @ 1dpr */
+  --padding-pe-6: var(--spacing-6); /** padding-inline-end: 1.5rem; 24px @ 1dpr */
+  --padding-ps-6: var(--spacing-6); /** padding-inline-start: 1.5rem; 24px @ 1dpr */
+  --padding-py-6: var(--spacing-6); /** padding-top: 1.5rem; 24px @ 1dpr; padding-bottom: 1.5rem; 24px @ 1dpr */
+  --padding-px-6: var(--spacing-6); /** padding-left: 1.5rem; 24px @ 1dpr; padding-right: 1.5rem; 24px @ 1dpr */
+  --padding-p-6: var(--spacing-6); /** padding: 1.5rem; 24px @ 1dpr */
+  --padding-pl-5: var(--spacing-5); /** padding-left: 1.25rem; 20px @ 1dpr */
+  --padding-pb-5: var(--spacing-5); /** padding-bottom: 1.25rem; 20px @ 1dpr */
+  --padding-pr-5: var(--spacing-5); /** padding-right: 1.25rem; 20px @ 1dpr */
+  --padding-pt-5: var(--spacing-5); /** padding-top: 1.25rem; 20px @ 1dpr */
+  --padding-pe-5: var(--spacing-5); /** padding-inline-end: 1.25rem; 20px @ 1dpr */
+  --padding-ps-5: var(--spacing-5); /** padding-inline-start: 1.25rem; 20px @ 1dpr */
+  --padding-py-5: var(--spacing-5); /** padding-top: 1.25rem; 20px @ 1dpr; padding-bottom: 1.25rem; 20px @ 1dpr */
+  --padding-px-5: var(--spacing-5); /** padding-left: 1.25rem; 20px @ 1dpr; padding-right: 1.25rem; 20px @ 1dpr */
+  --padding-p-5: var(--spacing-5); /** padding: 1.25rem; 20px @ 1dpr */
+  --padding-pl-4: var(--spacing-4); /** padding-left: 1rem; 16px @ 1dpr */
+  --padding-pb-4: var(--spacing-4); /** padding-bottom: 1rem; 16px @ 1dpr */
+  --padding-pr-4: var(--spacing-4); /** padding-right: 1rem; 16px @ 1dpr */
+  --padding-pt-4: var(--spacing-4); /** padding-top: 1rem; 16px @ 1dpr */
+  --padding-pe-4: var(--spacing-4); /** padding-inline-end: 1rem; 16px @ 1dpr */
+  --padding-ps-4: var(--spacing-4); /** padding-inline-start: 1rem; 16px @ 1dpr */
+  --padding-py-4: var(--spacing-4); /** padding-top: 1rem; 16px @ 1dpr; padding-bottom: 1rem; 16px @ 1dpr */
+  --padding-px-4: var(--spacing-4); /** padding-left: 1rem; 16px @ 1dpr; padding-right: 1rem; 16px @ 1dpr */
+  --padding-p-4: var(--spacing-4); /** padding: 1rem; 16px @ 1dpr */
+  --padding-pl-3-5: var(--spacing-3-5); /** padding-left: 0.875rem; 14px @ 1dpr */
+  --padding-pb-3-5: var(--spacing-3-5); /** padding-bottom: 0.875rem; 14px @ 1dpr */
+  --padding-pr-3-5: var(--spacing-3-5); /** padding-right: 0.875rem; 14px @ 1dpr */
+  --padding-pt-3-5: var(--spacing-3-5); /** padding-top: 0.875rem; 14px @ 1dpr */
+  --padding-pe-3-5: var(--spacing-3-5); /** padding-inline-end: 0.875rem; 14px @ 1dpr */
+  --padding-ps-3-5: var(--spacing-3-5); /** padding-inline-start: 0.875rem; 14px @ 1dpr */
+  --padding-py-3-5: var(--spacing-3-5); /** padding-top: 0.875rem; 14px @ 1dpr; padding-bottom: 0.875rem; 14px @ 1dpr */
+  --padding-px-3-5: var(--spacing-3-5); /** padding-left: 0.875rem; 14px @ 1dpr; padding-right: 0.875rem; 14px @ 1dpr */
+  --padding-p-3-5: var(--spacing-3-5); /** padding: 0.875rem; 14px @ 1dpr */
+  --padding-pl-3: var(--spacing-3); /** padding-left: 0.75rem; 12px @ 1dpr */
+  --padding-pb-3: var(--spacing-3); /** padding-bottom: 0.75rem; 12px @ 1dpr */
+  --padding-pr-3: var(--spacing-3); /** padding-right: 0.75rem; 12px @ 1dpr */
+  --padding-pt-3: var(--spacing-3); /** padding-top: 0.75rem; 12px @ 1dpr */
+  --padding-pe-3: var(--spacing-3); /** padding-inline-end: 0.75rem; 12px @ 1dpr */
+  --padding-ps-3: var(--spacing-3); /** padding-inline-start: 0.75rem; 12px @ 1dpr */
+  --padding-py-3: var(--spacing-3); /** padding-top: 0.75rem; 12px @ 1dpr; padding-bottom: 0.75rem; 12px @ 1dpr */
+  --padding-px-3: var(--spacing-3); /** padding-left: 0.75rem; 12px @ 1dpr; padding-right: 0.75rem; 12px @ 1dpr */
+  --padding-p-3: var(--spacing-3); /** padding: 0.75rem; 12px @ 1dpr */
+  --padding-pl-2-5: var(--spacing-2-5); /** padding-left: 0.625rem; 10px @ 1dpr */
+  --padding-pb-2-5: var(--spacing-2-5); /** padding-bottom: 0.625rem; 10px @ 1dpr */
+  --padding-pr-2-5: var(--spacing-2-5); /** padding-right: 0.625rem; 10px @ 1dpr */
+  --padding-pt-2-5: var(--spacing-2-5); /** padding-top: 0.625rem; 10px @ 1dpr */
+  --padding-pe-2-5: var(--spacing-2-5); /** padding-inline-end: 0.625rem; 10px @ 1dpr */
+  --padding-ps-2-5: var(--spacing-2-5); /** padding-inline-start: 0.625rem; 10px @ 1dpr */
+  --padding-py-2-5: var(--spacing-2-5); /** padding-top: 0.625rem; 10px @ 1dpr; padding-bottom: 0.625rem; 10px @ 1dpr */
+  --padding-px-2-5: var(--spacing-2-5); /** padding-left: 0.625rem; 10px @ 1dpr; padding-right: 0.625rem; 10px @ 1dpr */
+  --padding-p-2-5: var(--spacing-2-5); /** padding: 0.625rem; 10px @ 1dpr */
+  --padding-pl-2: var(--spacing-2); /** padding-left: 0.5rem; 8px @ 1dpr */
+  --padding-pb-2: var(--spacing-2); /** padding-bottom: 0.5rem; 8px @ 1dpr */
+  --padding-pr-2: var(--spacing-2); /** padding-right: 0.5rem; 8px @ 1dpr */
+  --padding-pt-2: var(--spacing-2); /** padding-top: 0.5rem; 8px @ 1dpr */
+  --padding-pe-2: var(--spacing-2); /** padding-inline-end: 0.5rem; 8px @ 1dpr */
+  --padding-ps-2: var(--spacing-2); /** padding-inline-start: 0.5rem; 8px @ 1dpr */
+  --padding-py-2: var(--spacing-2); /** padding-top: 0.5rem; 8px @ 1dpr; padding-bottom: 0.5rem; 8px @ 1dpr */
+  --padding-px-2: var(--spacing-2); /** padding-left: 0.5rem; 8px @ 1dpr; padding-right: 0.5rem; 8px @ 1dpr */
+  --padding-p-2: var(--spacing-2); /** padding: 0.5rem; 8px @ 1dpr */
+  --padding-pl-1-5: var(--spacing-1-5); /** padding-left: 0.375rem; 6px @ 1dpr */
+  --padding-pb-1-5: var(--spacing-1-5); /** padding-bottom: 0.375rem; 6px @ 1dpr */
+  --padding-pr-1-5: var(--spacing-1-5); /** padding-right: 0.375rem; 6px @ 1dpr */
+  --padding-pt-1-5: var(--spacing-1-5); /** padding-top: 0.375rem; 6px @ 1dpr */
+  --padding-pe-1-5: var(--spacing-1-5); /** padding-inline-end: 0.375rem; 6px @ 1dpr */
+  --padding-ps-1-5: var(--spacing-1-5); /** padding-inline-start: 0.375rem; 6px @ 1dpr */
+  --padding-py-1-5: var(--spacing-1-5); /** padding-top: 0.375rem; 6px @ 1dpr; padding-bottom: 0.375rem; 6px @ 1dpr */
+  --padding-px-1-5: var(--spacing-1-5); /** padding-left: 0.375rem; 6px @ 1dpr; padding-right: 0.375rem; 6px @ 1dpr */
+  --padding-p-1-5: var(--spacing-1-5); /** padding: 0.375rem; 6px @ 1dpr */
+  --padding-pl-1: var(--spacing-1); /** padding-left: 0.25rem; 4px @ 1dpr */
+  --padding-pb-1: var(--spacing-1); /** padding-bottom: 0.25rem; 4px @ 1dpr */
+  --padding-pr-1: var(--spacing-1); /** padding-right: 0.25rem; 4px @ 1dpr */
+  --padding-pt-1: var(--spacing-1); /** padding-top: 0.25rem; 4px @ 1dpr */
+  --padding-pe-1: var(--spacing-1); /** padding-inline-end: 0.25rem; 4px @ 1dpr */
+  --padding-ps-1: var(--spacing-1); /** padding-inline-start: 0.25rem; 4px @ 1dpr */
+  --padding-py-1: var(--spacing-1); /** padding-top: 0.25rem; 4px @ 1dpr; padding-bottom: 0.25rem; 4px @ 1dpr */
+  --padding-px-1: var(--spacing-1); /** padding-left: 0.25rem; 4px @ 1dpr; padding-right: 0.25rem; 4px @ 1dpr */
+  --padding-p-1: var(--spacing-1); /** padding: 0.25rem; 4px @ 1dpr */
+  --padding-pl-0-5: var(--spacing-0-5); /** padding-left: 0.125rem; 2px @ 1dpr */
+  --padding-pb-0-5: var(--spacing-0-5); /** padding-bottom: 0.125rem; 2px @ 1dpr */
+  --padding-pr-0-5: var(--spacing-0-5); /** padding-right: 0.125rem; 2px @ 1dpr */
+  --padding-pt-0-5: var(--spacing-0-5); /** padding-top: 0.125rem; 2px @ 1dpr */
+  --padding-pe-0-5: var(--spacing-0-5); /** padding-inline-end: 0.125rem; 2px @ 1dpr */
+  --padding-ps-0-5: var(--spacing-0-5); /** padding-inline-start: 0.125rem; 2px @ 1dpr */
+  --padding-py-0-5: var(--spacing-0-5); /** padding-top: 0.125rem; 2px @ 1dpr; padding-bottom: 0.125rem; 2px @ 1dpr */
+  --padding-px-0-5: var(--spacing-0-5); /** padding-left: 0.125rem; 2px @ 1dpr; padding-right: 0.125rem; 2px @ 1dpr */
+  --padding-p-0-5: var(--spacing-0-5); /** padding: 0.125rem; 2px @ 1dpr */
+  --padding-pl-px: var(--spacing-px); /** padding-left: 1px; @ 1dpr */
+  --padding-pb-px: var(--spacing-px); /** padding-bottom: 1px; @ 1dpr */
+  --padding-pr-px: var(--spacing-px); /** padding-right: 1px; @ 1dpr */
+  --padding-pt-px: var(--spacing-px); /** padding-top: 1px; @ 1dpr */
+  --padding-pe-px: var(--spacing-px); /** padding-inline-end: 1px; @ 1dpr */
+  --padding-ps-px: var(--spacing-px); /** padding-inline-start: 1px; @ 1dpr */
+  --padding-py-px: var(--spacing-px); /** padding-top: 1px; padding-bottom: 1px; @ 1dpr */
+  --padding-px-px: var(--spacing-px); /** padding-left: 1px; padding-right: 1px; @ 1dpr */
+  --padding-p-px: var(--spacing-px); /** padding: 1px; @ 1dpr */
+  --padding-pl-0: var(--spacing-0); /** padding-left: 0px; @ 1dpr */
+  --padding-pb-0: var(--spacing-0); /** padding-bottom: 0px; @ 1dpr */
+  --padding-pr-0: var(--spacing-0); /** padding-right: 0px; @ 1dpr */
+  --padding-pt-0: var(--spacing-0); /** padding-top: 0px; @ 1dpr */
+  --padding-pe-0: var(--spacing-0); /** padding-inline-end: 0px; @ 1dpr */
+  --padding-ps-0: var(--spacing-0); /** padding-inline-start: 0px; @ 1dpr */
+  --padding-py-0: var(--spacing-0); /** padding-top: 0px; padding-bottom: 0px; @ 1dpr */
+  --padding-px-0: var(--spacing-0); /** padding-left: 0px; padding-right: 0px; @ 1dpr */
+  --padding-p-0: var(--spacing-0); /** padding: 0px; @ 1dpr */
+  --border-radius-rounded-3xl: var(--spacing-6); /** 24px @ 1dpr */
+  --border-radius-rounded-2xl: var(--spacing-4); /** 16px @ 1dpr */
+  --border-radius-rounded-xl: var(--spacing-3); /** 12px @ 1dpr */
+  --border-radius-rounded-lg: var(--spacing-2); /** 8px @ 1dpr */
+  --border-radius-rounded-md: var(--spacing-1-5); /** 6px @ 1dpr */
+  --border-radius-rounded: var(--spacing-1); /** 4px @ 1dpr */
+  --border-radius-rounded-sm: var(--spacing-0-5); /** 2px @ 1dpr */
+  --border-radius-rounded-none: var(--spacing-0);
+}

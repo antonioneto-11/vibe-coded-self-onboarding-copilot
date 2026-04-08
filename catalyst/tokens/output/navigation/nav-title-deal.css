@@ -1,0 +1,28 @@
+.catalyst-app {
+  --nav-title-deal-slots-company-name-wrapper-resizing-h: resizing-h-hug;
+  --nav-title-deal-slots-company-name-wrapper-resizing-w: resizing-w-hug;
+  --nav-title-deal-slots-company-name-wrapper-layout: layout-row;
+  --nav-title-deal-slots-badge-leading-icon: false;
+  --nav-title-deal-slots-badge-size: xs;
+  --nav-title-deal-slots-badge-semantic: brand;
+  --nav-title-deal-slots-trailing-icon-density: compact;
+  --nav-title-deal-slots-trailing-icon-size: 20dp;
+  --nav-title-deal-slots-trailing-icon-glyph: expand_more;
+  --nav-title-deal-slots-base-resizing-h: resizing-h-hug;
+  --nav-title-deal-slots-base-resizing-w: resizing-w-hug;
+  --nav-title-deal-slots-base-layout: layout-row;
+  --nav-title-deal-slots-company-name-wrapper-item-spacing: var(--spacing-1);
+  --nav-title-deal-slots-trailing-icon-color: var(--palettes-slate-blue-475);
+  --nav-title-deal-slots-company-name-font-weight: var(--font-weight-medium);
+  --nav-title-deal-slots-company-name-color: var(--palettes-slate-blue-475);
+  --nav-title-deal-slots-deal-name-font-weight: var(--font-weight-semibold);
+  --nav-title-deal-slots-deal-name-color: var(--palettes-slate-blue-575);
+  --nav-title-deal-slots-base-border-radius: var(--border-radius-rounded-full);
+  --nav-title-deal-slots-base-item-spacing: var(--spacing-2);
+  --nav-title-deal-variants-trailing-icon-true-surface-active: var(--palettes-info-75);
+  --nav-title-deal-variants-trailing-icon-true-surface-hover: var(--palettes-info-50);
+  --nav-title-deal-slots-company-name-typography: var(--font-size-text-xs);
+  --nav-title-deal-slots-deal-name-typography: var(--font-size-text-base);
+  --nav-title-deal-slots-base-py: var(--padding-py-1-5);
+  --nav-title-deal-slots-base-px: var(--padding-px-4);
+}

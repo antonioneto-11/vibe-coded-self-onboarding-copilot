@@ -1,0 +1,44 @@
+{
+  "table-head-cell-checkbox": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-4}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "bg-color": {
+          "value": "{palettes.info.25}",
+          "type": "color"
+        }
+      }
+    },
+    "variants": {
+      "state": {
+        "hover": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.info.50}",
+              "type": "color"
+            }
+          }
+        },
+        "active": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.info.75}",
+              "type": "color"
+            }
+          }
+        }
+      }
+    }
+  }
+}

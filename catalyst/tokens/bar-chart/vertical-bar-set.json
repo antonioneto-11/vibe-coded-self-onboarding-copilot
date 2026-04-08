@@ -1,0 +1,26 @@
+{
+  "vertical-bar-set": {
+    "slots": {
+      "axis-labels": {
+        "typography": {
+          "value": "{font-size.text-xs}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "color": {
+          "value": "{palettes.neutral.375}",
+          "type": "color"
+        }
+      },
+      "axis-lines": {
+        "color": {
+          "value": "{palettes.neutral.150}",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

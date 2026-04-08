@@ -1,0 +1,25 @@
+export const drawerSlotsDrawerMaxWidth = "100%";
+export const drawerSlotsDrawerMaxHeight = "100%"; // This token is so that the dialog doesn't grow past the top padding of its parent. (it shouldn't keep growing in height past the visual screen overflow)
+export const drawerSlotsDrawerBgColor = "#fff";
+export const drawerSlotsDrawerBorderRadiusTop = "1rem";
+export const drawerSlotsDrawerBorderRadiusBottom = "0px";
+export const drawerSlotsDrawerBoxShadow =
+  "0 1.5rem 3rem -0.75rem rgba(0,0,0,0.25)";
+export const drawerSlotsDrawerLayout = "layout-col";
+export const drawerSlotsDrawerResizingW = "resizing-w-fill";
+export const drawerSlotsDrawerResizingH = "resizing-h-fill";
+export const drawerSlotsDrawerWrapperPx = "2rem";
+export const drawerSlotsDrawerWrapperPt = "2rem";
+export const drawerSlotsDrawerWrapperPb = "0px";
+export const drawerSlotsDrawerWrapperResizingW = "resizing-w-fill";
+export const drawerSlotsDrawerWrapperResizingH = "resizing-h-fill";
+export const drawerSlotsBackdropBgColor = "#354764a8";
+export const drawerSlotsBackdropResizingW = "resizing-w-fill";
+export const drawerSlotsBackdropResizingH = "resizing-h-fill";
+export const drawerSlotsBackdropBackdropFilterBlur = "0.125rem";
+export const drawerSlotsBaseResizingW = "resizing-w-fill";
+export const drawerSlotsBaseResizingH = "resizing-h-fill";
+export const drawerSlotsHeaderResizingW = "resizing-w-fill";
+export const drawerSlotsHeaderResizingH = "resizing-h-hug";
+export const drawerSlotsContentResizingW = "resizing-w-fill";
+export const drawerSlotsContentResizingH = "resizing-h-fill";

@@ -1,0 +1,8 @@
+.catalyst-app {
+  --launch-checklist-slots-base-resizing-h: resizing-h-hug;
+  --launch-checklist-slots-base-resizing-w: resizing-w-hug;
+  --launch-checklist-slots-base-layout: layout-col;
+  --launch-checklist-slots-base-item-spacing: var(--spacing-1-5);
+  --launch-checklist-slots-base-py: var(--padding-py-0);
+  --launch-checklist-slots-base-px: var(--padding-px-4);
+}

@@ -1,0 +1,44 @@
+.catalyst-app {
+  --surface-container-outline: var(--palettes-neutral-500);
+  --surface-container-tint-high: var(--palettes-neutral-100);
+  --surface-container-tint-medium: var(--palettes-neutral-75);
+  --surface-container-tint-low: var(--palettes-neutral-50);
+  --surface-container-default: var(--palettes-neutral-0);
+  --on-surface-disabled: var(--palettes-neutral-200);
+  --on-surface-highlight-medium: var(--palettes-neutral-450);
+  --on-surface-highlight-low: var(--palettes-neutral-550);
+  --on-surface-tint-medium: var(--palettes-neutral-725);
+  --on-surface-tint-low: var(--palettes-neutral-700);
+  --on-surface-default: var(--palettes-neutral-675);
+  --surface-disabled: var(--palettes-neutral-50);
+  --surface-outline: var(--palettes-neutral-500);
+  --surface-tint-high: var(--palettes-neutral-125);
+  --surface-tint-medium: var(--palettes-neutral-100);
+  --surface-tint-low: var(--palettes-neutral-75);
+  --surface-default: var(--palettes-neutral-50);
+  --on-primary-container-disabled: var(--palettes-neutral-200);
+  --on-primary-container-tint-medium: var(--palettes-brand-color-700);
+  --on-primary-container-tint-low: var(--palettes-brand-color-650);
+  --on-primary-container-default: var(--palettes-brand-color-600);
+  --primary-container-disabled: var(--palettes-neutral-50);
+  --primary-container-tint-medium: var(--palettes-brand-color-125);
+  --primary-container-tint-low: var(--palettes-brand-color-100);
+  --primary-container-default: var(--palettes-brand-color-75);
+  --on-primary-disabled: var(--palettes-neutral-400);
+  --on-primary-tint-high: var(--palettes-brand-color-75);
+  --on-primary-tint-medium: var(--palettes-brand-color-50);
+  --on-primary-tint-low: var(--palettes-brand-color-25);
+  --on-primary-default: var(--palettes-brand-color-0);
+  --primary-disabled: var(--palettes-neutral-200);
+  --primary-outline: var(--palettes-brand-color-250);
+  --primary-tint-high: var(--palettes-brand-color-550);
+  --primary-tint-medium: var(--palettes-brand-color-500);
+  --primary-tint-low: var(--palettes-brand-color-450);
+  --primary-default: var(--palettes-brand-color-400);
+  --border-width-border-3: var(--spacing-1) /4*3; /** 3px - This doesnt exist as an option in tailwind so its a custom value */
+  --opacity-opacity-disabled: var(--opacity-opacity-24);
+  --opacity-opacity-high: var(--opacity-opacity-16);
+  --opacity-opacity-medium: var(--opacity-opacity-12);
+  --opacity-opacity-low: var(--opacity-opacity-8);
+  --opacity-opacity-none: var(--opacity-opacity-0);
+}

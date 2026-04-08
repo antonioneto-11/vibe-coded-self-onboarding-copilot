@@ -1,0 +1,4 @@
+.catalyst-app {
+  --avatar-placeholder-slots-shape-color: var(--palettes-slate-blue-400);
+  --avatar-placeholder-slots-base-surface: var(--palettes-slate-blue-75);
+}

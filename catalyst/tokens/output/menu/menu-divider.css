@@ -1,0 +1,5 @@
+.catalyst-app {
+  --menu-divider-base-height: var(--spacing-px);
+  --menu-divider-base-default: var(--palettes-neutral-100);
+  --menu-divider-base-my: var(--margin-my-1);
+}

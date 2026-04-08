@@ -1,0 +1,33 @@
+.catalyst-app {
+  --section-step-variants-checked-true-leading-icon-glyph: check;
+  --section-step-slots-label-text-overflow: truncate;
+  --section-step-slots-label-resizing-w: resizing-w-fill;
+  --section-step-slots-leading-icon-glyph: small_circle;
+  --section-step-slots-leading-icon-size: 24dp;
+  --section-step-slots-leading-icon-density: compact;
+  --section-step-slots-base-bg-color-disabled: #FFFFFF00;
+  --section-step-slots-base-bg-color-default: #FFFFFF00;
+  --section-step-slots-base-text-overflow: truncate;
+  --section-step-slots-base-resizing-h: resizing-h-hug;
+  --section-step-slots-base-resizing-w: resizing-w-fill;
+  --section-step-slots-base-layout: layout-row;
+  --section-steps-slots-label-font-weight: var(--font-weight-normal);
+  --section-step-variants-checked-true-label-color-disabled: var(--palettes-brand-color-200);
+  --section-step-variants-checked-true-label-color-default: var(--palettes-brand-color-500);
+  --section-step-variants-checked-true-leading-icon-color-disabled: var(--palettes-brand-color-200);
+  --section-step-variants-checked-true-leading-icon-color-default: var(--palettes-brand-color-500);
+  --section-step-slots-label-color-disabled: var(--palettes-slate-blue-200);
+  --section-step-slots-label-color-default: var(--palettes-slate-blue-500);
+  --section-step-slots-leading-icon-color-disabled: var(--palettes-slate-blue-200);
+  --section-step-slots-leading-icon-color-selected: var(--palettes-brand-color-500);
+  --section-step-slots-leading-icon-color-default: var(--palettes-slate-blue-300);
+  --section-step-slots-base-bg-color-selected: var(--palettes-brand-color-100);
+  --section-step-slots-base-bg-color-focus: var(--palettes-brand-color-75);
+  --section-step-slots-base-bg-color-active: var(--palettes-brand-color-75);
+  --section-step-slots-base-bg-color-hover: var(--palettes-brand-color-50);
+  --section-step-slots-base-border-radius: var(--border-radius-rounded-full);
+  --section-step-slots-label-typography: var(--font-size-text-sm);
+  --section-step-slots-base-item-spacing: var(--padding-py-2);
+  --section-step-slots-base-py: var(--padding-py-2);
+  --section-step-slots-base-px: var(--padding-px-2);
+}

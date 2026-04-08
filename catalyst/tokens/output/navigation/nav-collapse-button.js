@@ -1,0 +1,15 @@
+export const navCollapseButtonSlotsIconSize = "16dp";
+export const navCollapseButtonSlotsIconDensity = "compact";
+export const navCollapseButtonSlotsIconGlyph = "chevron_left";
+export const navCollapseButtonSlotsBaseSurfaceDefault = "#fff";
+export const navCollapseButtonSlotsBaseSurfaceHover = "#ecf1fb";
+export const navCollapseButtonSlotsBaseSurfaceActive = "#e0e9fa";
+export const navCollapseButtonSlotsBaseOnSurfaceDefault = "#8a8a8a";
+export const navCollapseButtonSlotsBaseBorderColor = "#f5f8fd";
+export const navCollapseButtonSlotsBaseBorderRadius = "9999px";
+export const navCollapseButtonSlotsBasePx = "0.25rem";
+export const navCollapseButtonSlotsBasePy = "0.25rem";
+export const navCollapseButtonSlotsBaseResizingW = "resizing-w-hug";
+export const navCollapseButtonSlotsBaseResizingH = "resizing-h-hug";
+export const navCollapseButtonVariantsCollapseTrueIconGlyph = "chevron_right";
+export const navCollapseButtonBaseBorderWidth = "1px";

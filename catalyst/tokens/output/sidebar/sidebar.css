@@ -1,0 +1,4 @@
+.catalyst-app {
+  --sidebar-slots-base-resizing-h: resizing-h-fill;
+  --sidebar-slots-base-resizing-w: resizing-w-hug;
+}

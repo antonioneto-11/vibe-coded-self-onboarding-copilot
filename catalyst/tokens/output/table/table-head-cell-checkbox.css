@@ -1,0 +1,8 @@
+.catalyst-app {
+  --table-head-cell-checkbox-variants-state-active-base-bg-color: var(--palettes-info-75);
+  --table-head-cell-checkbox-variants-state-hover-base-bg-color: var(--palettes-info-50);
+  --table-head-cell-checkbox-slots-base-bg-color: var(--palettes-info-25);
+  --table-head-cell-checkbox-slots-base-item-spacing: var(--spacing-2);
+  --table-head-cell-checkbox-slots-base-py: var(--padding-py-4);
+  --table-head-cell-checkbox-slots-base-px: var(--padding-px-4);
+}

@@ -1,0 +1,9 @@
+.catalyst-app {
+  --h-stacked-bar-slots-segment-last-border-radius-right: var(--border-radius-rounded-full);
+  --h-stacked-bar-slots-segment-first-border-radius-left: var(--border-radius-rounded-full);
+  --h-stacked-bar-slots-segment-height: var(--spacing-2);
+  --h-stacked-bar-slots-base-item-spacing: var(--spacing-0-5);
+  --h-stacked-bar-slots-base-color: var(--palettes-neutral-50);
+  --h-stacked-bar-slots-base-py: var(--padding-py-1);
+  --h-stacked-bar-slots-base-px: var(--padding-px-1);
+}

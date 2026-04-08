@@ -1,0 +1,314 @@
+{
+  "sidebar-item": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-2}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-full}",
+          "type": "borderRadius"
+        },
+        "width": {
+          "value": "15.5rem",
+          "type": "sizing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "leading-icon": {
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "24dp",
+          "type": "other"
+        }
+      },
+      "badge": {
+        "semantic": {
+          "value": "brand",
+          "type": "other"
+        },
+        "size": {
+          "value": "xs",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "close-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      },
+      "label": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "trailing-icon": {
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "open_in_new",
+          "type": "other",
+          "description": "this is the default glyph for this component"
+        }
+      }
+    },
+    "variants": {
+      "collapse": {
+        "true": {
+          "base": {
+            "px": {
+              "value": "{padding.px-2}",
+              "type": "spacing"
+            },
+            "resizing-w": {
+              "value": "resizing-w-hug",
+              "type": "other"
+            }
+          }
+        }
+      },
+      "style": {
+        "default": {
+          "base": {
+            "surface": {
+              "default": {
+                "value": "#FFFFFF00",
+                "type": "color"
+              },
+              "hover": {
+                "value": "{palettes.brand-color.50}",
+                "type": "color"
+              },
+              "active": {
+                "value": "{palettes.brand-color.75}",
+                "type": "color"
+              },
+              "selected": {
+                "value": "{palettes.brand-color.75}",
+                "type": "color"
+              }
+            }
+          },
+          "leading-icon": {
+            "on-surface": {
+              "default": {
+                "value": "{palettes.slate-blue.300}",
+                "type": "color"
+              },
+              "selected": {
+                "value": "{palettes.brand-color.350}",
+                "type": "color"
+              }
+            }
+          },
+          "label": {
+            "on-surface": {
+              "default": {
+                "value": "{palettes.slate-blue.525}",
+                "type": "color"
+              }
+            }
+          },
+          "trailing-icon": {
+            "on-surface": {
+              "default": {
+                "value": "{palettes.slate-blue.300}",
+                "type": "color"
+              },
+              "selected": {
+                "value": "{palettes.brand-color.350}",
+                "type": "color"
+              }
+            }
+          }
+        },
+        "darker": {
+          "base": {
+            "surface": {
+              "default": {
+                "value": "{palettes.brand-color.0}",
+                "type": "color",
+                "$extensions": {
+                  "studio.tokens": {
+                    "modify": {
+                      "type": "alpha",
+                      "value": "0",
+                      "space": "lch"
+                    }
+                  }
+                }
+              },
+              "hover": {
+                "value": "{palettes.brand-color.75}",
+                "type": "color"
+              },
+              "active": {
+                "value": "{palettes.brand-color.100}",
+                "type": "color"
+              },
+              "selected": {
+                "value": "{palettes.brand-color.100}",
+                "type": "color"
+              }
+            }
+          },
+          "leading-icon": {
+            "on-surface": {
+              "default": {
+                "value": "{palettes.slate-blue.300}",
+                "type": "color"
+              },
+              "selected": {
+                "value": "{palettes.brand-color.350}",
+                "type": "color"
+              }
+            }
+          },
+          "label": {
+            "on-surface": {
+              "default": {
+                "value": "{palettes.slate-blue.525}",
+                "type": "color"
+              }
+            }
+          }
+        },
+        "sticky": {
+          "leading-icon": {
+            "density": {
+              "value": "compact",
+              "type": "other"
+            },
+            "size": {
+              "value": "16dp",
+              "type": "other"
+            },
+            "glyph": {
+              "value": "chevron_right",
+              "type": "other"
+            },
+            "on-surface": {
+              "default": {
+                "value": "#60728e00",
+                "type": "color"
+              },
+              "hover": {
+                "value": "{palettes.slate-blue.525}",
+                "type": "color"
+              },
+              "active": {
+                "value": "{palettes.slate-blue.700}",
+                "type": "color"
+              },
+              "selected": {
+                "value": "{palettes.brand-color.550}",
+                "type": "color"
+              }
+            }
+          },
+          "base": {
+            "pl": {
+              "value": "{padding.pl-0}",
+              "type": "spacing"
+            },
+            "py": {
+              "value": "{padding.py-2}",
+              "type": "spacing"
+            },
+            "item-spacing": {
+              "value": "{spacing.1}",
+              "type": "spacing"
+            },
+            "surface": {
+              "default": {
+                "value": "#FFFFFF00",
+                "type": "color"
+              },
+              "hover": {
+                "value": "#FFFFFF00",
+                "type": "color"
+              },
+              "active": {
+                "value": "#FFFFFF00",
+                "type": "color"
+              },
+              "selected": {
+                "value": "#FFFFFF00",
+                "type": "color"
+              }
+            }
+          },
+          "label": {
+            "on-surface": {
+              "default": {
+                "value": "{palettes.slate-blue.525}",
+                "type": "color"
+              },
+              "hover": {
+                "value": "{palettes.slate-blue.600}",
+                "type": "color"
+              },
+              "active": {
+                "value": "{palettes.slate-blue.700}",
+                "type": "color"
+              },
+              "selected": {
+                "value": "{palettes.brand-color.550}",
+                "type": "color"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "sidebar-group-title": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-1-5}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "label": {
+        "typography": {
+          "value": "{font-size.text-2xs}",
+          "type": "typography"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        },
+        "on-surface": {
+          "value": "{palettes.slate-blue.300}",
+          "type": "color"
+        }
+      }
+    },
+    "variants": {
+      "collapse": {
+        "true": {
+          "base": {
+            "px": {
+              "value": "{padding.px-2}",
+              "type": "spacing"
+            },
+            "width": {
+              "value": "2.25rem",
+              "type": "sizing"
+            },
+            "resizing-w": {
+              "value": "resizing-w-fixed",
+              "type": "other"
+            }
+          },
+          "label": {
+            "on-surface": {
+              "value": "{palettes.slate-blue.300}",
+              "type": "color",
+              "$extensions": {
+                "studio.tokens": {
+                  "modify": {
+                    "type": "alpha",
+                    "value": "0",
+                    "space": "lch"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sidebar-grop-title": {
+    "slots": {
+      "label": {
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "sidebar-wrapper": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-0}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.4}",
+          "type": "spacing"
+        }
+      }
+    },
+    "variants": {
+      "collapse": {
+        "true": {
+          "base": {
+            "px": {
+              "value": "{padding.px-3}",
+              "type": "spacing"
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "layout": {
+        "value": "layout-col",
+        "type": "other"
+      },
+      "resizing-w": {
+        "value": "resizing-w-hug",
+        "type": "other"
+      },
+      "resizing-h": {
+        "value": "resizing-h-fill",
+        "type": "other"
+      }
+    }
+  }
+}

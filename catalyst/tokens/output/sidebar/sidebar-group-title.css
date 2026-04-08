@@ -1,0 +1,17 @@
+.catalyst-app {
+  --sidebar-group-title-variants-collapse-true-base-resizing-w: resizing-w-fixed;
+  --sidebar-group-title-variants-collapse-true-base-width: 2.25rem;
+  --sidebar-group-title-slots-label-text-overflow: truncate;
+  --sidebar-group-title-slots-label-resizing-h: resizing-h-hug;
+  --sidebar-group-title-slots-label-resizing-w: resizing-w-fill;
+  --sidebar-group-title-slots-base-text-overflow: truncate;
+  --sidebar-group-title-slots-base-resizing-h: resizing-h-hug;
+  --sidebar-group-title-slots-base-resizing-w: resizing-w-fill;
+  --sidebar-grop-title-slots-label-font-weight: var(--font-weight-semibold);
+  --sidebar-group-title-variants-collapse-true-label-on-surface: var(--palettes-slate-blue-300);
+  --sidebar-group-title-slots-label-on-surface: var(--palettes-slate-blue-300);
+  --sidebar-group-title-variants-collapse-true-base-px: var(--padding-px-2);
+  --sidebar-group-title-slots-label-typography: var(--font-size-text-2xs);
+  --sidebar-group-title-slots-base-py: var(--padding-py-1-5);
+  --sidebar-group-title-slots-base-px: var(--padding-px-4);
+}

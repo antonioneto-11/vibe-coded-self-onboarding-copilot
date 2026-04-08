@@ -1,0 +1,48 @@
+{
+  "navigation": {
+    "variants": {
+      "secondary-level": {
+        "true": {
+          "display": {
+            "value": "block",
+            "type": "other"
+          },
+          "base": {
+            "default-min-width": {
+              "value": "22rem",
+              "type": "sizing",
+              "description": "This is the default min-width of a nav on refresh when its supposed to be displaying a secondary nav"
+            }
+          }
+        },
+        "false": {
+          "display": {
+            "value": "none",
+            "type": "other"
+          }
+        }
+      }
+    },
+    "slots": {
+      "base": {
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        },
+        "default-min-width": {
+          "value": "17.875rem",
+          "type": "sizing",
+          "description": "This is the default min-width for the nav when it loads off of a page refresh."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+.catalyst-app {
+  --app-background-base-height: 100%;
+  --app-background-base-width: 100%;
+  --app-background-base-surface: var(--palettes-info-25);
+}

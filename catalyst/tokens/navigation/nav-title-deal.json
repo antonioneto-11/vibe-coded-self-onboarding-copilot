@@ -1,0 +1,130 @@
+{
+  "nav-title-deal": {
+    "variants": {
+      "trailing-icon": {
+        "true": {
+          "surface": {
+            "hover": {
+              "value": "{palettes.info.50}",
+              "type": "color"
+            },
+            "active": {
+              "value": "{palettes.info.75}",
+              "type": "color"
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-1-5}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-full}",
+          "type": "borderRadius"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "deal-name": {
+        "color": {
+          "value": "{palettes.slate-blue.575}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-base}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      },
+      "company-name": {
+        "color": {
+          "value": "{palettes.slate-blue.475}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-xs}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        }
+      },
+      "trailing-icon": {
+        "color": {
+          "value": "{palettes.slate-blue.475}",
+          "type": "color"
+        },
+        "glyph": {
+          "value": "expand_more",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        }
+      },
+      "badge": {
+        "semantic": {
+          "value": "brand",
+          "type": "other"
+        },
+        "size": {
+          "value": "xs",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      },
+      "company-name-wrapper": {
+        "item-spacing": {
+          "value": "{spacing.1}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

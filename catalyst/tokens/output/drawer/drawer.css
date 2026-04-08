@@ -1,0 +1,26 @@
+.catalyst-app {
+  --drawer-slots-content-resizing-h: resizing-h-fill;
+  --drawer-slots-content-resizing-w: resizing-w-fill;
+  --drawer-slots-header-resizing-h: resizing-h-hug;
+  --drawer-slots-header-resizing-w: resizing-w-fill;
+  --drawer-slots-base-resizing-h: resizing-h-fill;
+  --drawer-slots-base-resizing-w: resizing-w-fill;
+  --drawer-slots-backdrop-resizing-h: resizing-h-fill;
+  --drawer-slots-backdrop-resizing-w: resizing-w-fill;
+  --drawer-slots-backdrop-bg-color: #354764a8;
+  --drawer-slots-drawer-wrapper-resizing-h: resizing-h-fill;
+  --drawer-slots-drawer-wrapper-resizing-w: resizing-w-fill;
+  --drawer-slots-drawer-resizing-h: resizing-h-fill;
+  --drawer-slots-drawer-resizing-w: resizing-w-fill;
+  --drawer-slots-drawer-layout: layout-col;
+  --drawer-slots-drawer-max-height: 100%; /** This token is so that the dialog doesn't grow past the top padding of its parent. (it shouldn't keep growing in height past the visual screen overflow) */
+  --drawer-slots-drawer-max-width: 100%;
+  --drawer-slots-backdrop-backdrop-filter-blur: var(--spacing-0-5);
+  --drawer-slots-drawer-bg-color: var(--palettes-neutral-0);
+  --drawer-slots-drawer-wrapper-pb: var(--padding-pb-0);
+  --drawer-slots-drawer-wrapper-pt: var(--padding-pt-8);
+  --drawer-slots-drawer-wrapper-px: var(--padding-px-8);
+  --drawer-slots-drawer-box-shadow: var(--box-shadow-shadow-2xl);
+  --drawer-slots-drawer-border-radius-bottom: var(--border-radius-rounded-none);
+  --drawer-slots-drawer-border-radius-top: var(--border-radius-rounded-2xl);
+}

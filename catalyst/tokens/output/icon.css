@@ -1,0 +1,6 @@
+.catalyst-app {
+  --icons-variants-glyphs-circle: circle;
+  --icons-variants-glyphs-pizza: pizza;
+  --icons-variants-glyphs-search: search;
+  --icons-variants-glyphs-fire: local_fire_department;
+}

@@ -1,0 +1,42 @@
+{
+  "carousel-card": {
+    "slots": {
+      "base": {
+        "outline-color": {
+          "value": "{palettes.slate-blue.300}",
+          "type": "color"
+        },
+        "bg-color": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-2xl}",
+          "type": "borderRadius"
+        },
+        "border": {
+          "value": "{spacing.px}",
+          "type": "borderWidth"
+        }
+      },
+      "resizing-w": {
+        "value": "resizing-w-hug",
+        "type": "other"
+      },
+      "resizing-h": {
+        "value": "resizing-h-hug",
+        "type": "other"
+      }
+    },
+    "variants": {
+      "state": {
+        "selected": {
+          "outline-color": {
+            "value": "{palettes.brand-color.325}",
+            "type": "color"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "input-button": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-3}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-2}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "color": {
+          "value": "{palettes.slate-blue.50}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded}",
+          "type": "borderRadius"
+        },
+        "outline-width": {
+          "value": "{border-width.border-2}",
+          "type": "borderWidth"
+        },
+        "outline-offset": {
+          "value": "2px",
+          "type": "borderWidth"
+        },
+        "icon-color": {
+          "value": "{palettes.slate-blue.300}",
+          "type": "color"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "on-surface": {
+        "color": {
+          "value": "{palettes.slate-blue.600}",
+          "type": "color"
+        }
+      },
+      "label": {
+        "typography": {
+          "value": "{font-size.text-xs}",
+          "type": "typography"
+        }
+      },
+      "icon": {
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "16dp",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "48dp": {
+          "icon": {
+            "size": {
+              "value": "20dp",
+              "type": "other"
+            }
+          },
+          "px": {
+            "value": "{padding.px-4}",
+            "type": "spacing"
+          },
+          "typography": {
+            "value": "{font-size.text-sm}",
+            "type": "typography"
+          },
+          "py": {
+            "value": "{padding.py-3-5}",
+            "type": "spacing"
+          },
+          "item-spacing": {
+            "value": "{spacing.3}",
+            "type": "spacing"
+          }
+        }
+      },
+      "focus": {
+        "outline-color": {
+          "value": "{palettes.brand-color.250}",
+          "type": "color"
+        }
+      },
+      "disabled": {
+        "on-surface": {
+          "color": {
+            "value": "{palettes.slate-blue.275}",
+            "type": "color"
+          }
+        },
+        "icon-color": {
+          "value": "{palettes.slate-blue.275}",
+          "type": "color"
+        }
+      },
+      "state": {
+        "hover": {
+          "color": {
+            "value": "{palettes.slate-blue.75}",
+            "type": "color"
+          }
+        },
+        "focus": {
+          "color": {
+            "value": "{palettes.slate-blue.75}",
+            "type": "color"
+          }
+        },
+        "disabled": {
+          "color": {
+            "value": "{palettes.slate-blue.100}",
+            "type": "color"
+          }
+        },
+        "pressed": {
+          "color": {
+            "value": "{palettes.slate-blue.100}",
+            "type": "color"
+          }
+        }
+      }
+    },
+    "slot": {
+      "label": {
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        }
+      }
+    }
+  }
+}

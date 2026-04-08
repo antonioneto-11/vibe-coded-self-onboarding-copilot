@@ -1,0 +1,5 @@
+.catalyst-app {
+  --phone-input-variants-size-56dp-base-item-spacing: var(--spacing-4);
+  --phone-input-slots-base-item-spacing: var(--spacing-3);
+  --phone-input-slots-base-pl: var(--padding-pl-0);
+}

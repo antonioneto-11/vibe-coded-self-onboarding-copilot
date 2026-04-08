@@ -1,0 +1,13 @@
+export const tableBodyCellTitleVariantsDensityDefaultBasePx = "1rem";
+export const tableBodyCellTitleVariantsDensityDefaultBasePy = "1rem";
+export const tableBodyCellTitleVariantsDensityDefaultBaseGapX = "0px";
+export const tableBodyCellTitleVariantsDensityDefaultBaseGapY = "0.25rem";
+export const tableBodyCellTitleSlotsTitleFontWeight = "500";
+export const tableBodyCellTitleSlotsTitleOnSurface = "#4c4c4c";
+export const tableBodyCellTitleSlotsTitleTypography = "400 0.875rem/1.25rem Inter";
+export const tableBodyCellTitleSlotsSubtitleFontWeight = "400";
+export const tableBodyCellTitleSlotsSubtitleOnSurface = "#848484";
+export const tableBodyCellTitleSlotsSubtitleTypography = "400 0.75rem/1rem Inter";
+export const tableBodyCellTitleSlotsIconOnSurface = "#29a197";
+export const tableBodyCellTitleSlotsIconDensity = "compact";
+export const tableBodyCellTitleSlotsIconSize = "16dp";

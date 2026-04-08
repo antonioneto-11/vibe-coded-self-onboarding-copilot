@@ -1,0 +1,109 @@
+{
+  "nav-secondary-level": {
+    "slots": {
+      "header": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-6}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "default-min-height": {
+          "value": "{spacing.9}",
+          "type": "spacing",
+          "description": "this token is for the rails version of the layout to handle when the page refreshes that the space is reserved when its first loading."
+        }
+      },
+      "footer": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "pt": {
+          "value": "{padding.pt-4}",
+          "type": "spacing"
+        },
+        "pb": {
+          "value": "{padding.pb-6}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "base": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "title-type": {
+        "position": {
+          "value": "absolute",
+          "type": "other"
+        }
+      },
+      "title-wrapper": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fixed",
+          "type": "other"
+        },
+        "height": {
+          "value": "{spacing.9}",
+          "type": "sizing"
+        }
+      }
+    },
+    "variants": {
+      "collapse": {
+        "true": {
+          "sidebar": {
+            "display": {
+              "value": "none",
+              "type": "other"
+            }
+          },
+          "header": {
+            "position": {
+              "value": "absolute",
+              "type": "other"
+            }
+          },
+          "footer": {
+            "display": {
+              "value": "none",
+              "type": "other"
+            }
+          }
+        }
+      }
+    }
+  }
+}

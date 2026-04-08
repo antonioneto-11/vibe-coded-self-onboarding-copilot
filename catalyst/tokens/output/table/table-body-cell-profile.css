@@ -1,0 +1,24 @@
+.catalyst-app {
+  --table-body-cell-profile-variants-investor-type-managed-badge-semantic: error;
+  --table-body-cell-profile-variants-investor-type-corporation-badge-semantic: warning;
+  --table-body-cell-profile-variants-investor-type-trust-badge-semantic: neutral;
+  --table-body-cell-profile-variants-investor-type-joint-badge-semantic: info;
+  --table-body-cell-profile-variants-investor-type-individual-badge-semantic: brand;
+  --table-body-cell-profile-slots-badge-on-close: false;
+  --table-body-cell-profile-slots-badge-leading-icon: false;
+  --table-body-cell-profile-slots-badge-size: sm;
+  --table-body-cell-profile-slots-phone-number-color: var(--palettes-neutral-500);
+  --table-body-cell-profile-slots-phone-number-font-weight: var(--font-weight-normal);
+  --table-body-cell-profile-slots-email-color: var(--palettes-neutral-675);
+  --table-body-cell-profile-slots-email-font-weight: var(--font-weight-normal);
+  --table-body-cell-profile-slots-name-color: var(--palettes-neutral-675);
+  --table-body-cell-profile-slots-title-font-weight: var(--font-weight-medium);
+  --table-body-cell-profile-slots-name-badge-wrapper-item-spacing: var(--spacing-2);
+  --table-body-cell-profile-slots-base-min-width: var(--spacing-48);
+  --table-body-cell-profile-slots-base-item-spacing: var(--spacing-1);
+  --table-body-cell-profile-slots-phone-number-typography: var(--font-size-text-xs);
+  --table-body-cell-profile-slots-email-typography: var(--font-size-text-xs);
+  --table-body-cell-profile-slots-title-typography: var(--font-size-text-sm);
+  --table-body-cell-profile-slots-base-py: var(--padding-py-4);
+  --table-body-cell-profile-slots-base-px: var(--padding-px-4);
+}

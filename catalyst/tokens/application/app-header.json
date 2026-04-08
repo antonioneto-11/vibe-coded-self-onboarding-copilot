@@ -1,0 +1,92 @@
+{
+  "app-header": {
+    "slots": {
+      "base": {
+        "width": {
+          "value": "100%",
+          "type": "sizing"
+        },
+        "height": {
+          "value": "fit-content",
+          "type": "sizing"
+        }
+      },
+      "left-slot": {
+        "py": {
+          "value": "{padding.py-6}",
+          "type": "spacing"
+        },
+        "pl": {
+          "value": "{padding.pl-0}",
+          "type": "spacing"
+        },
+        "pr": {
+          "value": "{padding.pr-0}",
+          "type": "spacing"
+        },
+        "text-align": {
+          "value": "left",
+          "type": "other"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        }
+      },
+      "right-slot": {
+        "text-align": {
+          "value": "right",
+          "type": "other"
+        },
+        "py": {
+          "value": "{padding.py-6}",
+          "type": "spacing"
+        },
+        "pl": {
+          "value": "{padding.pl-0}",
+          "type": "spacing"
+        },
+        "pr": {
+          "value": "{padding.pr-6}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "avatar": {
+          "size": {
+            "value": "sm",
+            "type": "other"
+          },
+          "rounded": {
+            "value": "true",
+            "type": "other"
+          }
+        }
+      },
+      "center-slot": {
+        "text-align": {
+          "value": "center",
+          "type": "other"
+        },
+        "py": {
+          "value": "{padding.py-6}",
+          "type": "spacing"
+        },
+        "pl": {
+          "value": "{padding.pl-0}",
+          "type": "spacing"
+        },
+        "pr": {
+          "value": "{padding.pr-0}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        }
+      }
+    }
+  }
+}

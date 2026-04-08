@@ -1,0 +1,22 @@
+.catalyst-app {
+  --modal-footer-full-slots-base-resizing-h: resizing-h-hug;
+  --modal-footer-full-slots-base-resizing-w: resizing-w-fill;
+  --modal-footer-full-slots-base-layout: layout-col;
+  --modal-footer-full-slots-secondary-button-trailing-icon: false;
+  --modal-footer-full-slots-secondary-button-leading-icon: false;
+  --modal-footer-full-slots-secondary-button-size: md;
+  --modal-footer-full-slots-secondary-button-style: outlined;
+  --modal-footer-full-slots-secondary-button-resizing-w: resizing-w-fill;
+  --modal-footer-full-slots-primary-button-trailing-icon: false;
+  --modal-footer-full-slots-primary-button-leading-icon: false;
+  --modal-footer-full-slots-primary-button-size: md;
+  --modal-footer-full-slots-primary-button-style: filled;
+  --modal-footer-full-slots-primary-button-resizing-w: resizing-w-fill;
+  --modal-footer-full-slots-content-align: center;
+  --modal-footer-full-slots-content-resizing-h: resizing-h-hug;
+  --modal-footer-full-slots-content-resizing-w: resizing-w-fill;
+  --modal-footer-full-slots-content-layout: layout-row;
+  --modal-footer-full-slots-content-item-spacing: var(--spacing-3);
+  --modal-footer-full-slots-content-py: var(--padding-px-6);
+  --modal-footer-full-slots-content-px: var(--padding-px-6);
+}

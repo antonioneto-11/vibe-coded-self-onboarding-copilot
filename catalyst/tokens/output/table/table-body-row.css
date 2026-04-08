@@ -1,0 +1,7 @@
+.catalyst-app {
+  --table-body-row-variants-state-active-base-bg-color: var(--palettes-brand-color-50);
+  --table-body-row-variants-state-hover-base-bg-color: var(--palettes-brand-color-25);
+  --table-body-row-slots-divider-bg-color: var(--palettes-slate-blue-75);
+  --table-body-row-slots-base-bg-color: var(--palettes-brand-color-0);
+  --table-body-row-base-border-width: var(--border-width-border);
+}

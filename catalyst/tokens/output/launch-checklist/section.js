@@ -1,0 +1,17 @@
+export const sectionSlotsBaseLayout = "layout-col";
+export const sectionSlotsBaseResizingW = "resizing-w-hug";
+export const sectionSlotsBaseResizingH = "resizing-h-hug";
+export const sectionSlotsBaseOutlineWidth = "0.125rem";
+export const sectionSlotsBaseBorderRadius = "1.5rem";
+export const sectionSlotsBaseBorderColor = "#ffffff00";
+export const sectionSlotsBasePx = "0.125rem";
+export const sectionSlotsBasePy = "0.125rem";
+export const sectionSlotsBaseItemSpacing = "0px";
+export const sectionSlotsStepWrapperResizingW = "resizing-w-fill";
+export const sectionSlotsStepWrapperResizingH = "resizing-h-hug";
+export const sectionSlotsStepWrapperPx = "0.5rem";
+export const sectionSlotsStepWrapperPt = "0px";
+export const sectionSlotsStepWrapperPb = "0.5rem";
+export const sectionSlotsStepWrapperItemSpacing = "0px";
+export const sectionVariantsHasSubStepsTrue = "#e0e9fa";
+export const sectionVariantsHasSubStepsFalse = "#ffffff00";

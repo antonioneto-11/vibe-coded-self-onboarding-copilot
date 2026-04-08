@@ -1,0 +1,21 @@
+.catalyst-app {
+  --nav-primary-level-slots-base-resizing-h: resizing-h-fill;
+  --nav-primary-level-slots-base-resizing-w: resizing-w-hug;
+  --nav-primary-level-slots-base-layout: layout-col;
+  --nav-primary-level-slots-footer-resizing-h: resizing-h-hug;
+  --nav-primary-level-slots-footer-resizing-w: resizing-w-fill;
+  --nav-primary-level-slots-footer-layout: layout-col;
+  --nav-primary-level-slots-header-resizing-h: resizing-h-hug;
+  --nav-primary-level-slots-header-resizing-w: resizing-w-fill;
+  --nav-primary-level-slots-header-layout: layout-col;
+  --nav-primary-level-variants-secondary-level-true-base-surface-default: var(--palettes-info-50);
+  --nav-primary-level-slots-footer-item-spacing: var(--spacing-6);
+  --nav-primary-level-slots-header-item-spacing: var(--spacing-6);
+  --nav-primary-level-variants-collapse-true-header-px: var(--padding-px-3);
+  --nav-primary-level-variants-collapse-true-footer-px: var(--padding-px-2);
+  --nav-primary-level-slots-footer-py: var(--padding-py-4);
+  --nav-primary-level-slots-footer-px: var(--padding-px-4);
+  --nav-primary-level-slots-header-pb: var(--padding-pb-4);
+  --nav-primary-level-slots-header-pt: var(--padding-pt-6);
+  --nav-primary-level-slots-header-px: var(--padding-px-4);
+}

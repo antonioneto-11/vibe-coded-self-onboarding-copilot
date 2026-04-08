@@ -1,0 +1,16 @@
+{
+  "sidebar": {
+    "slots": {
+      "base": {
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

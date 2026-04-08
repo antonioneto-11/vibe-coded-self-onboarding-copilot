@@ -1,0 +1,34 @@
+{
+  "table-body-cell-default": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-4}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        }
+      },
+      "data": {
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.normal}",
+          "type": "fontWeights"
+        },
+        "color": {
+          "value": "{palettes.neutral.675}",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

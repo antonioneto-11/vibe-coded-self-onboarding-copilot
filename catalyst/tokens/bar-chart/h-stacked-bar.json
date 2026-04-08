@@ -1,0 +1,42 @@
+{
+  "h-stacked-bar": {
+    "slots": {
+      "base": {
+        "color": {
+          "value": "{palettes.neutral.50}",
+          "type": "color"
+        },
+        "px": {
+          "value": "{padding.px-1}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-1}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.0-5}",
+          "type": "spacing"
+        }
+      },
+      "segment": {
+        "height": {
+          "value": "{spacing.2}",
+          "type": "sizing"
+        }
+      },
+      "segment-first": {
+        "border-radius-left": {
+          "value": "{border-radius.rounded-full}",
+          "type": "borderRadius"
+        }
+      },
+      "segment-last": {
+        "border-radius-right": {
+          "value": "{border-radius.rounded-full}",
+          "type": "borderRadius"
+        }
+      }
+    }
+  }
+}

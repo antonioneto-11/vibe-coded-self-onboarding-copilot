@@ -1,0 +1,191 @@
+export const defaultContent = {
+  page: {
+    body: {
+      container: {style: {'background-color': '#FFFFFF'}},
+      content: {
+        computedStyle: {
+          linkColor: '#0068A5',
+          messageBackgroundColor: 'transparent',
+          messageWidth: '500px',
+        },
+        style: {
+          color: '#000000',
+          'font-family': 'Arial, Helvetica Neue, Helvetica, sans-serif',
+        },
+      },
+      webFonts: [],
+    },
+    description: '',
+    rows: [
+      {
+        columns: [
+          {
+            'grid-columns': 12,
+            modules: [
+              {
+                type: 'mailup-bee-newsletter-modules-heading',
+                descriptor: {
+                  heading: {
+                    title: 'h1',
+                    text: '[company_name]&nbsp; Live Investor Webinar',
+                    style: {
+                      color: '#555555',
+                      'font-size': '25px',
+                      'font-family': 'inherit',
+                      'link-color': '#0068A5',
+                      'line-height': '120%',
+                      'text-align': 'center',
+                      direction: 'ltr',
+                      'font-weight': '700',
+                      'letter-spacing': '0px',
+                    },
+                  },
+                  style: {
+                    width: '100%',
+                    'text-align': 'center',
+                    'padding-top': '0px',
+                    'padding-right': '0px',
+                    'padding-bottom': '0px',
+                    'padding-left': '0px',
+                  },
+                  mobileStyle: {},
+                },
+                uuid: 'ba83ccb7-9d43-40ed-b874-91c498ac618f',
+                locked: false,
+              },
+              {
+                type: 'mailup-bee-newsletter-modules-paragraph',
+                descriptor: {
+                  paragraph: {
+                    html: '<p>&nbsp;</p>\n<p>You are invited to attend our live investor webinar on [event_date_time].</p>\n<p>Join our CEO, <span style="background-color: #ffec00;">&lt;CEO Name&gt;</span>, to learn about how we\'re <span style="background-color: #ffec00;">&lt;something the company is doing, disrupting, etc.&gt;</span>, and our exclusive opportunity to become a [company_name] shareholder while we do it. Save your spot here.&nbsp;</p>\n<p><span style="background-color: #ffec00;">&lt;short paragraph about what makes this webinar/investment opportunity so unique&gt;</span></p>\n<p>Be sure to stick around for the exclusive investor Q&amp;A at the end…</p>\n<p>Reserve a virtual seat now while they\'re still available!</p>\n<p>&nbsp;</p>',
+                    style: {
+                      color: '#000000',
+                      'font-size': '17px',
+                      'font-family': 'inherit',
+                      'font-weight': '400',
+                      'line-height': '120%',
+                      'text-align': 'left',
+                      direction: 'ltr',
+                      'letter-spacing': '0px',
+                    },
+                    computedStyle: {
+                      linkColor: '#0068A5',
+                      paragraphSpacing: '16px',
+                    },
+                  },
+                  style: {
+                    'padding-top': '10px',
+                    'padding-right': '10px',
+                    'padding-bottom': '10px',
+                    'padding-left': '10px',
+                  },
+                  mobileStyle: {},
+                  computedStyle: {
+                    hideContentOnAmp: false,
+                    hideContentOnHtml: false,
+                    hideContentOnDesktop: false,
+                    hideContentOnMobile: false,
+                  },
+                },
+                uuid: '5c24274e-ff54-4699-9d03-2a025a128a4f',
+                locked: false,
+              },
+              {
+                type: 'mailup-bee-newsletter-modules-button',
+                descriptor: {
+                  button: {
+                    label:
+                      '<div class="txtTinyMce-wrapper" style="font-family: inherit;" data-mce-style="font-family: inherit;"><p style="word-break: break-word;" data-mce-style="word-break: break-word;">Reserve a virtual seat&nbsp;</p></div>',
+                    href: '[company_portal_url]',
+                    target: '_blank',
+                    style: {
+                      'font-family': 'inherit',
+                      'font-size': '14px',
+                      'font-weight': '400',
+                      'background-color': '#3AAEE0',
+                      'border-radius': '4px',
+                      'border-top': '0px solid transparent',
+                      'border-right': '0px solid transparent',
+                      'border-bottom': '0px solid transparent',
+                      'border-left': '0px solid transparent',
+                      color: '#ffffff',
+                      'line-height': '200%',
+                      'letter-spacing': '0px',
+                      'padding-top': '5px',
+                      'padding-right': '20px',
+                      'padding-bottom': '5px',
+                      'padding-left': '20px',
+                      width: 'auto',
+                      'max-width': '100%',
+                      direction: 'ltr',
+                    },
+                  },
+                  style: {
+                    'text-align': 'center',
+                    'padding-top': '10px',
+                    'padding-right': '10px',
+                    'padding-bottom': '10px',
+                    'padding-left': '10px',
+                  },
+                  mobileStyle: {},
+                  computedStyle: {
+                    width: 179,
+                    height: 37,
+                    hideContentOnMobile: false,
+                  },
+                },
+                uuid: 'af12543f-979f-4631-869b-d652a27e0984',
+                locked: false,
+              },
+            ],
+            style: {
+              'background-color': 'transparent',
+              'border-bottom': '0 solid transparent',
+              'border-left': '0 solid transparent',
+              'border-right': '0 solid transparent',
+              'border-top': '0 solid transparent',
+              'padding-bottom': '5px',
+              'padding-left': '0',
+              'padding-right': '0',
+              'padding-top': '5px',
+            },
+            uuid: 'a3a0dd18-d615-4384-8b7b-d0e9f8920849',
+          },
+        ],
+        container: {
+          style: {
+            'background-color': 'transparent',
+            'background-image': 'none',
+            'background-position': 'top left',
+            'background-repeat': 'no-repeat',
+          },
+        },
+        content: {
+          computedStyle: {
+            hideContentOnDesktop: false,
+            hideContentOnMobile: false,
+            rowColStackOnMobile: true,
+            rowReverseColStackOnMobile: false,
+            verticalAlign: 'top',
+          },
+          style: {
+            'background-color': 'transparent',
+            'background-image': 'none',
+            'background-position': 'top left',
+            'background-repeat': 'no-repeat',
+            color: '#000000',
+            width: '500px',
+          },
+        },
+        empty: false,
+        locked: false,
+        synced: false,
+        type: 'one-column-empty',
+        uuid: 'eb5c9a1b-761a-4563-b6af-97f45cbd82b6',
+      },
+    ],
+    template: {version: '2.0.0'},
+    title: '',
+  },
+  comments: {},
+};

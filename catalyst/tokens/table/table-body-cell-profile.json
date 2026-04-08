@@ -1,0 +1,132 @@
+{
+  "table-body-cell-profile": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-4}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-4}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.1}",
+          "type": "spacing"
+        },
+        "min-width": {
+          "value": "{spacing.48}",
+          "type": "sizing"
+        }
+      },
+      "name-badge-wrapper": {
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        }
+      },
+      "title": {
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        }
+      },
+      "name": {
+        "color": {
+          "value": "{palettes.neutral.675}",
+          "type": "color"
+        }
+      },
+      "email": {
+        "font-weight": {
+          "value": "{font-weight.normal}",
+          "type": "fontWeights"
+        },
+        "color": {
+          "value": "{palettes.neutral.675}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-xs}",
+          "type": "typography"
+        }
+      },
+      "phone-number": {
+        "font-weight": {
+          "value": "{font-weight.normal}",
+          "type": "fontWeights"
+        },
+        "color": {
+          "value": "{palettes.neutral.500}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-xs}",
+          "type": "typography"
+        }
+      },
+      "badge": {
+        "size": {
+          "value": "sm",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "on-close": {
+          "value": "false",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "investor-type": {
+        "individual": {
+          "badge": {
+            "semantic": {
+              "value": "brand",
+              "type": "other"
+            }
+          }
+        },
+        "joint": {
+          "badge": {
+            "semantic": {
+              "value": "info",
+              "type": "other"
+            }
+          }
+        },
+        "trust": {
+          "badge": {
+            "semantic": {
+              "value": "neutral",
+              "type": "other"
+            }
+          }
+        },
+        "corporation": {
+          "badge": {
+            "semantic": {
+              "value": "warning",
+              "type": "other"
+            }
+          }
+        },
+        "managed": {
+          "badge": {
+            "semantic": {
+              "value": "error",
+              "type": "other"
+            }
+          }
+        }
+      }
+    }
+  }
+}

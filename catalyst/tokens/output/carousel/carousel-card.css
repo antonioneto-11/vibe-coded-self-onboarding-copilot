@@ -1,0 +1,9 @@
+.catalyst-app {
+  --carousel-card-slots-resizing-h: resizing-h-hug;
+  --carousel-card-slots-resizing-w: resizing-w-hug;
+  --carousel-card-variants-state-selected-outline-color: var(--palettes-brand-color-325);
+  --carousel-card-slots-base-border: var(--spacing-px);
+  --carousel-card-slots-base-bg-color: var(--palettes-neutral-0);
+  --carousel-card-slots-base-outline-color: var(--palettes-slate-blue-300);
+  --carousel-card-slots-base-border-radius: var(--border-radius-rounded-2xl);
+}

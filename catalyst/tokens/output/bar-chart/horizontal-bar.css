@@ -1,0 +1,21 @@
+.catalyst-app {
+  --horizontal-bar-base-bar-value: 140px; /** (this may not be needed) */
+  --horizontal-bar-base-scale: 280px; /** (this may not be needed) */
+  --horizontal-bar-slots-base-resizing-h: resizing-h-hug;
+  --horizontal-bar-slots-base-resizing-w: resizing-w-fill;
+  --horizontal-bar-slots-base-layout: layout-row;
+  --horizontal-bar-slots-bar-resizing-h: resizing-h-fixed;
+  --horizontal-bar-slots-bar-resizing-w: resizing-w-fixed;
+  --horizontal-bar-slots-bar-width: 140px; /** (this probably shouldnt exist as a token because it should be bound to the value prop) */
+  --horizontal-bar-slots-bar-container-resizing-h: resizing-h-hug;
+  --horizontal-bar-slots-bar-container-resizing-w: resizing-w-fill;
+  --horizontal-bar-slots-bar-container-layout: layout-row;
+  --horizontal-bar-base-border-radius: var(--border-radius-rounded-full);
+  --horizontal-bar-slots-bar-height: var(--spacing-3-5);
+  --horizontal-bar-slots-label-hover: var(--palettes-neutral-500); /** This can be used as the default color if no color is chosen */
+  --horizontal-bar-slots-label-color: var(--palettes-neutral-400); /** This can be used as the default color if no color is chosen */
+  --horizontal-bar-slots-bar-container-hover: var(--palettes-neutral-75);
+  --horizontal-bar-slots-bar-container-default: var(--palettes-neutral-50);
+  --horizontal-bar-slots-label-container-py: var(--padding-py-0);
+  --horizontal-bar-slots-label-container-px: var(--padding-px-2);
+}

@@ -1,0 +1,260 @@
+{
+  "modal": {
+    "slots": {
+      "backdrop": {
+        "surface": {
+          "value": "{palettes.slate-blue.700}",
+          "type": "color",
+          "$extensions": {
+            "studio.tokens": {
+              "modify": {
+                "type": "alpha",
+                "value": ".66",
+                "space": "lch"
+              }
+            }
+          }
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        },
+        "backdrop-filter-blur": {
+          "value": "{spacing.0-5}",
+          "type": "other"
+        }
+      },
+      "dialog": {
+        "surface": {
+          "value": "{palettes.neutral.0}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-2xl}",
+          "type": "borderRadius"
+        },
+        "box-shadow": {
+          "value": "{box-shadow.shadow-2xl}",
+          "type": "boxShadow"
+        },
+        "max-height": {
+          "value": "100%",
+          "type": "sizing",
+          "description": "This token is so that the dialog doesn't grow past the top and bottom padding of its parent. (it shouldn't keep growing in height past the visual screen overflow)"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "title": {
+        "typography": {
+          "value": "{font-size.text-base}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        },
+        "color": {
+          "value": "{palettes.slate-blue.575}",
+          "type": "color"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "close-button": {
+        "style": {
+          "value": "standard",
+          "type": "other"
+        },
+        "size": {
+          "value": "lg",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "close",
+          "type": "other"
+        }
+      },
+      "dialog-wrapper": {
+        "px": {
+          "value": "{padding.px-8}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-8}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "header": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "header-content": {
+        "py": {
+          "value": "{padding.py-3}",
+          "type": "spacing"
+        },
+        "pl": {
+          "value": "{padding.pl-6}",
+          "type": "spacing"
+        },
+        "pr": {
+          "value": "{padding.pr-3}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.3}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "content": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "base": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "divider": {
+        "height": {
+          "value": "{spacing.px}",
+          "type": "sizing"
+        },
+        "bg-color": {
+          "value": "{palettes.neutral.100}",
+          "type": "color"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "xs": {
+          "dialog": {
+            "max-width": {
+              "value": "{spacing.100}",
+              "type": "sizing"
+            }
+          }
+        },
+        "sm": {
+          "dialog": {
+            "max-width": {
+              "value": "{spacing.104}",
+              "type": "sizing"
+            }
+          }
+        },
+        "md": {
+          "dialog": {
+            "max-width": {
+              "value": "{spacing.114}",
+              "type": "sizing"
+            }
+          }
+        },
+        "lg": {
+          "dialog": {
+            "max-width": {
+              "value": "{spacing.128}",
+              "type": "sizing"
+            }
+          }
+        },
+        "xl": {
+          "dialog": {
+            "max-width": {
+              "value": "{spacing.136}",
+              "type": "sizing"
+            }
+          }
+        },
+        "2xl": {
+          "dialog": {
+            "max-width": {
+              "value": "{spacing.152}",
+              "type": "sizing"
+            }
+          }
+        },
+        "full": {
+          "dialog": {
+            "max-width": {
+              "value": "100%",
+              "type": "sizing"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "icons": {
+    "variants": {
+      "glyphs": {
+        "fire": {
+          "value": "local_fire_department",
+          "type": "Glyph"
+        },
+        "search": {
+          "value": "search",
+          "type": "Glyph"
+        },
+        "pizza": {
+          "value": "pizza",
+          "type": "Glyph"
+        },
+        "circle": {
+          "value": "circle",
+          "type": "Glyph"
+        }
+      }
+    }
+  }
+}

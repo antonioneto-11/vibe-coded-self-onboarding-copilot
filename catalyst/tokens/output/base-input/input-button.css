@@ -1,0 +1,30 @@
+.catalyst-app {
+  --input-button-variants-size-48dp-icon-size: 20dp;
+  --input-button-slots-icon-size: 16dp;
+  --input-button-slots-icon-density: compact;
+  --input-button-slots-base-resizing-h: resizing-h-hug;
+  --input-button-slots-base-resizing-w: resizing-w-hug;
+  --input-button-slots-base-layout: layout-col;
+  --input-button-slots-base-outline-offset: 2px;
+  --input-button-slot-label-font-weight: var(--font-weight-medium);
+  --input-button-variants-state-pressed-color: var(--palettes-slate-blue-100);
+  --input-button-variants-state-disabled-color: var(--palettes-slate-blue-100);
+  --input-button-variants-state-focus-color: var(--palettes-slate-blue-75);
+  --input-button-variants-state-hover-color: var(--palettes-slate-blue-75);
+  --input-button-variants-disabled-icon-color: var(--palettes-slate-blue-275);
+  --input-button-variants-disabled-on-surface-color: var(--palettes-slate-blue-275);
+  --input-button-variants-focus-outline-color: var(--palettes-brand-color-250);
+  --input-button-variants-size-48dp-item-spacing: var(--spacing-3);
+  --input-button-slots-on-surface-color: var(--palettes-slate-blue-600);
+  --input-button-slots-base-icon-color: var(--palettes-slate-blue-300);
+  --input-button-slots-base-color: var(--palettes-slate-blue-50);
+  --input-button-slots-base-item-spacing: var(--spacing-2);
+  --input-button-variants-size-48dp-py: var(--padding-py-3-5);
+  --input-button-variants-size-48dp-typography: var(--font-size-text-sm);
+  --input-button-variants-size-48dp-px: var(--padding-px-4);
+  --input-button-slots-label-typography: var(--font-size-text-xs);
+  --input-button-slots-base-outline-width: var(--border-width-border-2);
+  --input-button-slots-base-border-radius: var(--border-radius-rounded);
+  --input-button-slots-base-py: var(--padding-py-2);
+  --input-button-slots-base-px: var(--padding-px-3);
+}

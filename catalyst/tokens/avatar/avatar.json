@@ -1,0 +1,98 @@
+{
+  "avatar": {
+    "variants": {
+      "style": {
+        "rounded": {
+          "false": {
+            "border-radius": {
+              "value": "{border-radius.rounded-lg}",
+              "type": "borderRadius"
+            }
+          },
+          "true": {
+            "border-radius": {
+              "value": "{border-radius.rounded-full}",
+              "type": "borderRadius"
+            }
+          }
+        }
+      },
+      "size": {
+        "sm": {
+          "base": {
+            "width": {
+              "value": "{spacing.9}",
+              "type": "sizing"
+            },
+            "height": {
+              "value": "{spacing.9}",
+              "type": "sizing"
+            }
+          }
+        },
+        "xs": {
+          "base": {
+            "width": {
+              "value": "{spacing.8}",
+              "type": "sizing"
+            },
+            "height": {
+              "value": "{spacing.8}",
+              "type": "sizing"
+            }
+          }
+        },
+        "md": {
+          "base": {
+            "width": {
+              "value": "{spacing.10}",
+              "type": "sizing"
+            },
+            "height": {
+              "value": "{spacing.10}",
+              "type": "sizing"
+            }
+          }
+        },
+        "lg": {
+          "base": {
+            "width": {
+              "value": "{spacing.12}",
+              "type": "sizing"
+            },
+            "height": {
+              "value": "{spacing.12}",
+              "type": "sizing",
+              "description": "follows default flowbite component size"
+            }
+          }
+        },
+        "xl": {
+          "base": {
+            "width": {
+              "value": "{spacing.16}",
+              "type": "sizing"
+            },
+            "height": {
+              "value": "{spacing.16}",
+              "type": "sizing",
+              "description": "follows default flowbite component size"
+            }
+          }
+        }
+      }
+    },
+    "slots": {
+      "base": {
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

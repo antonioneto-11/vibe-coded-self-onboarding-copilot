@@ -1,0 +1,10 @@
+export const tableBodyCellCheckboxVariantsDensityDefaultPx = "0px";
+export const tableBodyCellCheckboxVariantsDensityDefaultPy = "0.125rem";
+export const tableBodyCellCheckboxVariantsDensityDefaultItemSpacing = "0.5rem";
+export const tableBodyCellCheckboxVariantsDensityDefaultTypography = "400 0.875rem/1.25rem Inter";
+export const tableBodyCellCheckboxVariantsDensityDefaultFontWeight = "400";
+export const tableBodyCellCheckboxVariantsStyleDefaultSurfaceDefault = "#fff";
+export const tableBodyCellCheckboxVariantsStyleDefaultSurfaceHover = "#e9e9e9";
+export const tableBodyCellCheckboxVariantsStyleDefaultSurfaceActive = "#e2e2e2";
+export const tableBodyCellCheckboxVariantsStyleDefaultOnSurfaceDefault = "#4c4c4c";
+export const tableBodyCellCheckboxVariantsStyleDefaultOnSurfaceHover = "#ababab";

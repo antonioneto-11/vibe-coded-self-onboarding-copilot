@@ -1,0 +1,12 @@
+{
+  "table-footer-cell": {
+    "slots": {
+      "cell-value": {
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      }
+    }
+  }
+}

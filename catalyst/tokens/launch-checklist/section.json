@@ -1,0 +1,82 @@
+{
+  "section": {
+    "slots": {
+      "base": {
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "outline-width": {
+          "value": "{border-width.border-2}",
+          "type": "borderWidth"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-3xl}",
+          "type": "borderRadius"
+        },
+        "border-color": {
+          "value": "#ffffff00",
+          "type": "color"
+        },
+        "px": {
+          "value": "{padding.px-0-5}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-0-5}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.0}",
+          "type": "spacing"
+        }
+      },
+      "step-wrapper": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "px": {
+          "value": "{padding.px-2}",
+          "type": "spacing"
+        },
+        "pt": {
+          "value": "{padding.pt-0}",
+          "type": "spacing"
+        },
+        "pb": {
+          "value": "{padding.py-2}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.0}",
+          "type": "spacing"
+        }
+      }
+    },
+    "variants": {
+      "has-sub-steps": {
+        "true": {
+          "value": "{palettes.info.75}",
+          "type": "color"
+        },
+        "false": {
+          "value": "#ffffff00",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

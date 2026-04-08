@@ -1,0 +1,10 @@
+export const textAreaVariantInputValueInputSlotPx = "1rem";
+export const textAreaVariantInputValueInputSlotPy = "0.625rem";
+export const textAreaSlotsBaseItemSpacing = "0px";
+export const textAreaSlotsBaseResizingW = "resizing-w-hug";
+export const textAreaSlotsBaseResizingH = "resizing-w-fixed";
+export const textAreaSlotsBaseLayout = "layout-row";
+export const textAreaSlotsLabelWrapperResizingW = "resizing-w-fill";
+export const textAreaSlotsLabelWrapperResizingH = "resizing-w-fill";
+export const textAreaSlotsLabelWrapperLayout = "layout-wrap";
+export const textAreaSlotsSizeBaseMinimumHeight = "5rem";

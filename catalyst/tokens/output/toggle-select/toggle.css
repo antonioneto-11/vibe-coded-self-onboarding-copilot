@@ -1,0 +1,29 @@
+.catalyst-app {
+  --toggle-slots-base-resizing-h: resizing-h-fixed;
+  --toggle-slots-base-resizing-w: resizing-w-hug;
+  --toggle-slots-label-font-weight: var(--font-weight-medium);
+  --toggle-slots-label-color: var(--palettes-brand-color-400);
+  --toggle-slots-base-outline-color: var(--palettes-brand-color-400);
+  --toggle-slots-base-bg-color: var(--palettes-brand-color-0);
+  --toggle-variants-size-56dp-base-height: var(--spacing-14);
+  --toggle-variants-size-40dp-base-height: var(--spacing-10);
+  --toggle-variants-size-32dp-base-height: var(--spacing-8);
+  --toggle-variants-sequence-last-item-base-border-radius-r: var(--border-radius-rounded-full);
+  --toggle-variants-sequence-first-item-base-border-radius-l: var(--border-radius-rounded-full);
+  --toggle-variants-state-selected-label-color: var(--palettes-brand-color-0);
+  --toggle-variants-state-selected-base-bg-color: var(--palettes-brand-color-400);
+  --toggle-variants-state-focus-base-bg-color: var(--palettes-brand-color-50);
+  --toggle-variants-state-active-base-bg-color: var(--palettes-brand-color-50);
+  --toggle-variants-state-hover-base-bg-color: var(--palettes-brand-color-25);
+  --toggle-slots-base-border-radius: var(--border-radius-rounded-none);
+  --toggle-slots-base-border-y: var(--border-width-border);
+  --toggle-slots-base-border-x: var(--border-width-border-0);
+  --toggle-variants-size-56dp-label-typography: var(--font-size-text-lg);
+  --toggle-variants-size-56dp-base-px: var(--padding-px-6);
+  --toggle-variants-size-40dp-label-typography: var(--font-size-text-sm);
+  --toggle-variants-size-40dp-base-px: var(--padding-px-5);
+  --toggle-variants-size-32dp-label-typography: var(--font-size-text-xs);
+  --toggle-variants-size-32dp-base-px: var(--padding-px-4);
+  --toggle-variants-sequence-last-item-border-r: var(--border-width-border);
+  --toggle-variants-sequence-first-item-border-l: var(--border-width-border);
+}

@@ -1,0 +1,71 @@
+{
+  "nav-action-button": {
+    "slots": {
+      "button": {
+        "leading-icon": {
+          "value": "true",
+          "type": "other"
+        },
+        "leading-icon-glyph": {
+          "value": "add",
+          "type": "other"
+        },
+        "trailling-icon-glyph": {
+          "value": "expand_more",
+          "type": "other"
+        },
+        "size": {
+          "value": "sm",
+          "type": "other"
+        },
+        "style": {
+          "value": "filled",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "true",
+          "type": "other"
+        }
+      },
+      "base": {
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "collapse": {
+        "true": {
+          "button": {
+            "trailing-icon": {
+              "value": "false",
+              "type": "other"
+            },
+            "px": {
+              "value": "{padding.px-2-5}",
+              "type": "spacing",
+              "description": "overrides existing button size sm spacing"
+            },
+            "py": {
+              "value": "{padding.py-2-5}",
+              "type": "spacing",
+              "description": "overrides existing button size sm spacing"
+            },
+            "label": {
+              "display": {
+                "value": "none",
+                "type": "other",
+                "description": "This is a manual override of the \"display\" css property on our existing button component as this is not a normally supported component level property or behavior - its very custom and bespoke to this situation."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

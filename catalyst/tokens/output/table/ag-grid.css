@@ -1,0 +1,24 @@
+.catalyst-app {
+  --ag-grid-wrapper-border: true;
+  --ag-grid-row-border: true;
+  --ag-grid-icon-size: 16;
+  --ag-grid-header-row-border: true;
+  --ag-grid-cell-horizontal-padding-scale: 1;
+  --ag-grid-row-vertical-padding-scale: 2;
+  --ag-grid-header-height: var(--spacing-12);
+  --ag-grid-font-family: var(--font-family);
+  --ag-grid-spacing: var(--spacing-2); /** This is the root value that AG Grid bases its spacing scales off of as multiples of this value. */
+  --ag-grid-background-color: var(--table-slots-base-bg-color);
+  --ag-grid-header-text-color: var(--table-head-cell-default-slots-data-color);
+  --ag-grid-header-background-color: var(--table-head-cell-default-slots-base-bg-color);
+  --ag-grid-header-font-weight: var(--table-head-cell-default-slots-data-font-weight);
+  --ag-grid-checkbox-unchecked-border-color: var(--checkbox-slots-box-outline-color);
+  --ag-grid-checkbox-indeterminate-background-color: var(--checkbox-variants-has-value-true-box-bg-color);
+  --ag-grid-cell-text-color: var(--table-body-cell-default-slots-data-color);
+  --ag-grid-border-color: var(--table-slots-base-outline-color); /** This is the outer table and line between each row */
+  --ag-grid-accent-color: var(--checkbox-variants-has-value-true-box-bg-color); /** This is the color of the checkbox and what the row selected hover and pressed color states are based off of */
+  --ag-grid-typography: var(--table-body-cell-default-slots-data-typography);
+  --ag-grid-wrapper-border-radius: var(--table-base-border-radius);
+  --ag-grid-header-typography: var(--table-head-cell-default-slots-data-typography);
+  --ag-grid-border-radius: var(--checkbox-slots-box-border-radius); /** This is the checkbox border radius */
+}

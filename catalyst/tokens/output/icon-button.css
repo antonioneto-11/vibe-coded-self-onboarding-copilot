@@ -1,0 +1,52 @@
+.catalyst-app {
+  --icon-button-slots-base-resizing-h: resizing-h-hug;
+  --icon-button-slots-base-resizing-w: resizing-w-hug;
+  --icon-button-variants-style-outlined-on-surface-disabled: rgba(76,76,76,0.24); /** #4c4c4cx0.24 */
+  --icon-button-variants-style-outlined-surface-disabled: rgba(76,76,76,0); /** #4c4c4cx0 */
+  --icon-button-variants-style-outlined-surface-focus: rgba(76,76,76,0); /** #4c4c4cx0 */
+  --icon-button-variants-style-outlined-surface-active: rgba(41,161,151,0.24); /** #4c4c4cx0.12 */
+  --icon-button-variants-style-outlined-surface-hover: rgba(41,161,151,0.12); /** #4c4c4cx0.08 */
+  --icon-button-variants-style-outlined-surface-default: rgba(76,76,76,0); /** #4c4c4cx0 */
+  --icon-button-variants-style-standard-on-surface-disabled: rgba(76,76,76,0.24); /** #4c4c4cx0.24 */
+  --icon-button-variants-style-standard-surface-disabled: rgba(76,76,76,0); /** #4c4c4cx0 */
+  --icon-button-variants-style-standard-surface-focus: rgba(76,76,76,0); /** #4c4c4cx0 */
+  --icon-button-variants-style-standard-surface-active: rgba(76,76,76,0.12); /** #4c4c4cx0.12 */
+  --icon-button-variants-style-standard-surface-hover: rgba(76,76,76,0.08); /** #4c4c4cx0.08 */
+  --icon-button-variants-style-standard-surface-default: rgba(76,76,76,0); /** #4c4c4cx0 */
+  --icon-button-variants-size-xl-icons-size: 24dp;
+  --icon-button-variants-size-xl-icons-density: default;
+  --icon-button-variants-size-lg-icons-size: 24dp;
+  --icon-button-variants-size-lg-icons-density: default;
+  --icon-button-variants-size-md-icons-size: 20dp;
+  --icon-button-variants-size-md-icons-density: default;
+  --icon-button-variants-size-sm-icons-size: 20dp;
+  --icon-button-variants-size-sm-icons-density: default;
+  --icon-button-base-border-radius: var(--border-radius-rounded-full);
+  --icon-button-base-focus-ring-color: var(--primary-outline);
+  --icon-button-base-focus-ring-width: var(--border-width-border-3);
+  --icon-button-variants-style-filled-on-surface-disabled: var(--on-primary-disabled);
+  --icon-button-variants-style-filled-on-surface-default: var(--on-primary-default);
+  --icon-button-variants-style-filled-surface-disabled: var(--primary-disabled);
+  --icon-button-variants-style-filled-surface-focus: var(--primary-tint-low);
+  --icon-button-variants-style-filled-surface-active: var(--primary-tint-medium);
+  --icon-button-variants-style-filled-surface-hover: var(--primary-tint-low);
+  --icon-button-variants-style-filled-surface-default: var(--primary-default);
+  --icon-button-variants-style-tonal-on-surface-disabled: var(--on-primary-container-disabled);
+  --icon-button-variants-style-tonal-on-surface-default: var(--on-primary-container-default);
+  --icon-button-variants-style-tonal-surface-disabled: var(--primary-container-disabled);
+  --icon-button-variants-style-tonal-surface-focus: var(--primary-container-tint-low);
+  --icon-button-variants-style-tonal-surface-active: var(--primary-container-tint-medium);
+  --icon-button-variants-style-tonal-surface-hover: var(--primary-container-tint-low);
+  --icon-button-variants-style-tonal-surface-default: var(--primary-container-default);
+  --icon-button-variants-style-outlined-border-width: var(--border-width-border); /** 1px */
+  --icon-button-variants-style-outlined-on-surface-default: var(--primary-tint-high);
+  --icon-button-variants-style-standard-on-surface-default: var(--on-surface-default);
+  --icon-button-variants-size-xl-py: var(--padding-py-4); /** y-padding for large buttons */
+  --icon-button-variants-size-xl-px: var(--padding-px-4); /** x-padding for large buttons */
+  --icon-button-variants-size-lg-py: var(--padding-py-3); /** y-padding for large buttons */
+  --icon-button-variants-size-lg-px: var(--padding-px-3); /** x-padding for large buttons */
+  --icon-button-variants-size-md-py: var(--padding-py-2-5); /** y-padding for medium buttons */
+  --icon-button-variants-size-md-px: var(--padding-px-2-5); /** x-padding for medium buttons */
+  --icon-button-variants-size-sm-py: var(--padding-py-2); /** y-padding for small buttons */
+  --icon-button-variants-size-sm-px: var(--padding-px-2); /** x-padding for small buttons */
+}

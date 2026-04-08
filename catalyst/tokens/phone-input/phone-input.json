@@ -1,0 +1,28 @@
+{
+  "phone-input": {
+    "slots": {
+      "base": {
+        "pl": {
+          "value": "{padding.pl-0}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.3}",
+          "type": "spacing"
+        }
+      }
+    },
+    "variants": {
+      "size": {
+        "56dp": {
+          "base": {
+            "item-spacing": {
+              "value": "{spacing.4}",
+              "type": "spacing"
+            }
+          }
+        }
+      }
+    }
+  }
+}

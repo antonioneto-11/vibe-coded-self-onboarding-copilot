@@ -1,0 +1,14 @@
+.catalyst-app {
+  --nav-action-button-variants-collapse-true-button-label-display: none; /** This is a manual override of the "display" css property on our existing button component as this is not a normally supported component level property or behavior - its very custom and bespoke to this situation. */
+  --nav-action-button-variants-collapse-true-button-trailing-icon: false;
+  --nav-action-button-slots-base-resizing-h: resizing-h-hug;
+  --nav-action-button-slots-base-resizing-w: resizing-w-hug;
+  --nav-action-button-slots-button-trailing-icon: true;
+  --nav-action-button-slots-button-style: filled;
+  --nav-action-button-slots-button-size: sm;
+  --nav-action-button-slots-button-trailling-icon-glyph: expand_more;
+  --nav-action-button-slots-button-leading-icon-glyph: add;
+  --nav-action-button-slots-button-leading-icon: true;
+  --nav-action-button-variants-collapse-true-button-py: var(--padding-py-2-5); /** overrides existing button size sm spacing */
+  --nav-action-button-variants-collapse-true-button-px: var(--padding-px-2-5); /** overrides existing button size sm spacing */
+}

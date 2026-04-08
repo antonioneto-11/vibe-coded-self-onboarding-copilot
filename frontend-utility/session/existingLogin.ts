@@ -1,0 +1,15 @@
+import {Channel} from 'Store/session/otpVerificationStore';
+
+export enum SignInPages {
+  LOADING = 'LOADING',
+  EXISTING_SIGN_IN = 'EXISTING_SIGN_IN',
+  PHONE_TOKEN_VERIFICATION = 'PHONE_TOKEN_VERIFICATION',
+  PHONE_TOKEN_GENERATION = 'PHONE_TOKEN_GENERATION',
+  EMAIL_TOKEN_VERIFICATION = 'EMAIL_TOKEN_VERIFICATION',
+}
+
+export const verificationPages = {
+  [Channel.SMS]: SignInPages.PHONE_TOKEN_VERIFICATION,
+  [Channel.EMAIL]: SignInPages.EMAIL_TOKEN_VERIFICATION,
+  [Channel.CALL]: SignInPages.PHONE_TOKEN_VERIFICATION,
+};

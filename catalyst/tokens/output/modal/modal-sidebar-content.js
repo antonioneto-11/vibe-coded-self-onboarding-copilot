@@ -1,0 +1,9 @@
+export const modalSidebarContentSlotsSidebarPy = "1rem";
+export const modalSidebarContentSlotsSidebarResizingW = "resizing-w-hug";
+export const modalSidebarContentSlotsSidebarResizingH = "resizing-h-fill";
+export const modalSidebarContentSlotsSidebarItemLeadingIcon = "false"; // This is an override to setting leading icons on the nav items are false
+export const modalSidebarContentSlotsBaseLayout = "layout-row";
+export const modalSidebarContentSlotsBaseResizingW = "resizing-w-fill";
+export const modalSidebarContentSlotsBaseResizingH = "resizing-h-fill";
+export const modalSidebarContentSlotsContentResizingW = "resizing-w-fill";
+export const modalSidebarContentSlotsContentResizingH = "resizing-h-fill";

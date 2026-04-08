@@ -1,0 +1,3 @@
+.catalyst-app {
+  --table-footer-cell-slots-cell-value-font-weight: var(--font-weight-semibold);
+}

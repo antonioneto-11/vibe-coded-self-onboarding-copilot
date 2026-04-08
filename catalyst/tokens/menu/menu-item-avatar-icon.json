@@ -1,0 +1,160 @@
+{
+  "menu-item-avatar-icon": {
+    "slots": {
+      "base": {
+        "px": {
+          "value": "{padding.px-2}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-2}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "default": {
+          "value": "{palettes.info.50}",
+          "type": "color"
+        },
+        "hover": {
+          "value": "{palettes.info.75}",
+          "type": "color"
+        },
+        "active": {
+          "value": "{palettes.info.100}",
+          "type": "color"
+        },
+        "focus": {
+          "value": "{palettes.info.100}",
+          "type": "color"
+        },
+        "width": {
+          "value": "{spacing.60}",
+          "type": "sizing"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-xl}",
+          "type": "borderRadius"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "icon-wrapper": {
+        "px": {
+          "value": "{padding.px-2-5}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-2-5}",
+          "type": "spacing"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-lg}",
+          "type": "borderRadius"
+        },
+        "color": {
+          "value": "{palettes.info.25}",
+          "type": "color"
+        }
+      },
+      "icon": {
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "color": {
+          "value": "{on-surface.highlight-medium}",
+          "type": "color"
+        }
+      },
+      "label": {
+        "color": {
+          "value": "{on-surface.default}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-filled",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "trailing-icon": {
+        "density": {
+          "value": "default",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "open_in_new",
+          "type": "other"
+        },
+        "display": {
+          "value": "none",
+          "type": "other",
+          "description": "Default state of this would be to not display the trailling icon."
+        },
+        "color": {
+          "value": "{on-surface.highlight-medium}",
+          "type": "color"
+        }
+      }
+    },
+    "variants": {
+      "trailing-icon": {
+        "true": {
+          "base": {
+            "pr": {
+              "value": "{padding.pr-4}",
+              "type": "spacing"
+            }
+          },
+          "trailing-icon": {
+            "display": {
+              "value": "initial",
+              "type": "other",
+              "description": "Im not sure if this should be initial or block or inline - just want it to be the opposite of none"
+            }
+          }
+        }
+      }
+    }
+  }
+}

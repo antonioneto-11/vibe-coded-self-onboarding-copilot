@@ -1,0 +1,179 @@
+{
+  "application": {
+    "slots": {
+      "base": {
+        "width": {
+          "value": "100%",
+          "type": "sizing"
+        },
+        "height": {
+          "value": "100%",
+          "type": "sizing"
+        }
+      },
+      "navigation-slot": {
+        "width": {
+          "value": "fit-content",
+          "type": "sizing",
+          "description": "this may be redundant as the navigation component has this baked in"
+        },
+        "height": {
+          "value": "100%",
+          "type": "sizing",
+          "description": "this may be redundant as the navigation component has this baked in"
+        }
+      },
+      "layout": {
+        "width": {
+          "value": "100%",
+          "type": "sizing"
+        },
+        "height": {
+          "value": "100%",
+          "type": "sizing"
+        },
+        "layout-sections": {
+          "width": {
+            "value": "100%",
+            "type": "sizing"
+          },
+          "height": {
+            "value": "100%",
+            "type": "sizing"
+          },
+          "pt": {
+            "value": "{padding.pt-0}",
+            "type": "spacing"
+          },
+          "pb": {
+            "value": "{padding.pb-4}",
+            "type": "spacing"
+          },
+          "pl": {
+            "value": "{padding.pl-0}",
+            "type": "spacing"
+          },
+          "pr": {
+            "value": "{padding.pr-4}",
+            "type": "spacing"
+          },
+          "item-spacing": {
+            "value": "{spacing.4}",
+            "type": "spacing"
+          },
+          "content": {
+            "width": {
+              "value": "100%",
+              "type": "sizing"
+            },
+            "height": {
+              "value": "100%",
+              "type": "sizing"
+            },
+            "surface": {
+              "value": "{palettes.neutral.0}",
+              "type": "color"
+            },
+            "border-top-left-radius": {
+              "value": "{border-radius.rounded-3xl}",
+              "type": "borderRadius"
+            },
+            "border-top-right-radius": {
+              "value": "{border-radius.rounded-3xl}",
+              "type": "borderRadius"
+            },
+            "border-bottom-right-radius": {
+              "value": "{border-radius.rounded-2xl}",
+              "type": "borderRadius"
+            },
+            "border-bottom-left-radius": {
+              "value": "{border-radius.rounded-3xl}",
+              "type": "borderRadius"
+            },
+            "px": {
+              "value": "{padding.px-4}",
+              "type": "spacing"
+            },
+            "py": {
+              "value": "{padding.py-4}",
+              "type": "spacing"
+            },
+            "overflow-x": {
+              "value": "hidden",
+              "type": "other"
+            },
+            "overflow-y": {
+              "value": "auto",
+              "type": "other"
+            }
+          },
+          "panel": {
+            "surface": {
+              "value": "{palettes.neutral.0}",
+              "type": "color"
+            },
+            "width": {
+              "value": "fit-content",
+              "type": "sizing"
+            },
+            "height": {
+              "value": "100%",
+              "type": "sizing"
+            },
+            "px": {
+              "value": "{padding.px-4}",
+              "type": "spacing"
+            },
+            "py": {
+              "value": "{padding.py-4}",
+              "type": "spacing"
+            },
+            "border-top-left-radius": {
+              "value": "{border-radius.rounded-3xl}",
+              "type": "borderRadius"
+            },
+            "border-top-right-radius": {
+              "value": "{border-radius.rounded-3xl}",
+              "type": "borderRadius"
+            },
+            "border-bottom-right-radius": {
+              "value": "{border-radius.rounded-2xl}",
+              "type": "borderRadius"
+            },
+            "border-bottom-left-radius": {
+              "value": "{border-radius.rounded-3xl}",
+              "type": "borderRadius"
+            },
+            "overflow-x": {
+              "value": "hidden",
+              "type": "other"
+            },
+            "overflow-y": {
+              "value": "auto",
+              "type": "other"
+            }
+          }
+        }
+      },
+      "floating-action-slot": {
+        "position": {
+          "value": "absolute",
+          "type": "other"
+        },
+        "z-index": {
+          "value": "99999",
+          "type": "other",
+          "description": "looking for feedback on how to handle this"
+        },
+        "bottom": {
+          "value": "{spacing.10}",
+          "type": "spacing"
+        },
+        "right": {
+          "value": "{spacing.10}",
+          "type": "spacing"
+        }
+      }
+    }
+  }
+}

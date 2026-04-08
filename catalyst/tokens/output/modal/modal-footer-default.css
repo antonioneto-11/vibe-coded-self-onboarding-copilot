@@ -1,0 +1,20 @@
+.catalyst-app {
+  --modal-footer-default-slots-base-resizing-h: resizing-h-hug;
+  --modal-footer-default-slots-base-resizing-w: resizing-w-fill;
+  --modal-footer-default-slots-base-layout: layout-col;
+  --modal-footer-default-slots-secondary-button-trailing-icon: false;
+  --modal-footer-default-slots-secondary-button-leading-icon: false;
+  --modal-footer-default-slots-secondary-button-size: md;
+  --modal-footer-default-slots-secondary-button-style: outlined;
+  --modal-footer-default-slots-primary-button-trailing-icon: false;
+  --modal-footer-default-slots-primary-button-leading-icon: false;
+  --modal-footer-default-slots-primary-button-size: md;
+  --modal-footer-default-slots-primary-button-style: filled;
+  --modal-footer-default-slots-content-align: right;
+  --modal-footer-default-slots-content-resizing-h: resizing-h-hug;
+  --modal-footer-default-slots-content-resizing-w: resizing-w-fill;
+  --modal-footer-default-slots-content-layout: layout-row;
+  --modal-footer-default-slots-content-item-spacing: var(--spacing-3);
+  --modal-footer-default-slots-content-py: var(--padding-px-6);
+  --modal-footer-default-slots-content-px: var(--padding-px-6);
+}

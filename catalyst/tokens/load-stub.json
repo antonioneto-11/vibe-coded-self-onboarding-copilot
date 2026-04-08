@@ -1,0 +1,66 @@
+{
+  "load-stub": {
+    "variants": {
+      "size": {
+        "16dp-12pt": {
+          "base": {
+            "height": {
+              "value": "{spacing.4}",
+              "type": "sizing"
+            }
+          },
+          "stub": {
+            "height": {
+              "value": "{spacing.3}",
+              "type": "sizing"
+            }
+          }
+        },
+        "20dp-14pt-copy": {
+          "base": {
+            "height": {
+              "value": "{spacing.5}",
+              "type": "sizing"
+            }
+          },
+          "stub": {
+            "height": {
+              "value": "{spacing.3-5}",
+              "type": "sizing"
+            }
+          }
+        },
+        "24dp-14pt": {
+          "base": {
+            "height": {
+              "value": "{spacing.6}",
+              "type": "sizing"
+            }
+          },
+          "stub": {
+            "height": {
+              "value": "{spacing.3-5}",
+              "type": "sizing"
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "min-width": {
+        "value": "{spacing.16}",
+        "type": "sizing"
+      },
+      "surface": {
+        "default": {
+          "value": "{palettes.neutral.50}",
+          "type": "color"
+        }
+      },
+      "border-radius": {
+        "value": "{border-radius.rounded-full}",
+        "type": "borderRadius"
+      }
+    }
+  }
+}

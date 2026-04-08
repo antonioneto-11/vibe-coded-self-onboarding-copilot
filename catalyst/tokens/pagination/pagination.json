@@ -1,0 +1,30 @@
+{
+  "pagination": {
+    "slots": {
+      "divide": {
+        "width": {
+          "value": "{spacing.px}",
+          "type": "sizing"
+        },
+        "bg-color": {
+          "value": "{palettes.slate-blue.75}",
+          "type": "color"
+        }
+      },
+      "base": {
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

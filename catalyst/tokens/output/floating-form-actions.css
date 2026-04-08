@@ -1,0 +1,24 @@
+.catalyst-app {
+  --floating-form-actions-slots-secondary-action-trailing-icon: false;
+  --floating-form-actions-slots-secondary-action-leading-icon: false;
+  --floating-form-actions-slots-secondary-action-size: sm;
+  --floating-form-actions-slots-secondary-action-style: tonal;
+  --floating-form-actions-slots-primary-action-trailing-icon: false;
+  --floating-form-actions-slots-primary-action-leading-icon: false;
+  --floating-form-actions-slots-primary-action-size: sm;
+  --floating-form-actions-slots-primary-action-style: filled;
+  --floating-form-actions-slots-base-resizing-h: resizing-h-hug;
+  --floating-form-actions-slots-base-resizing-w: resizing-w-fill;
+  --floating-form-actions-slots-container-resizing-h: resizing-h-hug;
+  --floating-form-actions-slots-container-resizing-w: resizing-w-hug;
+  --floating-form-actions-slots-container-layout: layout-row;
+  --floating-form-actions-slots-secondary-action-min-width: var(--spacing-32);
+  --floating-form-actions-slots-primary-action-min-width: var(--spacing-32);
+  --floating-form-actions-slots-container-item-spacing: var(--spacing-2);
+  --floating-form-actions-slots-container-border-radius: var(--border-radius-rounded-full);
+  --floating-form-actions-slots-container-bg-color: var(--palettes-neutral-0);
+  --floating-form-actions-slots-base-py: var(--padding-py-0);
+  --floating-form-actions-slots-container-py: var(--padding-py-2);
+  --floating-form-actions-slots-container-px: var(--padding-px-2);
+  --floating-form-actions-slots-container-box-shadow: var(--box-shadow-shadow-md);
+}

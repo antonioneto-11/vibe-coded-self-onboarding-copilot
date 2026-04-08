@@ -1,0 +1,84 @@
+{
+  "nav-collapse-button": {
+    "slots": {
+      "icon": {
+        "size": {
+          "value": "16dp",
+          "type": "other"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "chevron_left",
+          "type": "other"
+        }
+      },
+      "base": {
+        "surface": {
+          "default": {
+            "value": "{palettes.info.0}",
+            "type": "color"
+          },
+          "hover": {
+            "value": "{palettes.info.50}",
+            "type": "color"
+          },
+          "active": {
+            "value": "{palettes.info.75}",
+            "type": "color"
+          }
+        },
+        "on-surface": {
+          "default": {
+            "value": "{palettes.neutral.425}",
+            "type": "color"
+          }
+        },
+        "border-color": {
+          "value": "{palettes.info.25}",
+          "type": "color"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-full}",
+          "type": "borderRadius"
+        },
+        "px": {
+          "value": "{padding.px-1}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-1}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "collapse": {
+        "true": {
+          "icon": {
+            "glyph": {
+              "value": "chevron_right",
+              "type": "other"
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "border-width": {
+        "value": "{border-width.border}",
+        "type": "borderWidth"
+      }
+    }
+  }
+}

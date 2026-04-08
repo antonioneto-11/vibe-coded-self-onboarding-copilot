@@ -1,0 +1,12 @@
+.catalyst-app {
+  --text-area-slots-label-wrapper-layout: layout-wrap;
+  --text-area-slots-label-wrapper-resizing-h: resizing-w-fill;
+  --text-area-slots-label-wrapper-resizing-w: resizing-w-fill;
+  --text-area-slots-base-layout: layout-row;
+  --text-area-slots-base-resizing-h: resizing-w-fixed;
+  --text-area-slots-base-resizing-w: resizing-w-hug;
+  --text-area-slots-size-base-minimum-height: var(--spacing-20);
+  --text-area-slots-base-item-spacing: var(--padding-p-0);
+  --text-area-variant-input-value-input-slot-py: var(--padding-p-2-5);
+  --text-area-variant-input-value-input-slot-px: var(--padding-p-4);
+}

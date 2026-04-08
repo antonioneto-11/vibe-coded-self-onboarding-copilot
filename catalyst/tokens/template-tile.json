@@ -1,0 +1,280 @@
+{
+  "template-tile": {
+    "slots": {
+      "base": {
+        "border-width": {
+          "value": "{border-width.border}",
+          "type": "borderWidth"
+        },
+        "border-radius": {
+          "value": "{border-radius.rounded-2xl}",
+          "type": "borderRadius"
+        },
+        "bg-color": {
+          "value": "{palettes.slate-blue.0}",
+          "type": "color"
+        },
+        "border-color": {
+          "value": "{palettes.slate-blue.50}",
+          "type": "color"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "divide": {
+        "height": {
+          "value": "{spacing.px}",
+          "type": "sizing"
+        },
+        "color": {
+          "value": "{palettes.slate-blue.50}",
+          "type": "color"
+        }
+      },
+      "empty-icon": {
+        "color": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "density": {
+          "value": "compact",
+          "type": "other"
+        },
+        "size": {
+          "value": "40dp",
+          "type": "other"
+        },
+        "glyph": {
+          "value": "space_dashboard",
+          "type": "other"
+        }
+      },
+      "empty-title": {
+        "color": {
+          "value": "{palettes.brand-color.400}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-lg}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.semibold}",
+          "type": "fontWeights"
+        }
+      },
+      "empty-description": {
+        "color": {
+          "value": "{palettes.slate-blue.700}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.normal}",
+          "type": "fontWeights"
+        }
+      },
+      "title": {
+        "color": {
+          "value": "{palettes.slate-blue.700}",
+          "type": "color"
+        },
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "empty-state": {
+        "px": {
+          "value": "{padding.p-10}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "title-wrapper": {
+        "px": {
+          "value": "{padding.px-5}",
+          "type": "spacing"
+        },
+        "py": {
+          "value": "{padding.py-3}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        },
+        "text-overflow": {
+          "value": "truncate",
+          "type": "other"
+        }
+      },
+      "content": {
+        "width": {
+          "value": "{spacing.80}",
+          "type": "sizing"
+        },
+        "height": {
+          "value": "{spacing.52}",
+          "type": "sizing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fixed",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fixed",
+          "type": "other"
+        },
+        "overflow": {
+          "value": "hidden",
+          "type": "other"
+        }
+      },
+      "hover-actions": {
+        "bg-color": {
+          "value": "rgba(19,97,90,0.2)",
+          "type": "color"
+        },
+        "position": {
+          "value": "absolute",
+          "type": "other"
+        },
+        "px": {
+          "value": "{padding.px-6}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "button-empty": {
+        "width": {
+          "value": "{spacing.40}",
+          "type": "sizing"
+        },
+        "style": {
+          "value": "filled",
+          "type": "other"
+        },
+        "size": {
+          "value": "lg",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      },
+      "button-primary": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "style": {
+          "value": "filled",
+          "type": "other"
+        },
+        "size": {
+          "value": "lg",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      },
+      "button-secondary": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "style": {
+          "value": "tonal",
+          "type": "other"
+        },
+        "size": {
+          "value": "lg",
+          "type": "other"
+        },
+        "leading-icon": {
+          "value": "false",
+          "type": "other"
+        },
+        "trailing-icon": {
+          "value": "false",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

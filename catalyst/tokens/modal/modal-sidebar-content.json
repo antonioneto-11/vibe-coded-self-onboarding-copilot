@@ -1,0 +1,51 @@
+{
+  "modal-sidebar-content": {
+    "slots": {
+      "sidebar": {
+        "py": {
+          "value": "{spacing.4}",
+          "type": "spacing"
+        },
+        "resizing-w": {
+          "value": "resizing-w-hug",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "sidebar-item": {
+        "leading-icon": {
+          "value": "false",
+          "type": "other",
+          "description": "This is an override to setting leading icons on the nav items are false"
+        }
+      },
+      "base": {
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      },
+      "content": {
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-fill",
+          "type": "other"
+        }
+      }
+    }
+  }
+}

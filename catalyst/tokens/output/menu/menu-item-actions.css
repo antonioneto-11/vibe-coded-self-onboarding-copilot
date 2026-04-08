@@ -1,0 +1,24 @@
+.catalyst-app {
+  --menu-item-actions-slots-leading-icon-size: 20dp;
+  --menu-item-actions-slots-leading-icon-density: compact;
+  --menu-item-actions-slots-label-text-overflow: truncate;
+  --menu-item-actions-slots-label-resizing-h: resizing-h-hug;
+  --menu-item-actions-slots-label-resizing-w: resizing-w-fill;
+  --menu-item-actions-slots-base-text-overflow: truncate;
+  --menu-item-actions-slots-base-resizing-h: resizing-h-hug;
+  --menu-item-actions-slots-base-resizing-w: resizing-w-fixed;
+  --menu-item-actions-slots-base-layout: layout-row;
+  --menu-item-actions-slots-base-width: 8.75rem;
+  --menu-item-actions-slots-leading-icon-color: var(--palettes-brand-color-0);
+  --menu-item-actions-slots-label-font-weight: var(--font-weight-normal);
+  --menu-item-actions-slots-label-color: var(--palettes-brand-color-0);
+  --menu-item-actions-slots-base-focus: var(--palettes-brand-color-475);
+  --menu-item-actions-slots-base-active: var(--palettes-brand-color-475);
+  --menu-item-actions-slots-base-hover: var(--palettes-brand-color-450);
+  --menu-item-actions-slots-base-default: var(--palettes-brand-color-425);
+  --menu-item-actions-slots-base-item-spacing: var(--spacing-2);
+  --menu-item-actions-slots-label-typography: var(--font-size-text-sm);
+  --menu-item-actions-slots-base-border-radius: var(--border-radius-rounded-xl);
+  --menu-item-actions-slots-base-py: var(--padding-py-2);
+  --menu-item-actions-slots-base-px: var(--padding-px-2);
+}

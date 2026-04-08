@@ -1,0 +1,272 @@
+{
+  "section-notice": {
+    "slots": {
+      "base": {
+        "border-radius": {
+          "value": "{border-radius.rounded-xl}",
+          "type": "borderRadius"
+        },
+        "p": {
+          "value": "{padding.p-3}",
+          "type": "spacing"
+        },
+        "item-spacing": {
+          "value": "{spacing.2}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-row",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "content": {
+        "item-spacing": {
+          "value": "{spacing.1}",
+          "type": "spacing"
+        },
+        "layout": {
+          "value": "layout-col",
+          "type": "other"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        },
+        "resizing-h": {
+          "value": "resizing-h-hug",
+          "type": "other"
+        }
+      },
+      "title": {
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        }
+      },
+      "message": {
+        "typography": {
+          "value": "{font-size.text-sm}",
+          "type": "typography"
+        },
+        "font-weight": {
+          "value": "{font-weight.medium}",
+          "type": "fontWeights"
+        },
+        "resizing-w": {
+          "value": "resizing-w-fill",
+          "type": "other"
+        }
+      },
+      "icon": {
+        "density": {
+          "value": "default",
+          "type": "other"
+        },
+        "size": {
+          "value": "20dp",
+          "type": "other"
+        }
+      }
+    },
+    "variants": {
+      "semantic": {
+        "neutral": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.neutral.50}",
+              "type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "value": "{palettes.neutral.500}",
+              "type": "color"
+            },
+            "glyph": {
+              "value": "info",
+              "type": "other"
+            }
+          },
+          "title": {
+            "color": {
+              "value": "{palettes.neutral.625}",
+              "type": "color"
+            }
+          },
+          "message": {
+            "color": {
+              "value": "{palettes.neutral.500}",
+              "type": "color"
+            }
+          }
+        },
+        "info": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.info.50}",
+              "type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "value": "{palettes.info.500}",
+              "type": "color"
+            },
+            "glyph": {
+              "value": "info",
+              "type": "other"
+            }
+          },
+          "title": {
+            "color": {
+              "value": "{palettes.info.625}",
+              "type": "color"
+            }
+          },
+          "message": {
+            "color": {
+              "value": "{palettes.info.500}",
+              "type": "color"
+            }
+          }
+        },
+        "error": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.error.50}",
+              "type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            },
+            "glyph": {
+              "value": "error",
+              "type": "other"
+            }
+          },
+          "title": {
+            "color": {
+              "value": "{palettes.error.625}",
+              "type": "color"
+            }
+          },
+          "message": {
+            "color": {
+              "value": "{palettes.error.500}",
+              "type": "color"
+            }
+          }
+        },
+        "warning": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.warning.50}",
+              "type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "value": "{palettes.warning.500}",
+              "type": "color"
+            },
+            "glyph": {
+              "value": "warning",
+              "type": "other"
+            }
+          },
+          "title": {
+            "color": {
+              "value": "{palettes.warning.625}",
+              "type": "color"
+            }
+          },
+          "message": {
+            "color": {
+              "value": "{palettes.warning.500}",
+              "type": "color"
+            }
+          }
+        },
+        "success": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.success.50}",
+              "type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "value": "{palettes.success.500}",
+              "type": "color"
+            },
+            "glyph": {
+              "value": "check_circle",
+              "type": "other"
+            }
+          },
+          "title": {
+            "color": {
+              "value": "{palettes.success.625}",
+              "type": "color"
+            }
+          },
+          "message": {
+            "color": {
+              "value": "{palettes.success.500}",
+              "type": "color"
+            }
+          }
+        },
+        "brand": {
+          "base": {
+            "bg-color": {
+              "value": "{palettes.brand-color.50}",
+              "type": "color"
+            }
+          },
+          "icon": {
+            "color": {
+              "value": "{palettes.brand-color.500}",
+              "type": "color"
+            },
+            "glyph": {
+              "value": "info",
+              "type": "other"
+            }
+          },
+          "title": {
+            "color": {
+              "value": "{palettes.brand-color.625}",
+              "type": "color"
+            }
+          },
+          "message": {
+            "color": {
+              "value": "{palettes.brand-color.500}",
+              "type": "color"
+            }
+          }
+        }
+      }
+    }
+  }
+}

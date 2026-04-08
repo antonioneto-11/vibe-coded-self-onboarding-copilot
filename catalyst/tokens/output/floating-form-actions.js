@@ -1,0 +1,23 @@
+export const floatingFormActionsSlotsContainerBgColor = "#fff";
+export const floatingFormActionsSlotsContainerBoxShadow =
+  "0 0.25rem 0.375rem -0.0625rem rgba(0,0,0,0.1), 0 0.125rem 0.25rem -0.125rem rgba(0,0,0,0.1)";
+export const floatingFormActionsSlotsContainerBorderRadius = "9999px";
+export const floatingFormActionsSlotsContainerPx = "0.5rem";
+export const floatingFormActionsSlotsContainerPy = "0.5rem";
+export const floatingFormActionsSlotsContainerItemSpacing = "0.5rem";
+export const floatingFormActionsSlotsContainerLayout = "layout-row";
+export const floatingFormActionsSlotsContainerResizingW = "resizing-w-hug";
+export const floatingFormActionsSlotsContainerResizingH = "resizing-h-hug";
+export const floatingFormActionsSlotsBaseResizingW = "resizing-w-fill";
+export const floatingFormActionsSlotsBaseResizingH = "resizing-h-hug";
+export const floatingFormActionsSlotsBasePy = "0px";
+export const floatingFormActionsSlotsPrimaryActionStyle = "filled";
+export const floatingFormActionsSlotsPrimaryActionSize = "sm";
+export const floatingFormActionsSlotsPrimaryActionLeadingIcon = "false";
+export const floatingFormActionsSlotsPrimaryActionTrailingIcon = "false";
+export const floatingFormActionsSlotsPrimaryActionMinWidth = "8rem";
+export const floatingFormActionsSlotsSecondaryActionStyle = "tonal";
+export const floatingFormActionsSlotsSecondaryActionSize = "sm";
+export const floatingFormActionsSlotsSecondaryActionLeadingIcon = "false";
+export const floatingFormActionsSlotsSecondaryActionTrailingIcon = "false";
+export const floatingFormActionsSlotsSecondaryActionMinWidth = "8rem";
