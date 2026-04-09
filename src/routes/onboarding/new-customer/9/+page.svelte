@@ -5,6 +5,7 @@
   import {Badge, BadgeColor} from 'Catalyst/components/Badge';
   import {Button} from 'Catalyst/components/Button';
   import {SectionNotice} from 'Catalyst/components/SectionNotice';
+  import {Tooltip} from 'Catalyst/components/Tooltip';
 
   const annotations: AnnotationEntry[] = [
     {solution: 'Embedded document upload in portal',                  rank: 1,     theme: 1, complexity: 'Medium', beta: true},
@@ -16,91 +17,116 @@
   const painPoint =
     'SharePoint tracking gaps; BD feedback over email with no traceability; EDGAR CIK code surfaces as a last-minute pre-launch item; counsel submits entirely new documents on every revision — forcing DMS to re-review from scratch each time.';
 
-  type PanelState = 'issuer-upload' | 'bd-review' | 'redlining';
+  type PanelState = 'issuer-upload' | 'bd-review';
   let panelState: PanelState = 'issuer-upload';
 
   // PROTOTYPE ONLY — document list
-  type DocStatus = 'uploaded' | 'pending' | 'missing' | 'flagged';
+  type DocStatus = 'not_uploaded' | 'uploaded' | 'completed';
   type DocItem = {
     id: string;
     category: string;
     label: string;
     status: DocStatus;
     filename?: string;
-    clarification?: string;
   };
 
   const documents: DocItem[] = [
-    {id: 'd1', category: 'Corporate', label: 'Articles of Incorporation',   status: 'uploaded', filename: 'Acme_Corp_AOI_2021.pdf'},
-    {id: 'd2', category: 'Corporate', label: 'Shareholder register',         status: 'uploaded', filename: 'Shareholders_April2026.xlsx'},
-    {id: 'd3', category: 'Corporate', label: 'Board resolution',             status: 'missing'},
-    {
-      id: 'd4',
-      category: 'Financial',
-      label: 'Bank statements (Jan–Mar)',
-      status: 'flagged',
-      filename: 'Bank_Q3_2025.pdf',
-      clarification: 'Please provide your most recent 3 months of bank statements (current upload is from Q3 2025).',
-    },
-    {id: 'd5', category: 'Financial', label: 'Financial projections',        status: 'pending'},
-    {id: 'd6', category: 'Offering',  label: 'Term sheet',                   status: 'uploaded', filename: 'TermSheet_v2.pdf'},
-    {id: 'd7', category: 'Offering',  label: 'Draft Form C',                 status: 'pending'},
-    {id: 'd8', category: 'Offering',  label: 'Use of proceeds breakdown',    status: 'missing'},
+    {id: 'd1', category: 'Corporate', label: 'Articles of Incorporation',   status: 'completed',    filename: 'Acme_Corp_AOI_2021.pdf'},
+    {id: 'd2', category: 'Corporate', label: 'Shareholder register',         status: 'completed',    filename: 'Shareholders_April2026.xlsx'},
+    {id: 'd3', category: 'Corporate', label: 'Board resolution',             status: 'not_uploaded'},
+    {id: 'd4', category: 'Financial', label: 'Bank statements (Q1 2026)',    status: 'not_uploaded'},
+    {id: 'd5', category: 'Financial', label: 'Financial projections',        status: 'not_uploaded'},
+    {id: 'd6', category: 'Offering',  label: 'Term sheet',                   status: 'completed',    filename: 'TermSheet_v2.pdf'},
+    {id: 'd7', category: 'Offering',  label: 'Draft Form C',                 status: 'not_uploaded'},
+    {id: 'd8', category: 'Offering',  label: 'Use of proceeds breakdown',    status: 'not_uploaded'},
   ];
 
-  const docStatusColor: Record<DocStatus, BadgeColor> = {
-    uploaded: BadgeColor.SUCCESS,
-    pending:  BadgeColor.WARNING,
-    missing:  BadgeColor.NEUTRAL,
-    flagged:  BadgeColor.ERROR,
-  };
-  const docStatusLabel: Record<DocStatus, string> = {
-    uploaded: 'Uploaded',
-    pending:  'Pending',
-    missing:  'Missing',
-    flagged:  'Action needed',
+  $: completedCount = documents.filter((d) => {
+    const assess = docAssessState[d.id] ?? 'idle';
+    return (assess === 'idle' && d.status === 'completed') ||
+           (assess === 'accepted' && bdReview[d.id]?.decision === 'accepted');
+  }).length;
+
+  // PROTOTYPE ONLY — document hints
+  const docHints: Record<string, string> = {
+    d1: 'Confirms your legal entity type, registered agent, and initial structure.',
+    d2: 'A current list of all shareholders and their ownership percentages.',
+    d3: 'A signed resolution authorizing the company to raise capital via this offering.',
+    d4: 'Three months of recent statements to verify cash position and financial health.',
+    d5: 'Your forward-looking revenue and expense model.',
+    d6: 'The proposed terms of the investment, including valuation and instrument type.',
+    d7: 'The SEC disclosure document covering your business, financials, and use of proceeds.',
+    d8: 'A detailed breakdown of how you plan to spend the capital raised.',
   };
 
-  let expandedDoc: string | null = null;
-  const toggleDoc = (id: string) => {
-    expandedDoc = expandedDoc === id ? null : id;
+  // PROTOTYPE ONLY — assessment flow
+  type AssessState = 'idle' | 'uploading' | 'reviewing' | 'accepted' | 'issue';
+
+  // Predetermined outcomes: only d4 surfaces an issue on upload
+  const docIssues: Record<string, string> = {
+    d4: 'This file appears to be from Q3 2025. We need statements from January–March 2026.',
   };
 
-  type Comment = {author: string; section: string; body: string; resolved: boolean};
-  const bdComments: Comment[] = [
-    {
-      author: 'Sarah M. (BD)',
-      section: 'Bank statements',
-      body: 'Please resubmit with statements from January–March 2026. Q3 2025 is outside the 3-month window.',
-      resolved: false,
-    },
-    {
-      author: 'Sarah M. (BD)',
-      section: 'Articles of Incorporation',
-      body: 'Confirmed — entity structure and registered agent match SEC records.',
-      resolved: true,
-    },
-    {
-      author: 'Sarah M. (BD)',
-      section: 'Shareholder register',
-      body: 'Shareholder register accepted. Note: any additions after this date will require a re-submission.',
-      resolved: true,
-    },
-  ];
+  let docFiles: Record<string, File> = {};
+  let docAssessState: Record<string, AssessState> = {};
+  let docUploadProgress: Record<string, number> = {};
 
-  type RedlineComment = {section: string; body: string; resolved: boolean};
-  const redlineComments: RedlineComment[] = [
-    {
-      section: 'Section 4.2 — Revenue figure',
-      body: 'Please update the revenue figure to match the audited financials submitted in DD. Currently shows $480K; audited shows $510K.',
-      resolved: false,
-    },
-    {
-      section: 'Section 4.2 — Business description',
-      body: 'Changed "enterprise supply chain teams" to "mid-market logistics companies" — aligns with updated market positioning in pitch deck.',
-      resolved: true,
-    },
-  ];
+  function handleFileInput(e: Event, docId: string) {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (file) {
+      docFiles[docId] = file;
+      docFiles = {...docFiles};
+      simulateAssessment(docId);
+    }
+  }
+
+  function simulateAssessment(docId: string) {
+    docAssessState[docId] = 'uploading';
+    docUploadProgress[docId] = 0;
+    docAssessState = {...docAssessState};
+
+    let progress = 0;
+    const tick = setInterval(() => {
+      progress += Math.random() * 18 + 7;
+      if (progress >= 100) {
+        clearInterval(tick);
+        docUploadProgress[docId] = 100;
+        docUploadProgress = {...docUploadProgress};
+        setTimeout(() => {
+          docAssessState[docId] = 'reviewing';
+          docAssessState = {...docAssessState};
+          setTimeout(() => {
+            docAssessState[docId] = docIssues[docId] ? 'issue' : 'accepted';
+            docAssessState = {...docAssessState};
+          }, 2000);
+        }, 300);
+      } else {
+        docUploadProgress[docId] = Math.round(progress);
+        docUploadProgress = {...docUploadProgress};
+      }
+    }, 150);
+  }
+
+  // PROTOTYPE ONLY — BD review decisions
+  type BDDecision = {decision: 'accepted' | 'rejected'; reason: string};
+  let bdReview: Record<string, BDDecision> = {};
+  let rejectionDraft: Record<string, string> = {};
+  let showRejectionInput: string | null = null;
+
+  function bdAccept(docId: string) {
+    bdReview[docId] = {decision: 'accepted', reason: ''};
+    bdReview = {...bdReview};
+  }
+
+  function bdReject(docId: string) {
+    bdReview[docId] = {decision: 'rejected', reason: rejectionDraft[docId] ?? ''};
+    bdReview = {...bdReview};
+    showRejectionInput = null;
+  }
+
+  $: pendingBDReview = documents.filter((d) => (docAssessState[d.id] ?? 'idle') === 'accepted' && !bdReview[d.id]);
+
 </script>
 
 <div class="flex h-full overflow-hidden">
@@ -113,7 +139,6 @@
           <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Reg CF</p>
         </div>
         <div class="ml-auto flex items-center gap-3">
-          <Badge semantic={BadgeColor.INFO} label="🧪 In beta" />
           <div class="flex rounded-md border border-gray-200 p-0.5 text-xs font-medium">
             <button
               on:click={() => (panelState = 'issuer-upload')}
@@ -131,14 +156,6 @@
             >
               B — BD Review Panel
             </button>
-            <button
-              on:click={() => (panelState = 'redlining')}
-              class="rounded px-3 py-1 transition-colors {panelState === 'redlining'
-                ? 'bg-gray-900 text-white'
-                : 'text-gray-500 hover:text-gray-900'}"
-            >
-              C — Document Redlining
-            </button>
           </div>
         </div>
       </div>
@@ -147,249 +164,198 @@
     <div class="p-8">
       {#if panelState === 'issuer-upload'}
         <!-- ── STATE A: Issuer upload view ── -->
-        <div class="max-w-2xl space-y-5">
-          <SectionNotice
-            semantic="info"
-            title="Broker dealer has reviewed 3 of 8 documents — 1 requires your attention"
-            message="Jump to the flagged document below to see the specific request."
-          />
-
-          <!-- CIK prompt -->
-          <div class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
-            <span class="material-symbols-outlined mt-0.5 text-xl text-amber-500">policy</span>
-            <div class="flex-1">
-              <p class="text-sm font-semibold text-amber-900">Start your SEC CIK code now</p>
-              <p class="mt-0.5 text-xs text-amber-700">
-                To file your offering with the SEC, you'll need a CIK code. This takes 2–3 business
-                days to obtain — start now so it's ready when you need it.
-              </p>
-              <div class="mt-2 flex items-center gap-2">
-                <Button semantic="brand" label="Get my CIK code →" />
-                <Button semantic="neutral" label="Mark complete" />
+        <div class="mx-auto max-w-5xl space-y-5">
+          <!-- BD review progress -->
+          <div class="rounded-xl border border-gray-200 bg-white px-5 py-4">
+            <div class="mb-2 flex items-center justify-between">
+              <div class="flex items-center gap-1">
+                <span class="text-sm font-medium text-gray-700">Document review</span>
+                <span id="bd-review-label" class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+                <Tooltip triggeredBy="#bd-review-label" placement="top" class="z-20">
+                  <p class="max-w-[220px] leading-relaxed">Completed means DealMaker has finished its manual review of the document and confirmed it meets requirements.</p>
+                </Tooltip>
               </div>
+              <span class="text-xs text-gray-400">{completedCount} of {documents.length} completed</span>
+            </div>
+            <div class="h-2 overflow-hidden rounded-full bg-gray-100">
+              <div class="h-full rounded-full bg-indigo-500 transition-all duration-700" style="width: {(completedCount / documents.length) * 100}%"></div>
             </div>
           </div>
 
-          <!-- Document checklist -->
-          {#each ['Corporate', 'Financial', 'Offering'] as category}
-            <div>
-              <h3 class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
-                {category} documents
-              </h3>
-              <div class="space-y-2">
+          <!-- Document checklist — 3 columns, one per category -->
+          <div class="grid grid-cols-3 gap-4">
+            {#each ['Corporate', 'Financial', 'Offering'] as category}
+              <div class="space-y-3">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400">{category} documents</h3>
                 {#each documents.filter((d) => d.category === category) as doc}
-                  <div
-                    class="rounded-lg border {doc.status === 'flagged'
-                      ? 'border-red-200 bg-red-50/30'
-                      : 'border-gray-100 bg-white'}"
-                  >
-                    <button
-                      class="flex w-full items-center gap-3 p-3 text-left"
-                      on:click={() => toggleDoc(doc.id)}
-                    >
-                      <span
-                        class="material-symbols-outlined text-xl {doc.status === 'uploaded'
-                          ? 'text-green-500'
-                          : doc.status === 'flagged'
-                            ? 'text-red-500'
-                            : 'text-gray-300'}"
-                      >
-                        {doc.status === 'uploaded' || doc.status === 'flagged'
-                          ? 'description'
-                          : 'upload_file'}
-                      </span>
-                      <div class="flex-1">
-                        <p class="text-sm font-medium text-gray-800">{doc.label}</p>
-                        {#if doc.filename}
-                          <p class="text-xs text-gray-400">{doc.filename}</p>
-                        {/if}
-                      </div>
-                      <Badge semantic={docStatusColor[doc.status]} label={docStatusLabel[doc.status]} />
-                    </button>
-                    {#if doc.status === 'flagged' && expandedDoc === doc.id}
-                      <div class="border-t border-red-200 bg-white px-4 py-3">
-                        <div class="flex items-start gap-2">
-                          <span class="material-symbols-outlined mt-0.5 text-base text-red-400"
-                            >chat_bubble</span
-                          >
-                          <div>
-                            <p class="text-xs font-semibold text-red-700">Clarification needed</p>
-                            <p class="mt-0.5 text-xs text-gray-600">{doc.clarification}</p>
+                  {@const assess = docAssessState[doc.id] ?? 'idle'}
+                  {@const bdDecision = bdReview[doc.id] ?? null}
+                  {@const isCompleted = (assess === 'idle' && doc.status === 'completed') || (assess === 'accepted' && bdDecision?.decision === 'accepted')}
+                  {@const isUploaded = assess === 'accepted' && !bdDecision}
+                  {@const isIssue = assess === 'issue' || (assess === 'accepted' && bdDecision?.decision === 'rejected')}
+                  {@const isUploading = assess === 'uploading'}
+                  {@const isReviewing = assess === 'reviewing'}
+                  {@const currentFile = docFiles[doc.id] ?? null}
+                  {@const issueMessage = (bdDecision?.decision === 'rejected' && bdDecision.reason) ? bdDecision.reason : (docIssues[doc.id] ?? '')}
+
+                  <div class="rounded-xl border transition-colors
+                    {isCompleted  ? 'border-green-200 bg-green-50/20'
+                    : isUploaded  ? 'border-indigo-100 bg-indigo-50/20'
+                    : isIssue     ? 'border-red-200 bg-red-50/20'
+                    : 'border-gray-200 bg-white'}">
+                    <div class="p-4">
+                      <!-- Header -->
+                      <Tooltip triggeredBy="#doc-info-{doc.id}" placement="top">
+                        <p class="max-w-[220px] leading-relaxed">{docHints[doc.id]}</p>
+                      </Tooltip>
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-1">
+                            <p class="text-sm font-semibold text-gray-900">{doc.label}</p>
+                            <span id="doc-info-{doc.id}" class="material-symbols-outlined flex-shrink-0 cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
                           </div>
                         </div>
-                        <div class="mt-3">
-                          <Button semantic="brand" label="Upload new version" />
-                        </div>
+                        {#if isCompleted}
+                          <span class="material-symbols-outlined flex-shrink-0 text-xl text-green-500">check_circle</span>
+                        {:else if isUploaded}
+                          <span class="flex-shrink-0"><Badge semantic={BadgeColor.INFO} label="Pending review" /></span>
+                        {:else if isIssue}
+                          <span class="flex-shrink-0"><Badge semantic={BadgeColor.ERROR} label="Action needed" /></span>
+                        {:else if !isUploading && !isReviewing}
+                          <span class="flex-shrink-0"><Badge semantic={BadgeColor.WARNING} label="Upload now" /></span>
+                        {/if}
                       </div>
-                    {/if}
+
+                      <!-- Body -->
+                      <div class="mt-3">
+                        {#if isUploading}
+                          <!-- Upload progress -->
+                          <div class="rounded-lg border border-gray-100 bg-white p-3">
+                            <div class="flex min-w-0 items-center gap-2">
+                              <span class="material-symbols-outlined flex-shrink-0 text-base text-gray-400">description</span>
+                              <span class="min-w-0 flex-1 truncate text-xs font-medium text-gray-700">{currentFile?.name ?? ''}</span>
+                              <span class="flex-shrink-0 text-xs tabular-nums text-gray-400">{docUploadProgress[doc.id] ?? 0}%</span>
+                            </div>
+                            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
+                              <div class="h-full rounded-full bg-indigo-500 transition-all duration-150" style="width:{docUploadProgress[doc.id] ?? 0}%"></div>
+                            </div>
+                          </div>
+
+                        {:else if isReviewing}
+                          <!-- Assessment in progress -->
+                          <div class="rounded-lg border border-indigo-100 bg-white p-3">
+                            <div class="flex items-center justify-between gap-2">
+                              <div class="flex min-w-0 items-center gap-2">
+                                <span class="material-symbols-outlined flex-shrink-0 text-base text-gray-400">description</span>
+                                <span class="min-w-0 truncate text-xs font-medium text-gray-700">{currentFile?.name ?? ''}</span>
+                              </div>
+                              <div class="flex flex-shrink-0 items-center gap-1 text-xs text-indigo-600">
+                                <div class="h-3 w-3 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-500"></div>
+                                Reviewing…
+                              </div>
+                            </div>
+                          </div>
+
+                        {:else if isCompleted}
+                          <!-- Completed — BD reviewed -->
+                          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-green-100 bg-white p-3 transition-colors hover:border-gray-200">
+                            <input type="file" class="sr-only" on:change={(e) => handleFileInput(e, doc.id)} />
+                            <span class="material-symbols-outlined flex-shrink-0 text-base text-green-500">description</span>
+                            <span class="flex-1 truncate text-xs font-medium text-gray-700">{currentFile?.name ?? (doc.filename ?? '')}</span>
+                          </label>
+
+                        {:else if isUploaded}
+                          <!-- Uploaded — pending BD review -->
+                          <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-indigo-100 bg-white p-3 transition-colors hover:border-gray-200">
+                            <input type="file" class="sr-only" on:change={(e) => handleFileInput(e, doc.id)} />
+                            <span class="material-symbols-outlined flex-shrink-0 text-base text-indigo-400">description</span>
+                            <span class="flex-1 truncate text-xs font-medium text-gray-700">{currentFile?.name ?? (doc.filename ?? '')}</span>
+                          </label>
+
+                        {:else if isIssue}
+                          <!-- Issue found -->
+                          <div class="mb-2 flex min-w-0 items-center gap-2 rounded-lg border border-gray-100 bg-white p-3">
+                            <span class="material-symbols-outlined flex-shrink-0 text-base text-gray-400">description</span>
+                            <span class="min-w-0 flex-1 truncate text-xs font-medium text-gray-700">{currentFile?.name ?? (doc.filename ?? '')}</span>
+                          </div>
+                          <div class="mb-2 flex items-start gap-1.5 rounded-lg border border-red-200 bg-red-50/60 px-3 py-2">
+                            <span class="material-symbols-outlined mt-0.5 flex-shrink-0 text-sm text-red-500">error</span>
+                            <p class="text-xs leading-relaxed text-red-800">{issueMessage}</p>
+                          </div>
+                          <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-neutral-300 bg-neutral-50 px-4 py-5 text-center transition-colors hover:border-indigo-300 hover:bg-indigo-50/40">
+                            <input type="file" class="sr-only" accept=".pdf,.doc,.docx,.xlsx" on:change={(e) => handleFileInput(e, doc.id)} />
+                            <span class="material-symbols-outlined text-xl text-gray-400">upload_file</span>
+                            <span class="text-xs font-medium text-neutral-700">Upload corrected file</span>
+                          </label>
+
+                        {:else}
+                          <!-- Idle — not yet uploaded -->
+                          <label class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-neutral-300 bg-neutral-50 px-4 py-5 text-center transition-colors hover:border-indigo-300 hover:bg-indigo-50/40">
+                            <input type="file" class="sr-only" accept=".pdf,.doc,.docx,.xlsx" on:change={(e) => handleFileInput(e, doc.id)} />
+                            <span class="material-symbols-outlined text-xl text-gray-400">upload_file</span>
+                            <span class="text-xs font-medium text-neutral-700">Click to select or drag a file</span>
+                            <span class="text-xs text-neutral-400">PDF, DOC up to 50 MB</span>
+                          </label>
+                        {/if}
+                      </div>
+                    </div>
                   </div>
                 {/each}
               </div>
-            </div>
-          {/each}
+            {/each}
+          </div>
         </div>
 
       {:else if panelState === 'bd-review'}
         <!-- ── STATE B: BD Review Panel ── -->
-        <div class="max-w-3xl">
-          <div class="flex gap-6">
-            <div class="flex-1 rounded-xl border border-gray-200 bg-gray-50">
-              <div class="flex items-center gap-2 border-b border-gray-200 px-4 py-3">
-                <span class="material-symbols-outlined text-base text-gray-400">description</span>
-                <span class="text-sm font-medium text-gray-700">Bank_Q3_2025.pdf</span>
-                <Badge semantic={BadgeColor.ERROR} label="Outstanding comment" />
-              </div>
-              <div class="flex h-64 items-center justify-center text-sm text-gray-400">
-                Document preview
-              </div>
+        <div class="mx-auto max-w-2xl space-y-4">
+          {#if pendingBDReview.length === 0}
+            <div class="flex flex-col items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-50 py-16 text-center">
+              <span class="material-symbols-outlined text-3xl text-gray-300">inbox</span>
+              <p class="text-sm font-medium text-gray-500">No documents pending review</p>
+              <p class="text-xs text-gray-400">Documents submitted by the issuer will appear here.</p>
             </div>
-            <div class="w-72 flex-shrink-0 space-y-3">
-              <h3 class="text-sm font-semibold text-gray-700">BD Review</h3>
-              {#each bdComments as comment}
-                <div
-                  class="rounded-lg border p-3 {comment.resolved
-                    ? 'border-green-100 bg-green-50/40'
-                    : 'border-amber-200 bg-amber-50/40'}"
-                >
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-semibold uppercase tracking-wider text-gray-500"
-                      >{comment.section}</span
-                    >
-                    {#if comment.resolved}
-                      <span class="flex items-center gap-0.5 text-[10px] text-green-600">
-                        <span class="material-symbols-outlined text-sm">check_circle</span>
-                        Resolved
-                      </span>
-                    {:else}
-                      <span class="flex items-center gap-0.5 text-[10px] text-amber-600">
-                        <span class="material-symbols-outlined text-sm">pending</span>
-                        Outstanding
-                      </span>
+          {:else}
+            {#each pendingBDReview as doc}
+              {@const file = docFiles[doc.id]}
+              <div class="rounded-xl border border-gray-200 bg-white">
+                <!-- Doc header -->
+                <div class="flex items-center gap-3 border-b border-gray-100 px-5 py-3.5">
+                  <span class="material-symbols-outlined text-base text-gray-400">description</span>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-semibold text-gray-900">{doc.label}</p>
+                    {#if file}
+                      <p class="truncate text-xs text-gray-400">{file.name}</p>
                     {/if}
                   </div>
-                  <p class="mt-1.5 text-xs leading-relaxed text-gray-700">{comment.body}</p>
-                  <p class="mt-1 text-[10px] text-gray-400">{comment.author}</p>
+                  <Badge semantic={BadgeColor.WARNING} label="Awaiting review" />
                 </div>
-              {/each}
-              <div class="pt-2">
-                <div class="group relative">
-                  <Button semantic="neutral" label="Resubmit for review" />
-                  <div
-                    class="pointer-events-none absolute bottom-full left-0 mb-1 hidden w-48 rounded-lg border border-gray-200 bg-white p-2 text-xs text-gray-600 shadow group-hover:block"
-                  >
-                    Resolve all outstanding comments before resubmitting.
-                  </div>
+
+                <!-- Actions -->
+                <div class="px-5 py-4 space-y-3">
+                  {#if showRejectionInput === doc.id}
+                    <textarea
+                      class="w-full rounded-lg border border-gray-200 px-3 py-2 text-xs text-gray-700 placeholder-gray-400 focus:border-indigo-300 focus:outline-none"
+                      rows="2"
+                      placeholder="Describe the issue so the issuer knows what to fix…"
+                      bind:value={rejectionDraft[doc.id]}
+                    ></textarea>
+                    <div class="flex gap-2">
+                      <Button semantic="error" label="Send rejection" on:click={() => bdReject(doc.id)} />
+                      <Button style="outlined" semantic="neutral" label="Cancel" on:click={() => showRejectionInput = null} />
+                    </div>
+                  {:else}
+                    <div class="flex gap-2">
+                      <Button semantic="brand" label="Accept" on:click={() => bdAccept(doc.id)} />
+                      <Button style="outlined" semantic="neutral" label="Reject" on:click={() => showRejectionInput = doc.id} />
+                    </div>
+                  {/if}
                 </div>
               </div>
-            </div>
-          </div>
+            {/each}
+          {/if}
         </div>
 
-      {:else}
-        <!-- ── STATE C: Document Redlining ── -->
-        <div class="max-w-3xl">
-          <div
-            class="mb-4 rounded-lg border border-gray-200 bg-gray-50 px-4 py-2.5 text-xs text-gray-600"
-          >
-            Viewing: <strong>Form C — Section 4.2 Description of Business</strong> · 2 comments · 1
-            outstanding
-          </div>
-          <div class="flex gap-6">
-            <!-- Document with tracked changes -->
-            <div class="flex-1 overflow-hidden rounded-xl border border-gray-200 bg-white">
-              <div class="flex items-center gap-2 border-b border-gray-200 px-4 py-3">
-                <span class="material-symbols-outlined text-base text-gray-400">description</span>
-                <span class="text-sm font-medium text-gray-700">FormC_Draft_v3.pdf</span>
-                <Badge semantic={BadgeColor.ERROR} label="1 outstanding" />
-              </div>
-              <div class="space-y-3 p-5 font-mono text-xs leading-relaxed text-gray-700">
-                <p class="font-bold not-italic text-gray-500">§4.2 Description of Business</p>
-                <p class="leading-6">
-                  Acme Corp was founded in 2021 and operates as a B2B SaaS platform serving
-                  <span class="rounded bg-green-100 px-0.5 text-green-800"
-                    >mid-market logistics companies</span
-                  >
-                  <span class="rounded bg-red-100 px-0.5 text-red-800 line-through"
-                    >enterprise supply chain teams</span
-                  >. The company generated
-                  <span
-                    class="cursor-default rounded border-b-2 border-amber-400 bg-amber-50 px-0.5 text-amber-800"
-                    title="Comment: revenue figure needs updating">$480,000</span
-                  >
-                  in revenue for fiscal year 2025.
-                </p>
-                <p class="text-gray-400">[§4.3 Use of Proceeds — no tracked changes]</p>
-                <p class="leading-6">
-                  The proceeds will be used primarily for
-                  <span class="rounded bg-green-100 px-0.5 text-green-800"
-                    >product development (40%), sales & marketing (35%), and operations (25%)</span
-                  >.
-                </p>
-              </div>
-              <div class="border-t border-gray-100 px-5 py-3">
-                <div class="flex items-center gap-4 text-[10px] text-gray-500">
-                  <span class="flex items-center gap-1"
-                    ><span class="inline-block h-3 w-3 rounded bg-green-100"></span> Addition</span
-                  >
-                  <span class="flex items-center gap-1"
-                    ><span class="inline-block h-3 w-3 rounded bg-red-100"></span> Deletion</span
-                  >
-                  <span class="flex items-center gap-1"
-                    ><span
-                      class="inline-block h-3 w-3 rounded border-b-2 border-amber-400 bg-amber-50"
-                    ></span> Outstanding comment</span
-                  >
-                </div>
-              </div>
-            </div>
-
-            <!-- DMS comment thread -->
-            <div class="w-72 flex-shrink-0 space-y-3">
-              <h3 class="text-sm font-semibold text-gray-700">DMS Review</h3>
-              {#each redlineComments as comment}
-                <div
-                  class="rounded-lg border p-3 {comment.resolved
-                    ? 'border-green-100 bg-green-50/40'
-                    : 'border-amber-200 bg-amber-50/40'}"
-                >
-                  <div class="flex items-start justify-between gap-2">
-                    <span
-                      class="text-[10px] font-semibold uppercase leading-snug tracking-wider text-gray-500"
-                      >{comment.section}</span
-                    >
-                    {#if comment.resolved}
-                      <span
-                        class="flex flex-shrink-0 items-center gap-0.5 text-[10px] text-green-600"
-                      >
-                        <span class="material-symbols-outlined text-sm">check_circle</span>
-                        Resolved
-                      </span>
-                    {:else}
-                      <span
-                        class="flex flex-shrink-0 items-center gap-0.5 text-[10px] text-amber-600"
-                      >
-                        <span class="material-symbols-outlined text-sm">pending</span>
-                        Outstanding
-                      </span>
-                    {/if}
-                  </div>
-                  <p class="mt-1.5 text-xs leading-relaxed text-gray-700">{comment.body}</p>
-                </div>
-              {/each}
-              <div class="space-y-2 pt-2">
-                <div class="group relative">
-                  <Button semantic="neutral" label="Resubmit for review" />
-                  <div
-                    class="pointer-events-none absolute bottom-full left-0 mb-1 hidden w-52 rounded-lg border border-gray-200 bg-white p-2 text-xs text-gray-600 shadow group-hover:block"
-                  >
-                    Resolve all outstanding comments before resubmitting.
-                  </div>
-                </div>
-                <p class="text-[10px] text-gray-400">1 of 2 comments outstanding · Issuer view</p>
-              </div>
-            </div>
-          </div>
-        </div>
       {/if}
     </div>
   </div>
@@ -397,7 +363,7 @@
   {#if $annotationsVisible}
     <AnnotationPanel
       screenNum={9}
-      screenTitle="Due Diligence Upload + BD Review + Redlining"
+      screenTitle="Due Diligence Upload + BD Review"
       {annotations}
       {painPoint}
     />

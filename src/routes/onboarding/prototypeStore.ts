@@ -3,6 +3,7 @@ import {writable} from 'svelte/store';
 
 export const annotationsVisible = writable(false);
 export const hubAnimationPlayed = writable(false);
+export const stripeConnectComplete = writable(false); // PROTOTYPE ONLY
 
 export type ThemeNumber = 1 | 2 | 3 | 4;
 

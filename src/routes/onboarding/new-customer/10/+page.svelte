@@ -128,7 +128,24 @@
     </div>
 
     <div class="p-8">
-      <div class="max-w-xl">
+      <div class="max-w-xl space-y-6">
+        <!-- CIK prerequisite -->
+        <div class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+          <span class="material-symbols-outlined mt-0.5 text-xl text-amber-500">policy</span>
+          <div class="flex-1">
+            <p class="text-sm font-semibold text-amber-900">Get your SEC CIK code before filing</p>
+            <p class="mt-0.5 text-xs text-amber-700">
+              You'll need a CIK code to submit your Form C with the SEC. It takes 2–3 business days
+              to obtain — start now so it's ready when you're ready to file.
+            </p>
+            <div class="mt-2 flex items-center gap-2">
+              <Button semantic="brand" label="Get my CIK code →" />
+              <Button semantic="neutral" label="Mark complete" />
+            </div>
+          </div>
+        </div>
+
+      <div class="">
         {#each sections.filter((s) => s.id === activeSection) as section}
           <div class="space-y-5">
             <div class="flex items-center justify-between">
@@ -202,6 +219,7 @@
             </div>
           </div>
         {/each}
+      </div>
       </div>
     </div>
   </div>

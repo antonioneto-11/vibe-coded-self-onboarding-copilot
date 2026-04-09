@@ -2,11 +2,13 @@
   import AnnotationPanel from '../../AnnotationPanel.svelte';
   import {annotationsVisible} from '../../prototypeStore';
   import type {AnnotationEntry} from '../../prototypeStore';
+  import {Badge, BadgeColor} from 'Catalyst/components/Badge';
   import {Button} from 'Catalyst/components/Button';
   import {BaseInput} from 'Catalyst/components/BaseInput';
   import {TextInput} from 'Catalyst/components/TextInput';
   import {SelectInput} from 'Catalyst/components/SelectInput';
   import type {Option} from 'Catalyst/components/SelectInput';
+  import FileDropZone from 'Catalyst/components/FileDropZone/FileDropZone.svelte';
 
   const annotations: AnnotationEntry[] = [
     {solution: 'Smart intake form (deal-type adaptive)',                                         rank: 18,    theme: 2, complexity: 'Medium'},
@@ -16,30 +18,112 @@
   const painPoint =
     'Offering structure fields entered manually, often with errors caught at week 10; no standard prep — issuers arrive underprepared and sessions run long or are skipped entirely.';
 
-  // Entity name changed
-  let entityChanged = 'no';
+  // ── Document upload zones ──────────────────────────────────────────────
+  type UploadState = 'idle' | 'uploading' | 'extracting' | 'done';
 
-  // Fiscal year end
-  const fyeOptions: Option[] = [
-    {value: 'December 31',  label: 'December 31'},
-    {value: 'March 31',     label: 'March 31'},
-    {value: 'June 30',      label: 'June 30'},
-    {value: 'September 30', label: 'September 30'},
-    {value: 'Other',        label: 'Other'},
+  type Zone = {
+    id: string;
+    label: string;
+    required: boolean;
+    hint: string;
+    fields: string[];
+    state: UploadState;
+    filename: string;
+    uploadProgress: number;
+    visibleFields: number;
+  };
+
+  // PROTOTYPE ONLY — term sheet pre-fills security type + min investment; pitch deck is optional context
+  let zones: Zone[] = [
+    {
+      id: 'termsheet',
+      label: 'Draft term sheet or subscription agreement',
+      required: false,
+      hint: 'Pre-fills your security type and minimum investment below — upload if you have one',
+      fields: ['Security type: Convertible Note', 'Minimum investment: $500'],
+      state: 'idle',
+      filename: '',
+      uploadProgress: 0,
+      visibleFields: 0,
+    },
+    {
+      id: 'pitch',
+      label: 'Prior pitch deck',
+      required: false,
+      hint: 'Helps our team understand your company story and raise goals',
+      fields: ['Community: 4,200 LinkedIn · 8,100 Instagram', 'Roadmap Q3 2026: Series A', 'Founded 2021 · 12 FTEs'],
+      state: 'idle',
+      filename: '',
+      uploadProgress: 0,
+      visibleFields: 0,
+    },
   ];
-  let fyeValue: Option | null = {value: 'December 31', label: 'December 31'};
 
-  // Security type (merged pre-filled + preference)
+  let termsheetFile: File | null = null;
+  let pitchFile:     File | null = null;
+
+  $: if (termsheetFile) simulateUpload('termsheet', termsheetFile.name);
+  $: if (pitchFile)     simulateUpload('pitch',     pitchFile.name);
+
+  function simulateUpload(id: string, filename: string) {
+    const idx = zones.findIndex((z) => z.id === id);
+    if (idx < 0 || zones[idx].state !== 'idle') return;
+
+    zones[idx] = {...zones[idx], state: 'uploading', filename, uploadProgress: 0};
+    zones = [...zones];
+
+    let progress = 0;
+    const tick = setInterval(() => {
+      progress += Math.random() * 18 + 7;
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(tick);
+        zones[idx] = {...zones[idx], uploadProgress: 100};
+        zones = [...zones];
+
+        setTimeout(() => {
+          zones[idx] = {...zones[idx], state: 'extracting', visibleFields: 0};
+          zones = [...zones];
+
+          const total = zones[idx].fields.length;
+          let revealed = 0;
+          const fieldTick = setInterval(() => {
+            revealed++;
+            zones[idx] = {...zones[idx], visibleFields: revealed};
+            zones = [...zones];
+            if (revealed >= total) {
+              clearInterval(fieldTick);
+              setTimeout(() => {
+                zones[idx] = {...zones[idx], state: 'done'};
+                zones = [...zones];
+                // Pre-fill offering fields when term sheet is uploaded
+                if (id === 'termsheet') {
+                  securityType = 'Convertible Note';
+                  simpleFields[0] = {...simpleFields[0], value: '500', source: 'Term sheet (uploaded)'};
+                  simpleFields = [...simpleFields];
+                }
+              }, 500);
+            }
+          }, 550);
+        }, 350);
+      } else {
+        zones[idx] = {...zones[idx], uploadProgress: Math.round(progress)};
+        zones = [...zones];
+      }
+    }, 180);
+  }
+
+  // ── Offering form fields ───────────────────────────────────────────────
+
   const securityTypes = ['SAFE', 'Convertible Note', 'Common Equity', 'Preferred Equity', 'Not sure yet'];
-  let securityType = 'Common Equity';
+  let securityType = 'Not sure yet';
 
-  // Pre-populated text fields
   type SimpleField = {label: string; value: string; source: string; tooltip: string};
-  const simpleFields: SimpleField[] = [
+  let simpleFields: SimpleField[] = [
     {
       label:   'Minimum investment per investor',
-      value:   '$500',
-      source:  'Term sheet (TermSheet_v2.pdf)',
+      value:   '',
+      source:  '',
       tooltip: 'The smallest amount a single investor can contribute to your raise. Reg CF issuers typically set this between $500 and $1,000 for equity offerings.',
     },
     {
@@ -47,12 +131,6 @@
       value:   'Jordan Lee',
       source:  'LinkedIn · company website',
       tooltip: 'The person authorized to sign offering documents on behalf of your company — usually the CEO or a director.',
-    },
-    {
-      label:   'Domain provider',
-      value:   'Cloudflare',
-      source:  'WHOIS lookup',
-      tooltip: 'Your domain registrar. Used to verify your web presence and confirm domain ownership for investor-facing communications.',
     },
   ];
 
@@ -72,7 +150,6 @@
     input.value = valuationRaw.toLocaleString('en-US');
   }
 
-  // Manual fields
   let perksConsidered = false;
 </script>
 
@@ -81,12 +158,12 @@
     <div class="sticky top-0 z-10 border-b border-gray-200 bg-white px-8 py-4">
       <div class="flex items-center gap-3">
         <div>
-          <h1 class="text-xl font-semibold text-gray-900">Offering structure</h1>
-          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Step 4 of 4</p>
+          <h1 class="text-xl font-semibold text-gray-900">Configure your offering</h1>
+          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Offering setup · Step 1 of 2</p>
         </div>
         <div class="ml-auto flex items-center gap-1.5">
-          {#each [1, 2, 3, 4] as step}
-            <div class="h-1.5 w-8 rounded-full bg-indigo-600"></div>
+          {#each [1, 2] as step}
+            <div class="h-1.5 w-8 rounded-full {step === 1 ? 'bg-indigo-600' : 'bg-gray-200'}"></div>
           {/each}
         </div>
       </div>
@@ -98,54 +175,100 @@
         <div>
           <p class="text-sm font-semibold text-indigo-900">Fill in what you know</p>
           <p class="mt-0.5 text-xs text-indigo-700">
-            All of these fields can be updated later if you're not sure yet.
+            All of these fields can be updated later. Upload your term sheet to pre-fill key fields automatically.
           </p>
         </div>
       </div>
+
       <div class="space-y-5">
 
-        <!-- Entity name changed -->
+        <!-- ── Document uploads ──────────────────────────────────────────── -->
         <div>
-          <div class="mb-1.5 flex items-center gap-1.5">
-            <label class="text-sm font-medium text-gray-700">Entity name changed in the last 3 years?</label>
-            <div class="group/tip relative">
-              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
-              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
-                Required for SEC compliance. Any name change in the last 3 years must be disclosed in your offering documents.
+          <p class="mb-3 text-sm font-semibold text-gray-700">Documents <span class="font-normal text-gray-400">(optional)</span></p>
+          <div class="space-y-3">
+            {#each zones as zone (zone.id)}
+              <div
+                class="rounded-xl border transition-colors
+                  {zone.state === 'done'
+                    ? 'border-green-200 bg-green-50/20'
+                    : zone.state === 'extracting'
+                      ? 'border-indigo-200 bg-indigo-50/20'
+                      : 'border-dashed border-gray-200 bg-gray-50/50'}"
+              >
+                <div class="p-4">
+                  <div class="flex items-start gap-2">
+                    <div class="flex-1">
+                      <p class="text-sm font-medium text-gray-800">{zone.label}</p>
+                      <p class="mt-0.5 text-xs text-gray-500">{zone.hint}</p>
+                    </div>
+                    {#if zone.state === 'done'}
+                      <span class="material-symbols-outlined text-lg text-green-500">check_circle</span>
+                    {/if}
+                  </div>
+
+                  <div class="mt-3">
+                    {#if zone.state === 'idle'}
+                      {#if zone.id === 'termsheet'}
+                        <FileDropZone bind:file={termsheetFile} accept=".pdf,.doc,.docx" hint="PDF, DOC up to 50 MB" />
+                      {:else}
+                        <FileDropZone bind:file={pitchFile} accept=".pdf,.ppt,.pptx" hint="PDF, PPTX up to 50 MB" />
+                      {/if}
+
+                    {:else if zone.state === 'uploading'}
+                      <div class="rounded-lg border border-gray-100 bg-white p-3">
+                        <div class="flex items-center gap-2.5">
+                          <span class="material-symbols-outlined text-base text-gray-400">description</span>
+                          <span class="flex-1 truncate text-xs font-medium text-gray-700">{zone.filename}</span>
+                          <span class="text-xs tabular-nums text-gray-400">{zone.uploadProgress}%</span>
+                        </div>
+                        <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-gray-100">
+                          <div class="h-full rounded-full bg-indigo-500 transition-all duration-150" style="width: {zone.uploadProgress}%"></div>
+                        </div>
+                      </div>
+
+                    {:else if zone.state === 'extracting'}
+                      <div class="rounded-lg border border-indigo-100 bg-white p-3">
+                        <div class="flex items-center justify-between gap-2">
+                          <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-base text-gray-400">description</span>
+                            <span class="text-xs font-medium text-gray-700">{zone.filename}</span>
+                          </div>
+                          <div class="flex items-center gap-1 text-xs text-indigo-600">
+                            <div class="h-3 w-3 animate-spin rounded-full border-2 border-indigo-200 border-t-indigo-500"></div>
+                            Extracting fields…
+                          </div>
+                        </div>
+                        <div class="mt-2.5 flex min-h-[24px] flex-wrap gap-1.5">
+                          {#each zone.fields as field, i}
+                            <span
+                              class="rounded-full border px-2.5 py-0.5 text-[10px] font-medium transition-all duration-300
+                                {i < zone.visibleFields
+                                  ? 'border-indigo-100 bg-indigo-50 text-indigo-700 opacity-100'
+                                  : 'border-transparent bg-transparent text-transparent opacity-0'}"
+                            >{field}</span>
+                          {/each}
+                        </div>
+                      </div>
+
+                    {:else if zone.state === 'done'}
+                      <div class="rounded-lg border border-green-100 bg-white p-3">
+                        <div class="flex items-center gap-2">
+                          <span class="material-symbols-outlined text-base text-green-500">check_circle</span>
+                          <span class="flex-1 text-xs font-medium text-gray-700">{zone.filename}</span>
+                          <Badge semantic={BadgeColor.SUCCESS} label="Received" />
+                        </div>
+                      </div>
+                    {/if}
+                  </div>
+                </div>
               </div>
-            </div>
-            <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Secretary of State (Delaware)</span>
-          </div>
-          <div class="flex gap-3">
-            <button
-              on:click={() => (entityChanged = 'no')}
-              class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
-                {entityChanged === 'no' ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
-            >No</button>
-            <button
-              on:click={() => (entityChanged = 'yes')}
-              class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
-                {entityChanged === 'yes' ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
-            >Yes</button>
+            {/each}
           </div>
         </div>
 
-        <!-- Fiscal year end -->
-        <div>
-          <div class="mb-1.5 flex items-center gap-1.5">
-            <label class="text-sm font-medium text-gray-700">Fiscal year end</label>
-            <div class="group/tip relative">
-              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
-              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
-                The last day of your company's financial year. Used on your Form C and in financial disclosures. Most companies end on December 31.
-              </div>
-            </div>
-            <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">SEC EDGAR — prior Form C</span>
-          </div>
-          <SelectInput options={fyeOptions} bind:value={fyeValue} placeholder="Select date…" />
-        </div>
+        <div class="border-t border-gray-100 pt-1"></div>
 
-        <!-- Security type (merged) -->
+        <!-- ── Security type ──────────────────────────────────────────────── -->
         <div>
           <div class="mb-1.5 flex items-center gap-1.5">
             <label class="text-sm font-medium text-gray-700">Security type</label>
@@ -155,7 +278,9 @@
                 The type of investment instrument you're offering. This determines how investors participate in your company's growth and affects your Form C filings.
               </div>
             </div>
-            <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Term sheet (TermSheet_v2.pdf)</span>
+            {#if zones.find(z => z.id === 'termsheet')?.state === 'done'}
+              <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Term sheet (uploaded)</span>
+            {/if}
           </div>
           <div class="flex flex-wrap gap-2">
             {#each securityTypes as opt}
@@ -170,8 +295,8 @@
           </div>
         </div>
 
-        <!-- Editable pre-filled text fields -->
-        {#each simpleFields as field, i}
+        <!-- ── Pre-fillable text fields ───────────────────────────────────── -->
+        {#each simpleFields as field}
           <div>
             <div class="mb-1.5 flex items-center gap-1.5">
               <label class="text-sm font-medium text-gray-700">{field.label}</label>
@@ -181,13 +306,15 @@
                   {field.tooltip}
                 </div>
               </div>
-              <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">{field.source}</span>
+              {#if field.source}
+                <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">{field.source}</span>
+              {/if}
             </div>
-            <TextInput value={field.value} placeholder="" />
+            <TextInput value={field.value} placeholder={field.label === 'Minimum investment per investor' ? 'e.g. 500' : ''} />
           </div>
         {/each}
 
-        <!-- Investor IR email -->
+        <!-- ── Investor IR email ───────────────────────────────────────────── -->
         <div>
           <div class="mb-1.5 flex items-center gap-1.5">
             <label class="text-sm font-medium text-gray-700">Investor IR email</label>
@@ -202,14 +329,14 @@
           <TextInput value="invest@acmecorp.com" placeholder="e.g. invest@acmecorp.com" />
         </div>
 
-        <!-- Investor jurisdiction -->
+        <!-- ── Investor jurisdiction ──────────────────────────────────────── -->
         <div>
           <div class="mb-1.5 flex items-center gap-1.5">
             <label class="text-sm font-medium text-gray-700">Investor jurisdiction</label>
             <div class="group/tip relative">
               <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
               <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
-                Defines who can invest in your offering. Each jurisdiction has different accreditation rules and regulatory requirements.
+                Defines who can invest in your offering. Each jurisdiction has different accreditation rules and regulatory requirements. This varies by offering type (Reg CF, Reg A, Reg D).
               </div>
             </div>
           </div>
@@ -236,7 +363,7 @@
           </div>
         </div>
 
-        <!-- Ancillary fee -->
+        <!-- ── Ancillary fee ──────────────────────────────────────────────── -->
         <div>
           <div class="mb-1.5 flex items-center gap-1.5">
             <label class="text-sm font-medium text-gray-700">
@@ -252,13 +379,12 @@
           <TextInput value="" placeholder="0" />
         </div>
 
-        <!-- Target valuation -->
+        <!-- ── Pre-money valuation ────────────────────────────────────────── -->
         <div>
           <div class="mb-1.5 flex items-center gap-1.5">
             <label class="text-sm font-medium text-gray-700">
               Pre-money valuation <span class="font-normal text-gray-400">(optional)</span>
             </label>
-            <span class="inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Term sheet (TermSheet_v2.pdf)</span>
             <div class="group/tip relative">
               <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
               <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
@@ -271,7 +397,7 @@
           </BaseInput>
         </div>
 
-        <!-- Investor perks -->
+        <!-- ── Investor perks ─────────────────────────────────────────────── -->
         <div>
           <div class="mb-1.5 flex items-center gap-1.5">
             <label class="text-sm font-medium text-gray-700">Are you considering investor perks?</label>
@@ -297,7 +423,7 @@
         </div>
 
         <div class="flex justify-between pt-2">
-          <a href="/onboarding/new-customer/4">
+          <a href="/onboarding/new-customer/hub">
             <Button semantic="neutral" label="← Back" />
           </a>
           <a href="/onboarding/new-customer/hub">
@@ -312,7 +438,7 @@
   {#if $annotationsVisible}
     <AnnotationPanel
       screenNum={5}
-      screenTitle="Intake: Offering Structure (AI pre-populated)"
+      screenTitle="Offering Setup: Configure Your Offering"
       {annotations}
       {painPoint}
     />

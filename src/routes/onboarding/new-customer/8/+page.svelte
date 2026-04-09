@@ -1,6 +1,6 @@
 <script lang="ts">
   import AnnotationPanel from '../../AnnotationPanel.svelte';
-  import {annotationsVisible} from '../../prototypeStore';
+  import {annotationsVisible, stripeConnectComplete} from '../../prototypeStore';
   import type {AnnotationEntry} from '../../prototypeStore';
   import {Button} from 'Catalyst/components/Button';
   import {SectionNotice} from 'Catalyst/components/SectionNotice';
@@ -53,6 +53,56 @@
     steps[0].complete = true;
     steps = [...steps];
   }
+
+  // Confetti — deposit success
+  // PROTOTYPE ONLY
+  type Shape = 'square' | 'circle';
+  type Particle = {tx: number; ty: number; r: number; color: string; size: number; shape: Shape; delay: number};
+  const particles: Particle[] = [
+    {tx:  -90, ty:  -70, r:  200, color: '#10b981', size: 7, shape: 'square', delay:   0},
+    {tx:  100, ty:  -60, r: -160, color: '#6366f1', size: 5, shape: 'circle', delay:  40},
+    {tx:  -50, ty: -110, r:  280, color: '#f59e0b', size: 6, shape: 'square', delay:  80},
+    {tx:   70, ty: -100, r: -120, color: '#10b981', size: 4, shape: 'circle', delay:  20},
+    {tx: -120, ty:  -20, r:  150, color: '#8b5cf6', size: 5, shape: 'square', delay:  60},
+    {tx:  130, ty:  -15, r: -200, color: '#6366f1', size: 7, shape: 'circle', delay: 100},
+    {tx:  -30, ty: -130, r:  240, color: '#f59e0b', size: 4, shape: 'square', delay: 130},
+    {tx:   50, ty: -120, r: -150, color: '#10b981', size: 6, shape: 'circle', delay:  70},
+    {tx: -140, ty:   30, r:  180, color: '#6366f1', size: 5, shape: 'square', delay:  30},
+    {tx:  150, ty:   35, r: -100, color: '#8b5cf6', size: 6, shape: 'circle', delay: 110},
+    {tx:  -80, ty:   80, r:  130, color: '#f59e0b', size: 4, shape: 'square', delay:  90},
+    {tx:   90, ty:   70, r: -220, color: '#10b981', size: 7, shape: 'circle', delay:  50},
+    {tx:  -20, ty:  130, r:  170, color: '#6366f1', size: 5, shape: 'square', delay: 140},
+    {tx:   30, ty:  120, r:  -90, color: '#8b5cf6', size: 4, shape: 'circle', delay:  15},
+    {tx: -160, ty:  -40, r:  210, color: '#f59e0b', size: 6, shape: 'square', delay:  75},
+  ];
+
+  // Deposit verification animation
+  type DepositJob = {label: string; result: string; done: boolean; ms: number};
+  let verifyingDeposits = false;
+  let depositsDone = false;
+  let depositJobs: DepositJob[] = [];
+
+  function verifyDeposits() {
+    verifyingDeposits = true;
+    depositsDone = false;
+    depositJobs = [
+      {label: 'Checking deposit amounts against Stripe records…', result: 'Amounts matched',             done: false, ms: 900},
+      {label: 'Confirming account ownership…',                    result: 'Acme Corp — account owner confirmed', done: false, ms: 1800},
+      {label: 'Activating payout account…',                      result: 'Payout account active',      done: false, ms: 2700},
+    ];
+    depositJobs.forEach((job, i) => {
+      setTimeout(() => {
+        depositJobs[i].done = true;
+        depositJobs = [...depositJobs];
+        if (depositJobs.every((j) => j.done)) {
+          depositsDone = true;
+          steps[2].complete = true;
+          steps = [...steps];
+          stripeConnectComplete.set(true);
+        }
+      }, job.ms);
+    });
+  }
 </script>
 
 <div class="flex h-full overflow-hidden">
@@ -101,9 +151,9 @@
               >
             </div>
             {#if i < steps.length - 1}
-              <div
-                class="mx-2 h-0.5 flex-1 mb-4 {step.complete ? 'bg-green-400' : 'bg-gray-200'}"
-              ></div>
+              <div class="mx-2 h-0.5 flex-1 mb-4 relative bg-gray-200 overflow-hidden">
+                <div class="absolute inset-y-0 left-0 bg-green-400 transition-all duration-500 ease-in-out {step.complete ? 'w-full' : 'w-0'}"></div>
+              </div>
             {/if}
           </div>
         {/each}
@@ -417,44 +467,77 @@
 
           <div class="flex justify-end gap-3">
             <Button semantic="neutral" label="← Back" on:click={() => { currentStep = 1; steps[0].complete = false; steps = [...steps]; }} />
-            <Button semantic="brand" label="Connect bank account →" on:click={() => { currentStep = 3; }} />
+            <Button semantic="brand" label="Connect bank account →" on:click={() => { currentStep = 3; steps[1].complete = true; steps = [...steps]; }} />
           </div>
         {:else if currentStep === 3}
           <!-- Step 3: Micro-deposit verification -->
-          <SectionNotice
-            semantic="info"
-            title="Micro-deposits sent to your account"
-            message="Stripe sent two small deposits to your Acme Corp checking account. Check your bank statement and enter the amounts below to complete verification."
-          />
-
-          <div class="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">
-            <p class="text-sm font-medium text-gray-700">
-              Stripe sent two deposits on <strong>April 8, 2026</strong>. Enter the exact amounts:
-            </p>
-            <div class="grid grid-cols-2 gap-4">
-              <TextInput label="First deposit amount" placeholder="$0.XX" />
-              <TextInput label="Second deposit amount" placeholder="$0.XX" />
+          {#if verifyingDeposits}
+            <!-- Deposit verification in progress / success -->
+            <div class="flex flex-col items-center gap-4 py-8 text-center">
+              {#if depositsDone}
+                <div class="relative flex items-center justify-center">
+                  <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    {#each particles as p}
+                      <div
+                        class="confetti-particle {p.shape === 'circle' ? 'rounded-full' : 'rounded-sm'}"
+                        style="width:{p.size}px;height:{p.size}px;background-color:{p.color};--tx:{p.tx}px;--ty:{p.ty}px;--r:{p.r}deg;animation-delay:{p.delay}ms;"
+                      ></div>
+                    {/each}
+                  </div>
+                  <span class="material-symbols-outlined text-5xl text-green-500">check_circle</span>
+                </div>
+                <div>
+                  <h2 class="text-lg font-semibold text-gray-900">Payout account verified</h2>
+                  <p class="mt-1 text-sm text-gray-500">Your Stripe Connect account is active. Investor funds will be paid out to your Acme Corp checking account after your offering closes.</p>
+                </div>
+<a
+                  href="/onboarding/new-customer/hub"
+                  class="mt-2 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 transition-colors"
+                >
+                  Return to Onboarding Hub
+                </a>
+              {:else}
+                <div class="h-8 w-8 animate-spin rounded-full border-2 border-gray-200 border-t-indigo-500"></div>
+                <div>
+                  <h2 class="text-base font-semibold text-gray-900">Verifying deposits…</h2>
+                  <p class="mt-1 text-sm text-gray-500">Confirming the amounts against Stripe's records.</p>
+                </div>
+              {/if}
             </div>
-            <p class="text-xs text-gray-500">
-              Deposits typically appear within 1–2 business days. If you don't see them, check your
-              bank's pending transactions.
-            </p>
-          </div>
+          {:else}
+            <SectionNotice
+              semantic="info"
+              title="Micro-deposits sent to your account"
+              message="Stripe sent two small deposits to your Acme Corp checking account. Check your bank statement and enter the amounts below to complete verification."
+            />
 
-          <!-- Reminder set confirmation -->
-          <div
-            class="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2.5 text-xs text-green-700"
-          >
-            <span class="material-symbols-outlined text-base text-green-500">notifications_active</span>
-            <span
-              >Reminder set for April 10 — we'll prompt you to return and confirm the deposits.</span
+            <div class="rounded-xl border border-gray-200 bg-gray-50 p-5 space-y-4">
+              <p class="text-sm font-medium text-gray-700">
+                Stripe sent two deposits on <strong>April 8, 2026</strong>. Enter the exact amounts:
+              </p>
+              <div class="grid grid-cols-2 gap-4">
+                <TextInput label="First deposit amount" placeholder="$0.XX" />
+                <TextInput label="Second deposit amount" placeholder="$0.XX" />
+              </div>
+              <p class="text-xs text-gray-500">
+                Deposits typically appear within 1–2 business days. If you don't see them, check your
+                bank's pending transactions.
+              </p>
+            </div>
+
+            <!-- Reminder set confirmation -->
+            <div
+              class="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2.5 text-xs text-green-700"
             >
-          </div>
+              <span class="material-symbols-outlined text-base text-green-500">notifications_active</span>
+              <span>Reminder set for April 10 — we'll prompt you to return and confirm the deposits.</span>
+            </div>
 
-          <div class="flex justify-end gap-3">
-            <Button semantic="neutral" label="I'll do this later" />
-            <Button semantic="brand" label="Verify deposits" />
-          </div>
+            <div class="flex justify-end gap-3">
+              <Button semantic="neutral" label="I'll do this later" />
+              <Button semantic="brand" label="Verify deposits" on:click={verifyDeposits} />
+            </div>
+          {/if}
         {/if}
       </div>
     </div>
@@ -469,3 +552,16 @@
     />
   {/if}
 </div>
+
+<style>
+  @keyframes confetti-burst {
+    0%   { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+    70%  { opacity: 0.85; }
+    100% { transform: translate(var(--tx), var(--ty)) rotate(var(--r)) scale(0.3); opacity: 0; }
+  }
+
+  .confetti-particle {
+    position: absolute;
+    animation: confetti-burst 2.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+</style>

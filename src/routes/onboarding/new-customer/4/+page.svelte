@@ -9,10 +9,9 @@
   const annotations: AnnotationEntry[] = [
     {solution: 'AI document intelligence pipeline (ingestion → pre-population → Form C draft)', rank: 3,     theme: 2, complexity: 'High'},
     {solution: 'Embedded document upload in portal',                                             rank: 1,     theme: 1, complexity: 'Medium', beta: true},
-    {solution: 'Brand asset intake routing + format guidance',                                   rank: 'N/A', theme: 2, complexity: 'Low'},
   ];
   const painPoint =
-    'Documents uploaded multiple times across phases (intake, DD, Form C) for the same content; AI extraction has no home in the current flow — issuers are never given the opportunity to provide documents upfront.';
+    'Documents uploaded multiple times across phases; AI extraction has no home in the current flow — issuers are never given the opportunity to provide company documents upfront.';
 
   type UploadState = 'idle' | 'uploading' | 'extracting' | 'done';
 
@@ -28,7 +27,7 @@
     visibleFields: number;
   };
 
-  // PROTOTYPE ONLY — all zones start idle so the full flow is demonstrable
+  // PROTOTYPE ONLY — company document only; pitch deck and term sheet move to Phase 2 (offering setup)
   let zones: Zone[] = [
     {
       id: 'aoi',
@@ -41,49 +40,19 @@
       uploadProgress: 0,
       visibleFields: 0,
     },
-    {
-      id: 'pitch',
-      label: 'Prior pitch deck',
-      required: false,
-      hint: 'Helps our team understand your company story, investor audience, and raise goals',
-      fields: ['Community: 4,200 LinkedIn · 8,100 Instagram', 'Roadmap Q3 2026: Series A', 'Founded 2021 · 12 FTEs'],
-      state: 'idle',
-      filename: '',
-      uploadProgress: 0,
-      visibleFields: 0,
-    },
-    {
-      id: 'termsheet',
-      label: 'Draft term sheet or subscription agreement',
-      required: false,
-      hint: 'Helps us understand your offering structure before the intake review',
-      fields: ['Security type: Convertible Note', 'Minimum investment: $500'],
-      state: 'idle',
-      filename: '',
-      uploadProgress: 0,
-      visibleFields: 0,
-    },
   ];
 
-  // Per-zone file bindings for FileDropZone
-  let aoiFile:       File | null = null;
-  let pitchFile:     File | null = null;
-  let termsheetFile: File | null = null;
+  let aoiFile: File | null = null;
 
-  // Trigger simulation when a file is selected
-  $: if (aoiFile)       simulateUpload('aoi',       aoiFile.name);
-  $: if (pitchFile)     simulateUpload('pitch',     pitchFile.name);
-  $: if (termsheetFile) simulateUpload('termsheet', termsheetFile.name);
+  $: if (aoiFile) simulateUpload('aoi', aoiFile.name);
 
   function simulateUpload(id: string, filename: string) {
     const idx = zones.findIndex((z) => z.id === id);
     if (idx < 0 || zones[idx].state !== 'idle') return;
 
-    // Start upload
-    zones[idx] = {...zones[idx], state: 'uploading', filename: filename, uploadProgress: 0};
+    zones[idx] = {...zones[idx], state: 'uploading', filename, uploadProgress: 0};
     zones = [...zones];
 
-    // Animate upload progress bar
     let progress = 0;
     const tick = setInterval(() => {
       progress += Math.random() * 18 + 7;
@@ -93,12 +62,10 @@
         zones[idx] = {...zones[idx], uploadProgress: 100};
         zones = [...zones];
 
-        // Transition to extraction
         setTimeout(() => {
           zones[idx] = {...zones[idx], state: 'extracting', visibleFields: 0};
           zones = [...zones];
 
-          // Reveal fields one by one
           const total = zones[idx].fields.length;
           let revealed = 0;
           const fieldTick = setInterval(() => {
@@ -129,12 +96,12 @@
     <div class="sticky top-0 z-10 border-b border-gray-200 bg-white px-8 py-4">
       <div class="flex items-center gap-3">
         <div>
-          <h1 class="text-xl font-semibold text-gray-900">Upload your documents</h1>
-          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Step 3 of 5</p>
+          <h1 class="text-xl font-semibold text-gray-900">Upload company documents</h1>
+          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Company setup · Step 3 of 3</p>
         </div>
         <div class="ml-auto flex items-center gap-1.5">
-          {#each [1, 2, 3, 4, 5] as step}
-            <div class="h-1.5 w-8 rounded-full {step <= 3 ? 'bg-indigo-600' : 'bg-gray-200'}"></div>
+          {#each [1, 2, 3] as step}
+            <div class="h-1.5 w-8 rounded-full bg-indigo-600"></div>
           {/each}
         </div>
       </div>
@@ -144,10 +111,9 @@
       <div class="mb-6 flex items-start gap-3 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
         <span class="material-symbols-outlined mt-0.5 text-xl text-indigo-400">upload_file</span>
         <div>
-          <p class="text-sm font-semibold text-indigo-900">Get ahead by uploading now</p>
+          <p class="text-sm font-semibold text-indigo-900">Required to verify your company</p>
           <p class="mt-0.5 text-xs text-indigo-700">
-            The sooner we have these, the sooner your raise goes live. Upload what you have now and
-            we'll take it from there.
+            We'll extract your entity details and use this to build your company profile. Offering-specific documents (pitch deck, term sheet) are collected in the next phase.
           </p>
         </div>
       </div>
@@ -160,20 +126,14 @@
                 ? 'border-green-200 bg-green-50/20'
                 : zone.state === 'extracting'
                   ? 'border-indigo-200 bg-indigo-50/20'
-                  : zone.required
-                    ? 'border-gray-200 bg-white'
-                    : 'border-dashed border-gray-200 bg-gray-50/50'}"
+                  : 'border-gray-200 bg-white'}"
           >
             <div class="p-5">
-              <!-- Header: always visible -->
               <div class="flex items-start gap-2">
                 <div class="flex-1">
                   <div class="flex items-center gap-2">
                     <p class="text-sm font-semibold text-gray-900">{zone.label}</p>
-                    <Badge
-                      semantic={zone.required ? BadgeColor.INFO : BadgeColor.NEUTRAL}
-                      label={zone.required ? 'Required' : 'Optional'}
-                    />
+                    <Badge semantic={BadgeColor.INFO} label="Required" />
                   </div>
                   <p class="mt-0.5 text-xs text-gray-500">{zone.hint}</p>
                 </div>
@@ -182,21 +142,11 @@
                 {/if}
               </div>
 
-              <!-- State-dependent body -->
               <div class="mt-4">
-
                 {#if zone.state === 'idle'}
-                  <!-- FileDropZone — opens real OS file picker; selection triggers simulation -->
-                  {#if zone.id === 'aoi'}
-                    <FileDropZone bind:file={aoiFile} accept=".pdf,.doc,.docx" hint="PDF, DOC up to 50 MB" />
-                  {:else if zone.id === 'pitch'}
-                    <FileDropZone bind:file={pitchFile} accept=".pdf,.ppt,.pptx" hint="PDF, PPTX up to 50 MB" />
-                  {:else}
-                    <FileDropZone bind:file={termsheetFile} accept=".pdf,.doc,.docx" hint="PDF, DOC up to 50 MB" />
-                  {/if}
+                  <FileDropZone bind:file={aoiFile} accept=".pdf,.doc,.docx" hint="PDF, DOC up to 50 MB" />
 
                 {:else if zone.state === 'uploading'}
-                  <!-- Upload progress -->
                   <div class="rounded-lg border border-gray-100 bg-white p-4">
                     <div class="flex items-center gap-2.5">
                       <span class="material-symbols-outlined text-base text-gray-400">description</span>
@@ -213,7 +163,6 @@
                   </div>
 
                 {:else if zone.state === 'extracting'}
-                  <!-- Field extraction — chips appear one by one -->
                   <div class="rounded-lg border border-indigo-100 bg-white p-4">
                     <div class="flex items-center justify-between gap-2">
                       <div class="flex items-center gap-2">
@@ -238,7 +187,6 @@
                   </div>
 
                 {:else if zone.state === 'done'}
-                  <!-- Done -->
                   <div class="rounded-lg border border-green-100 bg-white p-4">
                     <div class="flex items-center gap-2">
                       <span class="material-symbols-outlined text-base text-green-500">check_circle</span>
@@ -247,7 +195,6 @@
                     </div>
                   </div>
                 {/if}
-
               </div>
             </div>
           </div>
@@ -258,8 +205,8 @@
         <a href="/onboarding/new-customer/3">
           <Button semantic="neutral" label="← Back" />
         </a>
-        <a href="/onboarding/new-customer/5">
-          <Button semantic={allRequired ? 'brand' : 'neutral'} label="Continue to offering structure →" />
+        <a href="/onboarding/new-customer/hub">
+          <Button semantic={allRequired ? 'brand' : 'neutral'} label="Complete company setup →" />
         </a>
       </div>
     </div>

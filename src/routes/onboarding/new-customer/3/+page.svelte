@@ -38,10 +38,10 @@
       <div class="flex items-center gap-3">
         <div>
           <h1 class="text-xl font-semibold text-gray-900">Who should we work with?</h1>
-          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Step 2 of 5</p>
+          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Company setup · Step 2 of 3</p>
         </div>
         <div class="ml-auto flex items-center gap-1.5">
-          {#each [1, 2, 3, 4, 5] as step}
+          {#each [1, 2, 3] as step}
             <div class="h-1.5 w-8 rounded-full {step <= 2 ? 'bg-indigo-600' : 'bg-gray-200'}"></div>
           {/each}
         </div>

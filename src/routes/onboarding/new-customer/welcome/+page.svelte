@@ -67,24 +67,19 @@
     steps: number;
     locked: boolean;
     path: string;
+    group: 'company' | 'offering';
   };
 
+  // PROTOTYPE ONLY — offering setup tiles are locked until company setup is complete
   const groups: Group[] = [
     {
       title: "Let's get started",
-      description: 'Tell us about your company, team, documents, and offering structure.',
+      description: 'Tell us about your company, your team, and upload your articles of incorporation.',
       icon: 'rocket_launch',
-      steps: 4,
+      steps: 3,
       locked: false,
       path: '/onboarding/new-customer/2',
-    },
-    {
-      title: 'Set up your account',
-      description: 'Connect your payout account so funds can flow on close day.',
-      icon: 'account_balance',
-      steps: 1,
-      locked: true,
-      path: '/onboarding/new-customer/8',
+      group: 'company',
     },
     {
       title: 'Due diligence',
@@ -93,6 +88,25 @@
       steps: 1,
       locked: true,
       path: '/onboarding/new-customer/9',
+      group: 'company',
+    },
+    {
+      title: 'Set up your payment account',
+      description: 'Connect your payout account so funds can flow on close day.',
+      icon: 'account_balance',
+      steps: 1,
+      locked: true,
+      path: '/onboarding/new-customer/8',
+      group: 'company',
+    },
+    {
+      title: 'Configure your offering',
+      description: 'Set your offering terms, upload your term sheet, and confirm structure.',
+      icon: 'tune',
+      steps: 1,
+      locked: true,
+      path: '/onboarding/new-customer/5',
+      group: 'offering',
     },
     {
       title: 'Creative & strategy',
@@ -101,6 +115,7 @@
       steps: 1,
       locked: true,
       path: '#',
+      group: 'offering',
     },
     {
       title: 'Filings',
@@ -109,6 +124,7 @@
       steps: 2,
       locked: true,
       path: '/onboarding/new-customer/10',
+      group: 'offering',
     },
     {
       title: 'Pre-launch',
@@ -117,8 +133,12 @@
       steps: 1,
       locked: true,
       path: '/onboarding/new-customer/12',
+      group: 'offering',
     },
   ];
+
+  $: companyGroups  = groups.filter((g) => g.group === 'company');
+  $: offeringGroups = groups.filter((g) => g.group === 'offering');
 </script>
 
 <div class="h-full overflow-auto bg-white">
@@ -177,66 +197,83 @@
         ? 'opacity-100 translate-y-0'
         : 'opacity-0 translate-y-5'}"
     >
-      <p class="mb-6 text-center text-sm text-gray-400">
-        Complete each section below to get ready for launch day.
+      <p class="mb-8 text-center text-sm text-gray-400">
+        Start by setting up your company profile, then configure your offering and prepare for launch.
       </p>
 
-      <div class="grid grid-cols-3 gap-4">
-        {#each groups as group, i}
-          <div
-            class="relative flex flex-col rounded-xl border p-5 transition-all duration-500 ease-out {group.locked
-              ? 'border-gray-100 bg-gray-50/60 opacity-55'
-              : 'border-indigo-200 bg-indigo-50 shadow-sm'}"
-            style="transition-delay:{i * 70}ms"
-          >
-            <!-- Lock badge with CSS tooltip -->
-            {#if group.locked}
+      <!-- ── Company Setup ── -->
+      <div class="mb-6">
+        <div class="mb-3 flex items-center gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Company Setup</span>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          {#each companyGroups as group, i}
+            <div
+              class="relative flex flex-col rounded-xl border p-5 transition-all duration-500 ease-out {group.locked
+                ? 'border-gray-300 bg-gray-50/60 opacity-55'
+                : 'border-indigo-200 bg-indigo-50 shadow-sm'}"
+              style="transition-delay:{i * 70}ms"
+            >
+              {#if group.locked}
+                <div class="group/lock absolute right-3 top-3 cursor-default">
+                  <span class="material-symbols-outlined text-sm text-gray-400">lock</span>
+                  <div class="invisible group-hover/lock:visible pointer-events-none absolute bottom-full right-0 mb-1.5 whitespace-nowrap rounded bg-gray-800 px-2 py-1.5 text-xs text-white shadow-lg">
+                    Complete "Let's get started" to unlock
+                  </div>
+                </div>
+              {/if}
+
+              <span class="material-symbols-outlined text-2xl {group.locked ? 'text-gray-400' : 'text-indigo-500'}">{group.icon}</span>
+              <h3 class="mt-3 text-sm font-semibold {group.locked ? 'text-gray-500' : 'text-gray-900'}">{group.title}</h3>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed {group.locked ? 'text-gray-400' : 'text-gray-600'}">{group.description}</p>
+              <p class="mt-3 text-xs {group.locked ? 'text-gray-400' : 'text-indigo-500'}">
+                {group.steps} {group.steps === 1 ? 'step' : 'steps'}
+              </p>
+
+              {#if !group.locked}
+                <div class="mt-4">
+                  <a href={group.path}>
+                    <Button semantic="brand" label="Begin →" />
+                  </a>
+                </div>
+              {/if}
+            </div>
+          {/each}
+        </div>
+      </div>
+
+      <!-- ── Offering Setup ── -->
+      <div>
+        <div class="mb-3 flex items-center gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Offering Setup</span>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="grid grid-cols-4 gap-4">
+          {#each offeringGroups as group, i}
+            <div
+              class="relative flex flex-col rounded-xl border p-5 transition-all duration-500 ease-out border-gray-300 bg-gray-50/60 opacity-55"
+              style="transition-delay:{(companyGroups.length + i) * 70}ms"
+            >
               <div class="group/lock absolute right-3 top-3 cursor-default">
                 <span class="material-symbols-outlined text-sm text-gray-400">lock</span>
                 <div class="invisible group-hover/lock:visible pointer-events-none absolute bottom-full right-0 mb-1.5 whitespace-nowrap rounded bg-gray-800 px-2 py-1.5 text-xs text-white shadow-lg">
-                  Complete "Let's get started" first
+                  Complete company setup to unlock
                 </div>
               </div>
-            {/if}
 
-            <!-- Icon -->
-            <span
-              class="material-symbols-outlined text-2xl {group.locked
-                ? 'text-gray-400'
-                : 'text-indigo-500'}"
-            >{group.icon}</span>
-
-            <!-- Title -->
-            <h3
-              class="mt-3 text-sm font-semibold {group.locked ? 'text-gray-500' : 'text-gray-900'}"
-            >{group.title}</h3>
-
-            <!-- Description -->
-            <p
-              class="mt-1.5 flex-1 text-xs leading-relaxed {group.locked
-                ? 'text-gray-400'
-                : 'text-gray-600'}"
-            >{group.description}</p>
-
-            <!-- Step count -->
-            <p class="mt-3 text-xs {group.locked ? 'text-gray-400' : 'text-indigo-500'}">
-              {group.steps}
-              {group.steps === 1 ? 'step' : 'steps'}
-            </p>
-
-            <!-- CTA — active card only -->
-            {#if !group.locked}
-              <div class="mt-4">
-                <a href={group.path}>
-                  <Button semantic="brand" label="Begin →" />
-                </a>
-              </div>
-            {/if}
-          </div>
-        {/each}
+              <span class="material-symbols-outlined text-2xl text-gray-400">{group.icon}</span>
+              <h3 class="mt-3 text-sm font-semibold text-gray-500">{group.title}</h3>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-gray-400">{group.description}</p>
+              <p class="mt-3 text-xs text-gray-400">
+                {group.steps} {group.steps === 1 ? 'step' : 'steps'}
+              </p>
+            </div>
+          {/each}
+        </div>
       </div>
-    </div>
 
+    </div>
   </div>
 </div>
 

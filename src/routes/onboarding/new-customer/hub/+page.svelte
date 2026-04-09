@@ -2,7 +2,7 @@
   import {onMount} from 'svelte';
   import {get} from 'svelte/store';
   import {Button} from 'Catalyst/components/Button';
-  import {hubAnimationPlayed} from '../../prototypeStore';
+  import {hubAnimationPlayed, stripeConnectComplete} from '../../prototypeStore';
 
   let showHeader = false;
   let showSubtitle = false;
@@ -53,64 +53,92 @@
     title: string;
     description: string;
     icon: string;
-    steps: number;
+    progressLabel: string;
     complete: boolean;
     path: string;
+    group: 'company' | 'offering';
   };
 
-  const groups: Group[] = [
+  // Ordered so recommendedNextIndex (first incomplete) naturally falls to
+  // "Configure your offering" immediately after Phase 1 completion.
+  let groups: Group[] = [
     {
       title: "Let's get started",
-      description: 'Company details, team contacts, documents, and offering structure.',
+      description: 'Company details, team contacts, and articles of incorporation.',
       icon: 'rocket_launch',
-      steps: 4,
+      progressLabel: '3 of 3 steps',
       complete: true,
       path: '/onboarding/new-customer/2',
+      group: 'company',
     },
     {
-      title: 'Set up your account',
-      description: 'Connect your payout account so funds can flow on close day.',
-      icon: 'account_balance',
-      steps: 1,
+      title: 'Configure your offering',
+      description: 'Set your offering terms, upload your term sheet, and confirm structure.',
+      icon: 'tune',
+      progressLabel: '0 of 1 steps completed',
       complete: false,
-      path: '/onboarding/new-customer/8',
+      path: '/onboarding/new-customer/5',
+      group: 'offering',
     },
     {
       title: 'Due diligence',
       description: 'Upload your corporate and financial documents for BD review.',
       icon: 'find_in_page',
-      steps: 1,
+      progressLabel: '5 documents remaining',
       complete: false,
       path: '/onboarding/new-customer/9',
+      group: 'company',
+    },
+    {
+      title: 'Set up your payment account',
+      description: 'Connect your payout account so funds can flow on close day.',
+      icon: 'account_balance',
+      progressLabel: '0 of 1 steps completed',
+      complete: false,
+      path: '/onboarding/new-customer/8',
+      group: 'company',
     },
     {
       title: 'Creative & strategy',
       description: 'Set up your brand assets, landing page, and investor communications.',
       icon: 'palette',
-      steps: 1,
+      progressLabel: '0 of 1 steps completed',
       complete: false,
       path: '#',
+      group: 'offering',
     },
     {
       title: 'Filings',
       description: 'Complete your BIP form and AI-assisted Form C draft.',
       icon: 'description',
-      steps: 2,
+      progressLabel: '0 of 2 steps completed',
       complete: false,
       path: '/onboarding/new-customer/10',
+      group: 'offering',
     },
     {
       title: 'Pre-launch',
       description: 'Test your portal end-to-end before going live to investors.',
       icon: 'checklist',
-      steps: 1,
+      progressLabel: '0 of 1 steps completed',
       complete: false,
       path: '/onboarding/new-customer/12',
+      group: 'offering',
     },
   ];
 
+  $: {
+    const idx = groups.findIndex((g) => g.title === 'Set up your payment account');
+    if (idx >= 0) groups[idx] = {...groups[idx], complete: $stripeConnectComplete};
+    groups = [...groups];
+  }
+
+  $: companyGroups  = groups.filter((g) => g.group === 'company');
+  $: offeringGroups = groups.filter((g) => g.group === 'offering');
+
   $: completeSections = groups.filter((g) => g.complete).length;
   $: progressPct = Math.round((completeSections / groups.length) * 100);
+  $: recommendedNextIndex = groups.findIndex((g) => !g.complete);
 </script>
 
 <div class="h-full overflow-auto bg-white">
@@ -149,7 +177,7 @@
           : 'opacity-0 translate-y-3'}"
       >
         <h1 class="text-3xl font-bold tracking-tight text-gray-900">
-          Thank you for providing this info.
+          Company setup complete.
         </h1>
       </div>
 
@@ -160,7 +188,7 @@
           : 'opacity-0 translate-y-3'}"
       >
         <p class="text-base text-gray-500">
-          Let's get your raise live!
+          Now let's configure your offering.
         </p>
       </div>
     </div>
@@ -173,7 +201,7 @@
     >
 
       <!-- Launch date + progress -->
-      <div class="mb-6 flex items-center gap-6 rounded-xl border border-gray-200 bg-white px-6 py-4">
+      <div class="mb-8 flex items-center gap-6 rounded-xl border border-gray-200 bg-white px-6 py-4">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-base text-gray-400">calendar_today</span>
           <span class="text-sm text-gray-500">Projected launch</span>
@@ -191,55 +219,104 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-4">
-        {#each groups as group, i}
-          <div
-            class="relative flex flex-col rounded-xl border p-5 shadow-sm transition-all duration-700 ease-out {group.complete ? 'border-green-200 bg-green-50/60' : 'border-indigo-200 bg-indigo-50'}"
-            style="transition-delay:{i * 70}ms"
-          >
-            <!-- Recommended next tag -->
-            {#if i === 1}
-              <div class="absolute right-0 top-0 flex items-center gap-1 rounded-bl-lg rounded-tr-xl px-2.5 py-1 text-[10px] font-semibold text-white" style="background-color: #29a197;">
-                <span class="material-symbols-outlined text-[10px] leading-none">arrow_circle_right</span>
-                Recommended next
-              </div>
-            {/if}
-
-            <!-- Complete indicator -->
-            {#if group.complete}
-              <div class="absolute right-3 top-3">
-                <span class="material-symbols-outlined text-lg text-green-500">check_circle</span>
-              </div>
-            {/if}
-
-            <!-- Icon -->
-            <span class="material-symbols-outlined text-2xl text-indigo-500">{group.icon}</span>
-
-            <!-- Title -->
-            <h3 class="mt-3 text-sm font-semibold text-gray-900">{group.title}</h3>
-
-            <!-- Description -->
-            <p class="mt-1.5 flex-1 text-xs leading-relaxed text-gray-600">{group.description}</p>
-
-            <!-- Step count -->
-            <p class="mt-3 text-xs text-indigo-500">
-              {group.steps} {group.steps === 1 ? 'step' : 'steps'}
-            </p>
-
-            <!-- CTA -->
-            <div class="mt-4 flex items-center gap-2">
-              {#if group.complete}
-                <a href={group.path}>
-                  <Button semantic="neutral" label="Edit" />
-                </a>
-              {:else}
-                <a href={group.path}>
-                  <Button semantic="brand" label="Begin →" />
-                </a>
+      <!-- ── Company Setup ── -->
+      <div class="mb-6">
+        <div class="mb-3 flex items-center gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Company Setup</span>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-4">
+          {#each companyGroups as group, i}
+            {@const flatIdx = groups.indexOf(group)}
+            <div
+              class="relative flex flex-col rounded-xl border p-5 shadow-sm transition-all duration-700 ease-out {group.complete ? 'border-green-200 bg-green-50/60' : 'border-indigo-200 bg-indigo-50'}"
+              style="transition-delay:{i * 70}ms"
+            >
+              {#if flatIdx === recommendedNextIndex}
+                <div class="absolute right-0 top-0 flex items-center gap-1 rounded-bl-lg rounded-tr-xl px-2.5 py-1 text-[10px] font-semibold text-white" style="background-color: #29a197;">
+                  <span class="material-symbols-outlined text-[10px] leading-none">arrow_circle_right</span>
+                  Recommended next
+                </div>
               {/if}
+
+              {#if group.complete}
+                <div class="absolute right-3 top-3">
+                  <span class="material-symbols-outlined text-lg text-green-500">check_circle</span>
+                </div>
+              {/if}
+
+              <span class="material-symbols-outlined text-2xl text-indigo-500">{group.icon}</span>
+              <h3 class="mt-3 text-sm font-semibold text-gray-900">{group.title}</h3>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-gray-600">{group.description}</p>
+
+              {#if !group.complete}
+                <p class="mt-3 text-xs text-indigo-500">{group.progressLabel}</p>
+              {/if}
+
+              <div class="mt-4 flex items-center gap-2">
+                {#if group.complete}
+                  <a href={group.path}>
+                    <Button style="outlined" semantic="neutral" label="Edit" />
+                  </a>
+                {:else}
+                  <a href={group.path}>
+                    <Button semantic="brand" label="Begin →" />
+                  </a>
+                {/if}
+              </div>
             </div>
-          </div>
-        {/each}
+          {/each}
+        </div>
+      </div>
+
+      <!-- ── Offering Setup ── -->
+      <div>
+        <div class="mb-3 flex items-center gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Offering Setup</span>
+          <div class="flex-1 border-t border-gray-100"></div>
+        </div>
+        <div class="grid grid-cols-4 gap-4">
+          {#each offeringGroups as group, i}
+            {@const flatIdx = groups.indexOf(group)}
+            <div
+              class="relative flex flex-col rounded-xl border p-5 shadow-sm transition-all duration-700 ease-out {group.complete ? 'border-green-200 bg-green-50/60' : 'border-indigo-200 bg-indigo-50'}"
+              style="transition-delay:{(companyGroups.length + i) * 70}ms"
+            >
+              {#if flatIdx === recommendedNextIndex}
+                <div class="absolute right-0 top-0 flex items-center gap-1 rounded-bl-lg rounded-tr-xl px-2.5 py-1 text-[10px] font-semibold text-white" style="background-color: #29a197;">
+                  <span class="material-symbols-outlined text-[10px] leading-none">arrow_circle_right</span>
+                  Recommended next
+                </div>
+              {/if}
+
+              {#if group.complete}
+                <div class="absolute right-3 top-3">
+                  <span class="material-symbols-outlined text-lg text-green-500">check_circle</span>
+                </div>
+              {/if}
+
+              <span class="material-symbols-outlined text-2xl text-indigo-500">{group.icon}</span>
+              <h3 class="mt-3 text-sm font-semibold text-gray-900">{group.title}</h3>
+              <p class="mt-1.5 flex-1 text-xs leading-relaxed text-gray-600">{group.description}</p>
+
+              {#if !group.complete}
+                <p class="mt-3 text-xs text-indigo-500">{group.progressLabel}</p>
+              {/if}
+
+              <div class="mt-4 flex items-center gap-2">
+                {#if group.complete}
+                  <a href={group.path}>
+                    <Button style="outlined" semantic="neutral" label="Edit" />
+                  </a>
+                {:else}
+                  <a href={group.path}>
+                    <Button semantic="brand" label="Begin →" />
+                  </a>
+                {/if}
+              </div>
+            </div>
+          {/each}
+        </div>
       </div>
 
       <!-- Link to detailed launchpad -->
