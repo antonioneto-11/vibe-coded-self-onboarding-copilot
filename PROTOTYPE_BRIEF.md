@@ -1,7 +1,7 @@
 # Self-Service Onboarding — Prototype Brief
 **For:** Claude Code session building the interactive prototype
 **Owner:** Richard Strauss, Product Lead
-**Date:** April 2026
+**Date:** April 8, 2026
 **Purpose:** Stakeholder value alignment + engineering effort scoping for HL solutioning
 
 ---
@@ -28,6 +28,8 @@ There are two onboarding paths:
 - **New Customer** — first-time issuer, full onboarding, ~60-day target
 - **Re-raise** — returning issuer launching a subsequent offering, delta-only, ~30–45-day target
 
+> **Note:** E-signature integration has been removed from the solution matrix (premise invalidated April 6, 2026) and does not appear in any screen.
+
 ---
 
 ## 3. Reference Files — Read These First
@@ -39,14 +41,20 @@ Before writing any code, read these files. They are the source of truth for what
 
 Both files are in the same directory as this brief. The solution tags (✨ new capability, 🤖 AI-powered, ⚡ automated, 🔄 carried forward, 🧪 currently in beta) directly map to what each screen needs to show. The 🧪 beta tag indicates solutions already being actively tested in the product — these should be framed as "in progress" rather than purely future-state in the prototype.
 
+> **Flow note:** The prototype is structured as a journey walkthrough, not a solution gallery. Screens 1–6 form the intake wizard that an issuer completes before arriving at the Launchpad (Screen 7). Solutions surface at the moment they naturally occur in the flow — they are not isolated feature demos.
+
 ---
 
 ## 4. Prototype Structure & Navigation
 
 The prototype has a **top-level navigation shell** that lets reviewers:
-1. Switch between **Issuer View** and **IM View**
-2. Switch between **New Customer** and **Re-raise** paths (within Issuer View)
-3. Jump directly to any of the 12 screens via a screen index/menu
+1. Follow the complete new customer onboarding journey from start to finish (Screens 1–12)
+2. Jump to the Company Profile (Screen 13), accessible from both paths
+3. Switch to the **Re-raise path** (Screens 14–15)
+4. Switch to the **IM view** (Screens 16–17)
+5. Jump directly to any of the 17 screens via a screen index
+
+The flow tells a story: cost disclosure → intake (5 steps) → launchpad → task execution → pre-launch. A reviewer experiencing the prototype is walking the issuer journey — solutions appear in context, not as standalone demos.
 
 Within each path, screens are navigable in sequence (Next / Back), and the top nav always shows which screen you're on.
 
@@ -54,18 +62,23 @@ Within each path, screens are navigable in sequence (Next / Back), and the top n
 
 | # | Screen | View | Path |
 |---|--------|------|------|
-| 1 | Onboarding Launchpad | Issuer | New Customer |
-| 2 | Smart Intake Form + AI Pre-population | Issuer | New Customer |
-| 3 | Treasury / Stripe Connect Early Setup | Issuer | New Customer |
-| 4 | In-product Due Diligence Upload + BD Review | Issuer | New Customer |
-| 5 | Simplified BIP Form (Reg CF) | Issuer | New Customer |
-| 6 | Form C Builder with AI Draft | Issuer | New Customer |
-| 7 | Pre-launch QA / Test-live Mode | Issuer | New Customer |
-| 8 | Company Profile (Canonical Record) | Issuer | Both |
-| 9 | Re-raise Launchpad | Issuer | Re-raise |
-| 10 | Re-raise Intake — Change Detection + Bad Actor Check | Issuer | Re-raise |
-| 11 | IM Dashboard | IM | Both |
-| 12 | AI-drafted Follow-up Email (Stall Alert) | IM | Both |
+| 1 | Cost Disclosure | Issuer | New Customer |
+| 2 | Intake: Seed Inputs + AI Kickoff | Issuer | New Customer |
+| 3 | Intake: Team Contacts | Issuer | New Customer |
+| 4 | Intake: Document Uploads + Extraction | Issuer | New Customer |
+| 5 | Intake: Offering Structure (AI pre-populated) | Issuer | New Customer |
+| 6 | Intake: Compliance Pre-check | Issuer | New Customer |
+| 7 | Onboarding Launchpad | Issuer | New Customer |
+| 8 | Treasury / Stripe Connect Setup | Issuer | New Customer |
+| 9 | Due Diligence Upload + BD Review + Redlining | Issuer / BD | New Customer |
+| 10 | Simplified BIP Form (Reg CF) | Issuer | New Customer |
+| 11 | Form C Builder with AI Draft | Issuer | New Customer |
+| 12 | Pre-launch QA / Test-live Mode | Issuer | New Customer |
+| 13 | Company Profile (Canonical Record) | Issuer | Both |
+| 14 | Re-raise Launchpad | Issuer | Re-raise |
+| 15 | Re-raise Intake — Change Detection + Bad Actor Check | Issuer | Re-raise |
+| 16 | IM Dashboard | IM | Both |
+| 17 | AI-drafted Follow-up Email (Stall Alert) | IM | Both |
 
 ---
 
@@ -85,7 +98,7 @@ Theme:           [1: Onboarding in the Product / 2: Intelligent Intake /
 
 Annotations default to **visible** on first load. Reviewer can toggle them off to see the clean UI.
 
-If a screen visualizes multiple solutions (e.g., Screen 2 covers both the smart intake form and AI pre-population), list all of them in the annotation panel, one entry per solution.
+If a screen visualizes multiple solutions, list all of them in the annotation panel, one entry per solution.
 
 ---
 
@@ -93,107 +106,234 @@ If a screen visualizes multiple solutions (e.g., Screen 2 covers both the smart 
 
 ---
 
-### Screen 1 — Onboarding Launchpad (Issuer, New Customer)
-**Solutions visualized:** Onboarding home screen/launchpad · Deal close trigger → immediate portal access · Self-service portal shell creation · Parallel task tracks · Launch date cascade · In-portal training and help content
+### Screen 1 — Cost Disclosure (Issuer, New Customer)
+**Solutions visualized:** Onboarding cost disclosure at handoff
+
+**What to show:**
+- The first screen an issuer sees after their deal closes and they're handed off to the onboarding portal — presented before the intake wizard begins
+- A clean summary of all expected third-party costs organized by category:
+  - **Required platforms**: Disqus (Reg CF comment board), Klaviyo (email platform), Stripe Connect (payout processing)
+  - **Deal-structure dependent**: SPV legal fees (if applicable), EDGAR CIK filing (free, ~2 days), reviewed/audited financials
+  - **Optional / Marketing Services only**: Google & Meta Ads (budget set by issuer), Webflow landing page (included)
+- Each line item: platform name, purpose in one sentence, approximate cost range, when it's required
+- A "Got it — start onboarding →" CTA that leads into the intake wizard (Screen 2)
+- Feel: transparent, matter-of-fact. Not a scare screen — a trust-building moment that shows DealMaker has nothing to hide
+
+**Annotations:**
+- Solution: Onboarding cost disclosure at handoff · Rank N/A · Theme 1 · Complexity: Low
+- Pain point eliminated: Third-party costs discovered mid-onboarding after signing; cost surprises erode issuer trust at the moment they are most committed; sales team has no standard reference for proactive disclosure
+
+---
+
+### Screen 2 — Intake: Seed Inputs + AI Kickoff (Issuer, New Customer)
+**Solutions visualized:** CRM-to-intake pre-population · AI document intelligence pipeline (kickoff)
+
+**What to show — two states (triggered by "Continue →" button):**
+
+**State A — Seed input form:**
+- Step 1 of 5 progress indicator at top
+- Three inputs:
+  1. Company website URL — with note "Used to look up your domain registrar and team information"
+  2. Legal entity name + state of incorporation (side by side)
+  3. "Have you raised capital publicly before?" (Yes/No toggle) — if Yes, reveals optional "SEC CIK or prior Form C URL" field with note explaining what it unlocks
+- "Continue →" button kicks off background lookups
+
+**State B — Background jobs running:**
+- "Looking up your company data…" header
+- Animated job list with spinner → checkmark transitions:
+  - "Resolving domain registrar via WHOIS…" → "✓ Registrar: Cloudflare"
+  - "Checking Delaware business records…" → "✓ No name changes on file (incorporated 2021)"
+  - "Scanning SEC EDGAR for prior filings…" → "✓ Prior Form C found — 2 fields pre-loaded"
+  - "Checking LinkedIn and company website…" → "✓ Signing officer: Jordan Lee"
+- After all complete: "4 fields pre-loaded" confirmation box in indigo with note that results will appear in the Offering Structure step
+- "Continue in the background →" available before completion; "Continue to team contacts →" after all done
+
+**Annotations:**
+- Solution: CRM-to-intake pre-population · Rank N/A · Theme 2 · Complexity: Low
+- Solution: AI document intelligence pipeline (ingestion → pre-population → Form C draft) · Rank 3 · Theme 2 · Complexity: High
+- Pain point eliminated: Intake opens with a blank form — data already in CRM re-entered manually; EDGAR/SoS/WHOIS lookups done by hand during compliance review weeks later
+
+---
+
+### Screen 3 — Intake: Team Contacts (Issuer, New Customer)
+**Solutions visualized:** Smart intake form (deal-type adaptive) · Brand asset intake routing
+
+**What to show:**
+- Step 2 of 5 progress indicator
+- Header: "Who should we work with?"
+- Two core contact cards shown simultaneously (not sequentially): **Point person** and **Marketing contact** — each card has a role description, name field, and email field — pre-filled with mock data (Jordan Lee, Taylor Kim)
+- A collapsible "Additional contacts (optional)" section at the bottom containing:
+  - Governance contact (toggleable) — "Separate contact for due diligence and compliance items"
+  - Investor relations contact (toggleable) — "Handles investor questions during the raise"
+- Each section has a "+ Add" / "− Remove" toggle; expanding reveals name + email fields
+- Feel: a team directory setup, not a quiz. Everything visible at once so a PA can fill it in one pass
+
+**Annotations:**
+- Solution: Smart intake form (deal-type adaptive) · Rank 18 · Theme 2 · Complexity: Medium
+- Solution: Brand asset intake routing + format guidance · Rank N/A · Theme 2 · Complexity: Low
+- Pain point eliminated: Team contacts collected sequentially — one question at a time — grinding through what a directory form handles in one pass; marketing assets routinely collected from the CEO
+
+---
+
+### Screen 4 — Intake: Document Uploads + Extraction (Issuer, New Customer)
+**Solutions visualized:** AI document intelligence pipeline · Embedded document upload in portal (🧪 beta)
+
+**What to show:**
+- Step 3 of 5 progress indicator
+- Intro banner: "Upload once — used everywhere. We'll extract fields for your intake form and queue these documents for your due diligence review. No re-uploading later."
+- Three upload zones shown simultaneously:
+  1. **Articles of Incorporation** (Required) — "We'll extract: entity name, state, date of incorporation, registered agent" — shown in completed/done state with "4 fields extracted" badge and extracted field chips
+  2. **Prior pitch deck** (Optional) — "We'll extract: company overview, community & audience, roadmap highlights" — shown in idle state with an "Upload" button that triggers an animated upload → extracting → done flow
+  3. **Draft term sheet or subscription agreement** (Optional) — shown in done state with "2 fields extracted" badge (security type, minimum investment)
+- Each zone shows its state: idle / uploading / extracting (animated progress bar) / done (green with extracted field chips)
+- Feel: parallel uploads with live feedback as fields populate in the background
+
+**Annotations:**
+- Solution: AI document intelligence pipeline (ingestion → pre-population → Form C draft) · Rank 3 · Theme 2 · Complexity: High
+- Solution: Embedded document upload in portal · Rank 1 · Theme 1 · Complexity: Medium · 🧪 beta
+- Solution: Brand asset intake routing + format guidance · Rank N/A · Theme 2 · Complexity: Low
+- Pain point eliminated: Documents uploaded multiple times across phases for the same content; AI extraction has no home in the current flow — issuers are never given the opportunity to provide documents upfront
+
+---
+
+### Screen 5 — Intake: Offering Structure (AI pre-populated) (Issuer, New Customer)
+**Solutions visualized:** Smart intake form (deal-type adaptive) · AI document intelligence pipeline (results) · Deal structure working session as standard onboarding touchpoint
+
+**What to show:**
+- Step 4 of 5 progress indicator
+- Header: "Offering structure" — this is where the AI extraction results from Screens 2 and 4 surface
+
+**Pre-filled fields section** (shown with source labels and confidence indicators):
+- Entity name changed in last 3 years? → "No" (Secretary of State, High confidence)
+- Fiscal year end → "December 31" (SEC EDGAR — prior Form C, High confidence)
+- Security type → "Convertible Note" (Term sheet, High confidence)
+- Minimum investment per investor → "$500" (Term sheet, High confidence)
+- Signing officer → "Jordan Lee" (LinkedIn · company website, Review recommended — amber)
+- Domain provider → "Cloudflare" (WHOIS lookup, High confidence)
+- Each field shows source label, confidence badge (green = high, amber = review), and an "Edit" link that makes the field editable
+
+**Manual fields section:**
+- IR email (empty text input)
+- Investor jurisdiction (three toggleable options: US, Canada, International)
+- Ancillary fee (optional, empty number input)
+
+**Deal Structure Working Session card** (collapsible, amber-tinted):
+- Title: "Deal Structure Working Session — Scheduled in your onboarding checklist"
+- Subtitle: "Capture your current thinking so the session stays focused"
+- Expanded state shows: security type preference chip selector, target valuation text input, perks yes/no toggle
+- Feel: lightweight prep, not a full questionnaire
+
+**Annotations:**
+- Solution: Smart intake form (deal-type adaptive) · Rank 18 · Theme 2 · Complexity: Medium
+- Solution: AI document intelligence pipeline (ingestion → pre-population → Form C draft) · Rank 3 · Theme 2 · Complexity: High
+- Solution: Deal structure working session as a standard onboarding touchpoint · Rank N/A · Theme 4 · Complexity: Low
+- Solution: Billing contact validation at intake · Rank N/A · Theme 2 · Complexity: Low
+- Pain point eliminated: Offering structure fields entered manually, often incorrectly, with errors found at week 10; deal structure session has no standard prep — issuers arrive underprepared and sessions run long
+
+---
+
+### Screen 6 — Intake: Compliance Pre-check (Issuer, New Customer)
+**Solutions visualized:** Compliance pre-check + offering term validation at intake
+
+**What to show:**
+- Step 5 of 5 — all progress dots filled; subtitle: "Checked against 47 SEC rules in 0.8s"
+- A warning SectionNotice: "1 compliance issue found before submission — catching this now avoids a week-10 rework"
+- **Flagged field card** with red border:
+  - Title: "Offering perks — conflicts with Reg CF rule (17 CFR § 227.204)"
+  - "SEC rule conflict" badge (red)
+  - Three-part explanation inside a white inset box:
+    - What you entered: "10% bonus shares within 30 days"
+    - Why it conflicts: time-based perk = discriminatory pricing
+    - What to change: remove time component or replace with non-equity perk
+- "9 of 10 fields passed compliance check" green summary bar
+- CTAs: "← Fix and resubmit" (back to Screen 5) and "Submit intake → view launchpad" (to Screen 7)
+- Feel: this catches the issue at day 2, not at week 10. The gate exists before submission.
+
+**Annotations:**
+- Solution: Compliance pre-check + offering term validation at intake · Rank 1 · Theme 2 · Complexity: High
+- Pain point eliminated: Offering term compliance issues (perk structure, discriminatory pricing, SPV conflicts) discovered at week 10 after counsel has drafted Form C — forcing expensive rework and delaying launch by 2–4 weeks
+
+---
+
+### Screen 7 — Onboarding Launchpad (Issuer, New Customer)
+**Solutions visualized:** Onboarding home screen/launchpad · Automated deal provisioning on close · Parallel task tracks · Launch date cascade · In-portal training and help content
+
+> **Flow note:** This screen appears after the issuer completes the 5-step intake wizard (Screens 1–6). It is not the entry point — it is the reward for completing intake.
 
 **What to show:**
 - A dedicated "Get to Launch" home screen inside the issuer portal, visible from Day 0
-- Header: projected launch date (e.g., "Projected launch: June 3") with a live countdown — if a task slips, the date recalculates visibly (show this as a hover state or animation)
+- Header: projected launch date (e.g., "Projected launch: June 3") with a live countdown — if a task slips, the date recalculates visibly (show this as a hover state or animation on the stalled task)
 - Progress bar: overall % complete, e.g., "32% complete · ~38 days to launch"
-- A "Your portal has been created" completed task card near the top of the checklist — the portal shell was auto-generated when intake was submitted, BD auto-assigned as admin, with default settings pre-configured. No manual setup was required. This completed item is visible so the issuer (and IM) can see it happened automatically.
-- **Parallel task groups** (not a linear list): show two or three groups that can proceed simultaneously, e.g.:
+- A "Your portal has been created" completed task card near the top — the portal shell was auto-generated when intake was submitted, BD auto-assigned as admin, with default settings pre-configured; shown as automated (no manual action required)
+- **Parallel task groups** (not a linear list): three groups that can proceed simultaneously:
   - Group A: Company Setup & Intake (in progress)
   - Group B: Due Diligence (unlocked, not started)
   - Group C: Creative & Strategy (in progress, separate track)
-- Within each group: task cards with status (complete / in progress / blocked / not started), estimated time, and a tooltip help icon that shows contextual guidance inline (this is the in-portal training)
-- A "What's blocking you" section at the top if any tasks are overdue or stuck
-- The overall feel: a command centre, not a checklist. The issuer can see everything, understand where they are, and knows exactly what to do next
+- Within each group: task cards with status (complete / in progress / blocked / not started), estimated time, and a tooltip help icon that shows contextual guidance inline
+- A "What's blocking you" section if any tasks are overdue — shows the stalled intake form with a cascade indicator: clicking "see launch impact" reveals the date shifting from June 3 to June 7 (+4 days)
+- Feel: a command centre, not a checklist
 
 **Annotations:**
 - Solution: Onboarding home screen / launchpad · Rank 4 · Theme 1 · Complexity: Medium
-- Solution: Self-service portal shell creation · Rank N/A · Theme 1 · Complexity: Medium
+- Solution: Automated deal provisioning on close (portal shell + issuer login + MarServ provisioning) · Rank N/A · Theme 1 · Complexity: Medium
 - Solution: Parallel task tracks · Rank 8 · Theme 1 · Complexity: Medium
-- Solution: Launch date cascade · Rank 4 · Theme 4 · Complexity: Medium
-- Pain point eliminated: Issuer out of platform for ~80% of onboarding; no progress visibility; no motivational lever when tasks slip; portal shell previously required a manual Slack ping to the BD team to provision
+- Solution: Issuer engagement & accountability loop (stall detection + launch date cascade + AI-drafted follow-up) · Rank 4 · Theme 4 · Complexity: Medium
+- Pain point eliminated: Issuer out of platform for ~80% of onboarding; no progress visibility; portal shell previously required a manual Slack ping to BD to provision
 
 ---
 
-### Screen 2 — Smart Intake Form + AI Pre-population + Compliance Pre-check
-**Solutions visualized:** Smart intake form (deal-type adaptive) · Document ingestion + field pre-population · CRM-to-intake pre-population · Compliance pre-check + offering term validation at intake
-
-**What to show — two states, toggle between them:**
-
-**State A — Form with AI pre-population:**
-- Intake form with fields pre-filled from CRM data (company name, offering type, primary contact, deal terms) — pre-filled fields highlighted with a subtle "Auto-filled" badge and an AI icon
-- An "Upload your Articles of Incorporation" card at the top — after upload, show fields populating (team members, legal structure, counsel) with a brief "Extracting…" → "Fields updated" animation
-- The form adapts based on deal type selector: switching from Reg CF to Reg A causes certain fields to appear/disappear (show this as an interaction)
-- Tooltip on a complex field (e.g., SPV structure) showing contextual guidance
-
-**State B — Compliance pre-check result:**
-- After form submission, show a compliance validation screen
-- One field flagged: e.g., perk structure (bonus shares) conflicts with an SEC rule for Reg A — shown as a clear inline error with: what was flagged, why it conflicts, and what the issuer should change
-- A "Fix and resubmit" CTA
-- Feel: this catches the issue now, not at week 10
-
-**Annotations:**
-- Solution: Smart intake form · Rank 18 · Theme 2 · Complexity: Medium
-- Solution: Document ingestion + field pre-population · Rank 3 · Theme 2 · Complexity: High
-- Solution: CRM-to-intake pre-population · Rank N/A · Theme 2 · Complexity: Low
-- Solution: Compliance pre-check + offering term validation · Rank 1 · Theme 2 · Complexity: High
-- Pain point eliminated: Manual re-entry of data already in CRM; Form C discrepancies discovered at week 10; perk/term misalignments caught late
-
-> **Note:** E-signature integration has been removed from the solution matrix (premise invalidated) and does not appear in this or any screen.
-
----
-
-### Screen 3 — Treasury / Stripe Connect Early Setup
+### Screen 8 — Treasury / Stripe Connect Setup (Issuer, New Customer)
 **Solutions visualized:** Treasury / Stripe Connect setup timing
 
 **What to show:**
 - A payment account setup task that surfaces immediately after intake is completed — shown as the next unlocked item in the launchpad checklist, not a pre-launch item
-- The screen itself: a focused payment setup flow — "Set up your payout account" — prompted right after intake, framed as "get this done now so it's not a blocker before launch"
-- Fields: bank account details, payout destination, business verification — presented in a clean step-by-step flow inside the portal (not a redirect to an external Stripe-hosted page, or clearly framed as an embedded step if Stripe-hosted is required)
+- The screen: a focused payment setup flow — "Set up your payout account" — framed as "get this done now so it's not a blocker before launch"
+- Fields: bank account details, payout destination, business verification — presented in a clean step-by-step flow inside the portal
 - A progress indicator: "Step 2 of 3 — Bank account connected ✓ · Micro-deposit verification pending"
-- Micro-deposit verification shown as a clear, guided step — "Stripe will send two small deposits to your account within 1–2 business days. Return here to confirm the amounts." With a reminder mechanism so it doesn't get forgotten
-- Feel: payment setup is a front-loaded, guided task — not a last-minute scramble in the week before launch
+- Micro-deposit verification shown as a clear, guided step — "Stripe will send two small deposits to your account within 1–2 business days. Return here to confirm the amounts." with a reminder mechanism
 
 **Annotations:**
 - Solution: Treasury / Stripe Connect setup timing · Rank N/A · Theme 1 · Complexity: Medium
-- Pain point eliminated: Stripe Connect setup currently surfaces as a pre-launch task in the final days before go-live, creating a last-minute blocker; micro-deposit verification involves 4+ manual touchpoints with ~50% of issuers experiencing issues; funds can accumulate undetected for up to a month if verification is missed
+- Pain point eliminated: Stripe Connect setup currently surfaces as a pre-launch task in the final days before go-live, creating a last-minute blocker; micro-deposit verification involves 4+ manual touchpoints with ~50% of issuers experiencing issues
 
 ---
 
-### Screen 4 — In-product Due Diligence Upload + BD Review Panel
-**Solutions visualized:** Embedded document upload in portal · Broker dealer review workflow in-product · Clarification request workflow · SEC EDGAR / CIK code early prompting
+### Screen 9 — Due Diligence Upload + BD Review + Redlining (Issuer / BD, New Customer)
+**Solutions visualized:** Embedded document upload in portal (🧪 beta) · Broker dealer review workflow in-product (🧪 beta) · Clarification request workflow · SEC EDGAR / CIK code early prompting · In-product document redlining
 
-> **🧪 In beta now:** Both the issuer document upload and the BD review workflow directly in the DealMaker product are actively being tested (April 2026). Frame this screen as "this is what the beta experience becomes at full build-out" — not purely future-state.
+> **🧪 In beta now:** Both issuer document upload and BD review workflow in the DealMaker product are actively being tested (April 2026). Frame as "this is what the beta experience becomes at full build-out."
 
-**What to show — two states:**
+**What to show — three states, toggle between them:**
 
 **State A — Issuer upload view:**
-- Document upload checklist organized by category (Corporate documents, Financial documents, Offering documents)
-- Each item: upload zone, status badge (uploaded / pending / missing), file preview
-- A notification banner at top: "Broker dealer has reviewed 3 of 8 documents — 1 requires your attention" with a link to jump to the feedback
-- One document with a targeted clarification request: a red indicator on the document card, click reveals: "Please provide your most recent 3 months of bank statements (current upload is from Q3 2025)" — specific, not generic
-- **SEC EDGAR / CIK prompting**: an inline contextual prompt within the checklist — "To file your offering with the SEC, you'll need a CIK code. This takes 2–3 business days to obtain — start now so it's ready when you need it." With a "Get my CIK code →" link and a "Mark complete" action once obtained. Surfaced here in the Due Diligence phase, not as a pre-launch surprise.
+- Document upload checklist organized by category (Corporate, Financial, Offering)
+- Each item: upload zone, status badge (uploaded / pending / missing / action needed), file preview
+- BD progress banner: "Broker dealer has reviewed 3 of 8 documents — 1 requires your attention"
+- **SEC EDGAR / CIK prompting**: amber inline prompt — "To file your offering with the SEC, you'll need a CIK code. This takes 2–3 business days — start now." with "Get my CIK code →" and "Mark complete" actions
+- One document with a targeted clarification request: red indicator on the card, click reveals specific ask ("Please provide your most recent 3 months of bank statements — current upload is from Q3 2025")
 
 **State B — BD review panel:**
-- Split view or slide-in panel: left is the uploaded document, right is the BD review thread
-- BD has left comments tied to specific sections (not email)
-- Comment states: "Resolved ✓" (green) and "Outstanding ●" (amber)
-- A "Resubmit" button is greyed out with tooltip: "Resolve all outstanding comments before resubmitting"
-- Feel: like a document review tool, not email
+- Split view: left = document preview, right = BD comment thread
+- Comments tied to specific sections with resolved ✓ (green) and outstanding ● (amber) states
+- "Resubmit" button greyed out with tooltip: "Resolve all outstanding comments before resubmitting"
+
+**State C — Document redlining:**
+- Document pane (left) with tracked changes: additions in green, deletions in red strikethrough, outstanding comment underlined in amber
+- DMS comment thread (right): one outstanding ("update revenue figure $480K → $510K to match audited financials"), one resolved ("business description wording updated")
+- Tracked-changes legend at bottom of document pane
+- "Resubmit for review" with tooltip blocking until all comments resolved
 
 **Annotations:**
-- Solution: Embedded document upload in portal · Rank 1 · Theme 1 · Complexity: Medium
-- Solution: Broker dealer review workflow in-product · Rank 11 · Theme 4 · Complexity: Medium
+- Solution: Embedded document upload in portal · Rank 1 · Theme 1 · Complexity: Medium · 🧪 beta
+- Solution: Broker dealer review workflow in-product · Rank 11 · Theme 4 · Complexity: Medium · 🧪 beta
 - Solution: Clarification request workflow · Rank 18 · Theme 2 · Complexity: Low
 - Solution: SEC EDGAR / CIK code early prompting · Rank N/A · Theme 2 · Complexity: Low
-- Pain point eliminated: SharePoint tracking gaps; BD feedback over email with no traceability; issuers "guessing" they completed DD correctly; EDGAR CIK code currently surfaces as a last-minute pre-launch item causing delays
+- Solution: In-product document redlining and review workflow · Rank N/A · Theme 2 · Complexity: Medium
+- Pain point eliminated: SharePoint tracking gaps; BD feedback over email with no traceability; EDGAR CIK code surfaces as a last-minute pre-launch item; counsel submits entirely new documents on every revision — forcing DMS to re-review from scratch each time
 
 ---
 
-### Screen 5 — Simplified BIP Form (Reg CF)
+### Screen 10 — Simplified BIP Form (Reg CF) (Issuer, New Customer)
 **Solutions visualized:** In-product Business Information Packet (BIP)
 
 **What to show:**
@@ -210,42 +350,41 @@ If a screen visualizes multiple solutions (e.g., Screen 2 covers both the smart 
 
 ---
 
-### Screen 6 — Form C Builder with AI Draft
+### Screen 11 — Form C Builder with AI Draft (Issuer, New Customer)
 **Solutions visualized:** Form C builder as universal default · AI-assisted Form C draft
 
 **What to show:**
 - The Form C builder interface with a partially completed form
 - Sections where AI has pre-populated content from intake data + uploaded documents — shown with a subtle "AI-generated draft" indicator per field
-- One section shown in detail: e.g., "Description of Business" — AI draft text visible, editable, with an "Accept" / "Edit" / "Regenerate" control per field
+- One section shown in detail: "Description of Business" — AI draft text visible, editable, with "Accept" / "Edit" / "Regenerate" controls per field
 - An AI confidence indicator on fields (e.g., "High confidence — sourced from Articles of Incorporation" vs. "Review needed — inferred from intake form")
-- At top: "Available to all issuers — no activation required" (subtle note confirming the gate is removed)
+- At top: "Available to all issuers — no activation required" (note confirming the gate is removed)
 
 **Annotations:**
 - Solution: Form C builder as universal default · Rank N/A · Theme 2 · Complexity: Low
-- Solution: AI-assisted Form C draft · Rank 11 · Theme 2 · Complexity: High
-- Pain point eliminated: Form C builder previously required per-customer DMS activation; manual compilation from multiple sources is time-intensive; counsel unfamiliar with Reg CF submits 100+ page documents
+- Solution: AI document intelligence pipeline (ingestion → pre-population → Form C draft) · Rank 3 · Theme 2 · Complexity: High
+- Pain point eliminated: Form C builder previously required per-customer DMS activation; manual compilation from multiple sources is time-intensive; Form C currently initiated too late (Days 40–65)
 
 ---
 
-### Screen 7 — Pre-launch QA / Test-live Mode
-**Solutions visualized:** Pre-launch 'test live' portal mode · Portal tab unlock before Active status (forecasting + Zaps)
+### Screen 12 — Pre-launch QA / Test-live Mode (Issuer, New Customer)
+**Solutions visualized:** Pre-launch 'test live' portal mode · Portal tab unlock before Active status
 
 **What to show:**
-- The issuer portal in a "Test Live" state — a distinct portal status badge in the header (e.g., amber badge: "Test Live — not yet visible to investors")
-- The full portal navigation is visible and functional for internal testing
-- **Forecasting tab**: unlocked and showing projected raise trajectory (not grayed out, not locked)
-- **Zaps / Integrations tab**: unlocked, showing Zap connection status — one integration shown as successfully tested ("Investor signup → CRM sync: ✓ Test passed")
+- The issuer portal in a "Test Live" state — amber badge in header: "Test Live — not yet visible to investors"
+- Full portal navigation visible and functional for internal testing
+- **Forecasting tab**: unlocked and showing projected raise trajectory
+- **Zaps / Integrations tab**: unlocked, showing one integration tested ("Investor signup → CRM sync: ✓ Test passed")
 - A prominent banner: "Your offering is not yet live to investors. Complete pre-launch checks to go live."
-- Pre-launch checklist in the sidebar: DNS ✓, Email flow tested ✓, Zap integrations ✓, Payment account verified ✓ (Stripe Connect was completed in Phase 3 — shown here as already done), BD sign-off pending…
+- Pre-launch checklist in sidebar: DNS ✓, Email flow tested ✓, Zap integrations ✓, Payment account verified ✓ (Stripe Connect completed in Phase 3 — shown as already done), BD sign-off pending…
 
 **Annotations:**
-- Solution: Pre-launch test-live portal mode · Rank 22 · Theme 1 · Complexity: Medium
-- Solution: Portal tab unlock before Active status · Rank 22 · Theme 4 · Complexity: Low
-- Pain point eliminated: Zap integrations and email flows can only be tested once the portal goes fully Active; forecasting locked until Active status despite Marketing Services needing it from Day 1; comms team validates integrations live with real investors
+- Solution: Pre-Active portal unlocking (tab access + test-live mode) · Rank N/A · Theme 1/4 · Complexity: Medium
+- Pain point eliminated: Zap integrations and email flows can only be tested once the portal goes fully Active; forecasting locked until Active status despite Marketing Services needing it from Day 1
 
 ---
 
-### Screen 8 — Company Profile (Canonical Record)
+### Screen 13 — Company Profile (Canonical Record) (Issuer, Both)
 **Solutions visualized:** Company profile as canonical record · Company profile self-service maintenance · Document versioning · Deal inheritance
 
 **What to show:**
@@ -253,19 +392,18 @@ If a screen visualizes multiple solutions (e.g., Screen 2 covers both the smart 
 - Sections: Team Members, Legal Counsel & Auditor, Bank & Escrow Details, Corporate Documents, Linked Deals
 - **Corporate Documents section**: each document listed with version history (e.g., "Articles of Incorporation — v3, updated March 2026 · v2, January 2025 · v1, March 2024") — click to view any version
 - **Linked Deals section**: shows all deals associated with this company — prior raise (closed) and current raise (in progress) — each deal as a card showing its status
-- A "This deal inherits from your company profile" banner visible on the current deal card — clicking it links back to this Company page
+- A "This deal inherits from your company profile" banner on the current deal card
 - An "Edit" button on each section — issuer can update team members, counsel, bank details at any time
-- Feel: this is the persistent source of truth that every deal draws from
+- Feel: the persistent source of truth that every deal draws from
 
 **Annotations:**
-- Solution: Company profile as canonical record · Rank 6 · Theme 3 · Complexity: High
-- Solution: Document versioning · Rank 24 · Theme 3 · Complexity: Low
-- Solution: Deal inheritance · Rank 6 · Theme 3 · Complexity: High
-- Pain point eliminated: No persistent company entity in DealMaker today — each deal is a standalone record; company information re-entered from scratch on every new offering; repeat issuers answer the same questions repeatedly
+- Solution: Company data model (profile, inheritance & self-service) · Rank N/A · Theme 3 · Complexity: High
+- Solution: Document versioning · Rank N/A · Theme 3 · Complexity: Low
+- Pain point eliminated: No persistent company entity in DealMaker today — each deal is a standalone record; company information re-entered from scratch on every new offering
 
 ---
 
-### Screen 9 — Re-raise Launchpad
+### Screen 14 — Re-raise Launchpad (Issuer, Re-raise)
 **Solutions visualized:** Re-raise fast path · Deal inheritance · Custom email design portability
 
 **What to show:**
@@ -274,88 +412,82 @@ If a screen visualizes multiple solutions (e.g., Screen 2 covers both the smart 
 - A "What we've carried forward" summary card at the top: company profile ✓, corporate documents ✓, prior shareholder records ✓, ad account access ✓, email designs ✓, Stripe payout details ✓
 - The task checklist is dramatically shorter than the new customer version — only delta items remain (e.g., "Confirm updated offering terms", "Refresh bank statements", "Update Form C with new perk structure")
 - A comparison indicator: "12 tasks vs. 34 for a new customer"
-- Projected launch: "~35 days" (vs. "~60 days" shown for new customer)
+- Projected launch: "~35 days" (vs. "~60 days" for new customer)
 
 **Annotations:**
-- Solution: Re-raise fast path · Rank 8 · Theme 3 · Complexity: High
-- Solution: Deal inheritance · Rank 6 · Theme 3 · Complexity: High
+- Solution: Re-raise fast path (fast path + change detection + social platform health check + payment carry-forward) · Rank N/A · Theme 3 · Complexity: High
+- Solution: Company data model (profile, inheritance & self-service) · Rank N/A · Theme 3 · Complexity: High
+- Solution: Re-raise creative asset library · Rank N/A · Theme 3 · Complexity: Medium
 - Pain point eliminated: Returning issuers go through the same full 60–90-day process as first-timers; one customer on their 11th Reg CF round still runs the full process every time
 
 ---
 
-### Screen 10 — Re-raise Intake: Change Detection + Conditional Bad Actor Check + Document Expiry
-**Solutions visualized:** Change detection on re-raise · Conditional bad actor check workflow · Time-based document refresh reminders · Smart intake form (re-raise mode)
+### Screen 15 — Re-raise Intake: Change Detection + Bad Actor Check + Document Expiry (Issuer, Re-raise)
+**Solutions visualized:** Change detection on re-raise · Conditional bad actor check · Time-based document refresh reminders · Smart intake form (re-raise mode)
 
 **What to show — three states, navigable in sequence:**
 
 **State A — Change detection:**
 - Intake form pre-populated with prior raise data
-- A "What's changed since your last raise?" summary at the top — two columns: "Carried forward (no action)" and "Needs your confirmation"
-- One section flagged: "Offering terms — new perk structure detected. Please review." — shown as an amber flag on that form section
+- A "What's changed since your last raise?" summary at the top — "Carried forward (no action)" and "Needs your confirmation" columns
+- One section flagged: "Offering terms — new perk structure detected. Please review." — amber flag on that section
 
 **State B — Conditional bad actor check:**
 - A single focused question: "Have any directors, officers, or 20%+ shareholders changed since your last offering?"
-- Two options: Yes / No
-- If "No" → check is skipped, screen advances with a "Bad actor check: waived (no changes)" confirmation
-- If "Yes" → a targeted sub-form appears: "Please provide information for new individuals only" — name, role, ID upload
+- Yes / No options — if "No" → check skipped with "Bad actor check: waived (no changes)" confirmation
+- If "Yes" → targeted sub-form: "Please provide information for new individuals only" — name, role, ID upload
 - Feel: surgical, not a full resubmission
 
 **State C — Document expiry:**
-- A proactive alert screen before the issuer proceeds: "2 documents require refresh before your raise can proceed"
-- Bank statements: "Last submitted October 2025 — must be within 3 months of raise launch. Please upload statements from January–March 2026."
-- (If applicable) Bad actor check: "Last completed 14 months ago — refresh required"
-- Each item has an upload CTA inline
+- A proactive alert: "2 documents require refresh before your raise can proceed"
+- Bank statements: "Last submitted October 2025 — must be within 3 months. Please upload January–March 2026 statements."
+- Each item has an inline upload CTA
 
 **Annotations:**
-- Solution: Change detection on re-raise · Rank 24 · Theme 3 · Complexity: Medium
-- Solution: Conditional bad actor check workflow · Rank N/A · Theme 3 · Complexity: Low
+- Solution: Re-raise fast path (change detection + conditional bad actor check + payment carry-forward) · Rank N/A · Theme 3 · Complexity: High
 - Solution: Time-based document refresh reminders · Rank N/A · Theme 3 · Complexity: Low
-- Pain point eliminated: No mechanism to indicate "same docs as last time"; bad actor checks and bank statements managed by IM memory and email; full re-submission required even for unchanged data
+- Pain point eliminated: No mechanism to indicate "same docs as last time"; bad actor checks managed by IM memory and email; full re-submission required even for unchanged data
 
 ---
 
-### Screen 11 — IM Dashboard
-**Solutions visualized:** AM/IM onboarding dashboard · Stall detection and alerts · Proactive internal notifications for document activity · Onboarding health score · Launch date cascade · Role-based task routing · Marketing Services portal auto-provisioning
+### Screen 16 — IM Dashboard (IM, Both)
+**Solutions visualized:** AM/IM onboarding dashboard · Stall detection · Proactive document activity notifications · Onboarding health score · Launch date cascade · Role-based task routing · MarServ auto-provisioning
 
 **What to show:**
-- A portfolio-level dashboard: table or card view of all active onboarding accounts (show 5–6 mock deals)
-- Per deal row/card: issuer name, deal type, current phase, health score (Red / Amber / Green with score), days since last issuer activity, projected launch date, open blockers count
-- **Stall alert**: one deal highlighted in amber — "Acme Corp — no activity for 6 days · Blocked on: Due Diligence upload" — with a "Draft follow-up" CTA that links to Screen 12
-- **Proactive document activity notifications**: a notification feed or activity column showing real-time document events — e.g., "Volta Energy — 2 documents uploaded · 1 hour ago" and "NorthStar Solar — BD review requested · 3 hours ago". Distinct from stall alerts: this is positive activity notification so IMs can act on momentum, not just on problems. One entry also shows: "BioLoop Inc — no document activity in 8 days · BD review still pending" — the inactivity version of the same signal.
-- **Health score detail**: hovering on a health score shows breakdown — days elapsed vs. expected, % tasks complete, open BD comments, third-party dependencies outstanding
-- **Launch date cascade**: one deal shows "Launch date updated — slipped 4 days due to delayed DD submission" with a timeline delta indicator
-- **Role-based routing**: a "Pending assignments" section showing tasks that have been auto-routed to BD, TA, and MarServ — IM can see status without having delegated them manually
-- **MarServ auto-provisioning**: a completed deal setup event in the activity feed: "Marketing Services team auto-provisioned (4 members, 2 roles)" — no manual action shown
+- A portfolio-level dashboard: table or card view of all active onboarding accounts (5–6 mock deals)
+- Per deal row/card: issuer name, deal type, current phase, health score (Red / Amber / Green), days since last issuer activity, projected launch date, open blockers count
+- **Stall alert**: Acme Corp highlighted in amber — "no activity for 6 days · Blocked on: Due Diligence upload" — with "Draft follow-up" CTA linking to Screen 17
+- **Proactive document activity notifications**: a feed showing "Volta Energy — 2 documents uploaded · 1 hour ago" and "BioLoop Inc — no document activity in 8 days · BD review still pending"
+- **Health score detail**: hovering reveals breakdown — days elapsed vs. expected, % tasks complete, open BD comments, third-party dependencies
+- **Launch date cascade**: one deal shows "Launch date updated — slipped 4 days due to delayed DD submission"
+- **Role-based routing**: "Pending assignments" showing tasks auto-routed to BD, TA, MarServ — IM sees status without having delegated manually
+- **MarServ auto-provisioning**: activity feed entry: "Marketing Services team auto-provisioned (4 members, 2 roles)"
 
 **Annotations:**
-- Solution: AM/IM onboarding dashboard · Rank 11 · Theme 4 · Complexity: Medium
-- Solution: Stall detection and alerts · Rank 11 · Theme 4 · Complexity: Low
-- Solution: Proactive internal notifications for document activity · Rank N/A · Theme 4 · Complexity: Low
-- Solution: Onboarding health score · Rank 30 · Theme 4 · Complexity: Medium
-- Solution: Launch date cascade · Rank 4 · Theme 4 · Complexity: Medium
-- Solution: Role-based task routing · Rank 24 · Theme 4 · Complexity: Medium
-- Solution: Marketing Services portal auto-provisioning · Rank 11 · Theme 4 · Complexity: Low
-- Pain point eliminated: IMs manage onboarding across multiple issuers with no centralised visibility; tracking done manually via Monday.com; stalls are reactive, not proactive; no visibility into when issuers upload documents without manually checking SharePoint; ~95% of issuers never actively engage without prompting
+- Solution: IM/AM operations dashboard + onboarding health score · Rank 3 · Theme 4 · Complexity: Medium
+- Solution: Issuer engagement & accountability loop (stall detection + launch date cascade + AI-drafted follow-up) · Rank 4 · Theme 4 · Complexity: Medium
+- Solution: Internal notifications & automated task routing · Rank N/A · Theme 4 · Complexity: Medium
+- Solution: Automated deal provisioning on close · Rank N/A · Theme 1 · Complexity: Medium
+- Pain point eliminated: IMs manage onboarding across multiple issuers with no centralised visibility; tracking done manually via Monday.com; stalls are reactive, not proactive; no visibility into document uploads without manually checking SharePoint
 
 ---
 
-### Screen 12 — AI-drafted Follow-up Email (Stall Alert)
+### Screen 17 — AI-drafted Follow-up Email (IM, Both)
 **Solutions visualized:** AI-drafted follow-up emails for outstanding tasks · Stall detection and alerts
 
 **What to show:**
-- Triggered from Screen 11 via the "Draft follow-up" CTA on the stalled deal (Acme Corp)
+- Triggered from Screen 16 via the "Draft follow-up" CTA on the stalled Acme Corp deal
 - A modal or slide-in panel showing:
   - **Context header**: "Acme Corp has not progressed in 6 days — blocked on Due Diligence upload"
-  - **Outstanding tasks pulled automatically**: a list of 3–4 specific incomplete items (e.g., "Bank statements not yet uploaded", "Articles of Incorporation — awaiting signed version", "BIP form 60% complete")
-  - **AI-drafted email**: a pre-composed email addressed to the issuer's contact, referencing each outstanding item specifically with links to the relevant portal section — not generic "please log in and complete your tasks" language
+  - **Outstanding tasks pulled automatically**: 3–4 specific incomplete items (bank statements not uploaded, Articles of Incorporation awaiting signed version, BIP form 60% complete)
+  - **AI-drafted email**: pre-composed email addressed to the issuer's contact, referencing each outstanding item specifically with links to the relevant portal section — not generic "please log in" language
   - **IM controls**: "Send as-is" / "Edit before sending" / "Dismiss"
-  - Small note under the draft: "Draft generated from 4 outstanding tasks · Review before sending"
-- Feel: the IM is reviewing and approving, not composing. The AI did the work.
+  - Small note: "Draft generated from 4 outstanding tasks · Review before sending"
+- Feel: the IM is reviewing and approving, not composing
 
 **Annotations:**
-- Solution: AI-drafted follow-up emails for outstanding tasks · Rank 11 · Theme 4 · Complexity: Medium
-- Solution: Stall detection and alerts · Rank 11 · Theme 4 · Complexity: Low
-- Pain point eliminated: IMs manually identify all outstanding tasks, compose a follow-up email, and send it for every stalled issuer — a time-consuming and inconsistent process across a portfolio of deals
+- Solution: Issuer engagement & accountability loop (stall detection + launch date cascade + AI-drafted follow-up) · Rank 4 · Theme 4 · Complexity: Medium
+- Pain point eliminated: IMs manually identify all outstanding tasks, compose a follow-up email, and send it for every stalled issuer — confirmed by IM team as the #1 near-term manual burden; time-consuming and inconsistent across a portfolio of deals
 
 ---
 
@@ -371,7 +503,7 @@ Use the following consistent mock issuer throughout the prototype for continuity
 - **Counsel:** Greenfield Legal LLP
 - **Launch target:** June 3, 2026 (new customer) / May 12, 2026 (re-raise)
 
-For the IM Dashboard (Screen 12), populate with 5–6 deals at different stages:
+For the IM Dashboard (Screen 16), populate with 5–6 deals at different stages:
 - Acme Corp — Due Diligence (stalled, 6 days) — Reg CF — Health: Amber
 - Volta Energy — Legal & Form C (on track) — Reg CF — Health: Green
 - NorthStar Solar — Intake & Setup (on track) — Reg A — Health: Green
@@ -393,4 +525,4 @@ For the IM Dashboard (Screen 12), populate with 5–6 deals at different stages:
 
 The prototype should be runnable locally from the repo with a single command. Include a brief README section noting the route or entry point to launch it.
 
-All 12 screens must be reachable from the top-level navigation shell. The annotation panel must be present on every screen and default to visible.
+All 17 screens must be reachable from the top-level navigation shell. The annotation panel must be present on every screen and default to visible.

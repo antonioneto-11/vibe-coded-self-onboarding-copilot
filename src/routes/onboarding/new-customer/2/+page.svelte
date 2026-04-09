@@ -1,270 +1,291 @@
 <script lang="ts">
+  import {goto} from '$app/navigation';
   import AnnotationPanel from '../../AnnotationPanel.svelte';
   import {annotationsVisible} from '../../prototypeStore';
   import type {AnnotationEntry} from '../../prototypeStore';
-  import {Badge, BadgeColor} from 'Catalyst/components/Badge';
   import {Button} from 'Catalyst/components/Button';
-  import {SectionNotice} from 'Catalyst/components/SectionNotice';
+  import {Modal} from 'Catalyst/components/Modal';
   import {TextInput} from 'Catalyst/components/TextInput';
+  import {SelectInput} from 'Catalyst/components/SelectInput';
+  import type {Option} from 'Catalyst/components/SelectInput';
 
   const annotations: AnnotationEntry[] = [
-    {solution: 'Smart intake form (deal-type adaptive)',           rank: 18,    theme: 2, complexity: 'Medium'},
-    {solution: 'Document ingestion + field pre-population',       rank: 3,     theme: 2, complexity: 'High'},
-    {solution: 'CRM-to-intake pre-population',                    rank: 'N/A', theme: 2, complexity: 'Low'},
-    {solution: 'Compliance pre-check + offering term validation', rank: 1,     theme: 2, complexity: 'High'},
+    {solution: 'CRM-to-intake pre-population',                                                     rank: 'N/A', theme: 2, complexity: 'Low'},
+    {solution: 'AI document intelligence pipeline (ingestion → pre-population → Form C draft)',    rank: 3,     theme: 2, complexity: 'High'},
   ];
   const painPoint =
-    'Manual re-entry of data already in CRM; Form C discrepancies discovered at week 10; perk/term misalignments caught late.';
+    'Intake opens with a blank form — data already in CRM re-entered manually; WHOIS, state registrations, and EDGAR lookups done by hand (if at all) during compliance review weeks later.';
 
-  type FormState = 'pre-population' | 'compliance-check';
-  let formState: FormState = 'pre-population';
+  // Prior raise selection
+  let priorRaiseValue = 'no';
+  $: priorRaise = priorRaiseValue === 'yes';
 
-  // PROTOTYPE ONLY — mock form field data
-  type FieldSource = 'crm' | 'document' | 'manual';
-  type Field = {label: string; value: string; source?: FieldSource};
-
-  const fields: Field[] = [
-    {label: 'Company name', value: 'Acme Corp', source: 'crm'},
-    {label: 'Offering type', value: 'Regulation Crowdfunding (Reg CF)', source: 'crm'},
-    {label: 'Primary contact', value: 'Jordan Lee, CEO', source: 'crm'},
-    {label: 'Target raise amount', value: '$1,200,000', source: 'crm'},
-    {label: 'Minimum investment', value: '$500', source: 'crm'},
-    {label: 'Legal structure', value: 'Delaware C-Corp', source: 'document'},
-    {label: 'Date of incorporation', value: 'March 14, 2021', source: 'document'},
-    {label: 'Registered agent', value: 'Corporation Service Company', source: 'document'},
-    {label: 'Offering perks', value: '10% bonus shares within 30 days', source: 'manual'},
-    {label: 'SPV structure', value: '', source: 'manual'},
+  // Country / state selects
+  const countryOptions: Option[] = [
+    {value: 'US',    label: 'United States'},
+    {value: 'CA',    label: 'Canada'},
+    {value: 'OTHER', label: 'Other'},
   ];
 
-  const sourceLabel: Record<FieldSource, string> = {
-    crm: 'From CRM',
-    document: 'From document',
-    manual: 'Enter manually',
-  };
+  const usStateOptions: Option[] = [
+    'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut',
+    'Delaware', 'District of Columbia', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois',
+    'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts',
+    'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada',
+    'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota',
+    'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina',
+    'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington',
+    'West Virginia', 'Wisconsin', 'Wyoming',
+  ].map((s) => ({value: s, label: s}));
 
-  const sourceBadgeColor: Record<FieldSource, BadgeColor> = {
-    crm: BadgeColor.INFO,
-    document: BadgeColor.SUCCESS,
-    manual: BadgeColor.NEUTRAL,
-  };
+  const canadianProvinceOptions: Option[] = [
+    'Alberta', 'British Columbia', 'Manitoba', 'New Brunswick',
+    'Newfoundland and Labrador', 'Northwest Territories', 'Nova Scotia', 'Nunavut',
+    'Ontario', 'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Yukon',
+  ].map((p) => ({value: p, label: p}));
 
-  let dealType: 'reg-cf' | 'reg-a' = 'reg-cf';
+  // PROTOTYPE ONLY — pre-populated from HubSpot CRM
+  let incorporationCountry: Option | null = {value: 'US', label: 'United States'};
+  let incorporationState:   Option | null = {value: 'Delaware', label: 'Delaware'};
 
-  // Tooltip
-  let showSpvTooltip = false;
+  $: regionOptions = incorporationCountry?.value === 'CA' ? canadianProvinceOptions : usStateOptions;
+  $: regionLabel   = incorporationCountry?.value === 'CA' ? 'Province / territory' : 'State';
+  $: showRegion    = incorporationCountry?.value === 'US' || incorporationCountry?.value === 'CA';
+
+  function onCountrySelect() {
+    incorporationState = null;
+  }
+
+  // AI kickoff jobs
+  let modalOpen = false;
+  let allDone   = false;
+
+  type Job = {label: string; result: string; done: boolean; ms: number};
+  let jobs: Job[] = [
+    {label: 'Resolving domain registrar…',             result: 'Registrar: Cloudflare',                              done: false, ms: 700},
+    {label: 'Checking state business records…',        result: 'Entity history: incorporated 2021, no name changes', done: false, ms: 1400},
+    {label: 'Scanning public filings for prior raises…', result: 'Fiscal year end: December 31 · Prior raise on file', done: false, ms: 2100},
+    {label: 'Checking LinkedIn and company website…',  result: 'Signing officer: Jordan Lee',                        done: false, ms: 2800},
+  ];
+
+  let hiddenJobs: Job[] = [
+    {label: 'Running anti-money laundering screening…', result: 'No matches found against financial crime, fraud, or politically exposed person databases', done: false, ms: 1100},
+    {label: 'Checking sanctions lists…',                result: 'Clear across all watched lists',                    done: false, ms: 1900},
+    {label: 'Verifying beneficial ownership…',          result: 'Ultimate beneficial owner: Jordan Lee (51%)',       done: false, ms: 2600},
+  ];
+
+  function start() {
+    modalOpen = true;
+    jobs.forEach((job, i) => {
+      setTimeout(() => {
+        jobs[i].done = true;
+        jobs = [...jobs];
+        if (jobs.every((j) => j.done)) allDone = true;
+      }, job.ms);
+    });
+    hiddenJobs.forEach((job, i) => {
+      setTimeout(() => {
+        hiddenJobs[i].done = true;
+        hiddenJobs = [...hiddenJobs];
+      }, job.ms);
+    });
+  }
+
+  function dismiss() {
+    modalOpen = false;
+    goto('/onboarding/new-customer/3');
+  }
 </script>
 
 <div class="flex h-full overflow-hidden">
   <div class="flex-1 overflow-auto">
-    <!-- State toggle header -->
     <div class="sticky top-0 z-10 border-b border-gray-200 bg-white px-8 py-4">
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3">
         <div>
-          <h1 class="text-xl font-semibold text-gray-900">Intake Form</h1>
-          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Step 1 of 4</p>
+          <h1 class="text-xl font-semibold text-gray-900">Let's get started</h1>
+          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Step 1 of 5</p>
         </div>
-        <div class="ml-auto flex rounded-md border border-gray-200 p-0.5 text-xs font-medium">
-          <button
-            on:click={() => (formState = 'pre-population')}
-            class="rounded px-3 py-1 transition-colors {formState === 'pre-population'
-              ? 'bg-gray-900 text-white'
-              : 'text-gray-500 hover:text-gray-900'}"
-          >
-            A — AI Pre-population
-          </button>
-          <button
-            on:click={() => (formState = 'compliance-check')}
-            class="rounded px-3 py-1 transition-colors {formState === 'compliance-check'
-              ? 'bg-gray-900 text-white'
-              : 'text-gray-500 hover:text-gray-900'}"
-          >
-            B — Compliance Pre-check
-          </button>
+        <div class="ml-auto flex items-center gap-1.5">
+          {#each [1, 2, 3, 4, 5] as step}
+            <div class="h-1.5 w-8 rounded-full {step === 1 ? 'bg-indigo-600' : 'bg-gray-200'}"></div>
+          {/each}
         </div>
       </div>
     </div>
 
-    <div class="p-8">
-      {#if formState === 'pre-population'}
-        <!-- ── STATE A: AI Pre-population ── -->
-        <div class="max-w-2xl space-y-6">
-          <!-- Document upload card -->
-          <div class="rounded-xl border-2 border-dashed border-indigo-200 bg-indigo-50/40 p-5">
-            <div class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-2xl text-indigo-400">upload_file</span>
-              <div class="flex-1">
-                <p class="text-sm font-semibold text-gray-800">
-                  Upload your Articles of Incorporation
-                </p>
-                <p class="mt-0.5 text-xs text-gray-500">
-                  We'll extract key details and pre-fill your form — legal structure, directors,
-                  registered agent, date of incorporation.
-                </p>
-              </div>
-            </div>
-            <div
-              class="mt-3 flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2"
-            >
-              <span class="material-symbols-outlined text-base text-green-500">check_circle</span>
-              <span class="text-xs font-medium text-green-700"
-                >Acme_Corp_AOI_2021.pdf — Fields updated</span
-              >
-              <Badge semantic={BadgeColor.SUCCESS} label="3 fields extracted" />
+    <div class="mx-auto max-w-xl px-8 py-8">
+      <div class="space-y-6">
+        <div>
+          <h2 class="text-base font-semibold text-gray-900">Tell us about your company</h2>
+          <p class="mt-1 text-sm text-gray-500">
+            We'll look up public records and pre-fill your intake form — saving time on later steps.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Company website -->
+          <div>
+            <label class="mb-1.5 block text-sm font-medium text-gray-700">Company website</label>
+            <TextInput value="https://acmecorp.com" placeholder="https://yourcompany.com" />
+            <div class="mt-1 flex items-center gap-1.5">
+              <span class="inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">HubSpot CRM</span>
+              <span class="text-[10px] text-gray-400">Used to look up your domain registrar and team information</span>
             </div>
           </div>
 
-          <!-- Deal type selector -->
+          <!-- Legal entity name -->
           <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
-              Offering type
-            </p>
-            <div class="flex gap-2">
-              <button
-                on:click={() => (dealType = 'reg-cf')}
-                class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors {dealType ===
-                'reg-cf'
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
-              >
-                Regulation CF
-              </button>
-              <button
-                on:click={() => (dealType = 'reg-a')}
-                class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors {dealType ===
-                'reg-a'
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
-                  : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
-              >
-                Regulation A+
-              </button>
+            <label class="mb-1.5 block text-sm font-medium text-gray-700">Legal entity name</label>
+            <TextInput value="Acme Corp" placeholder="As registered" />
+            <span class="mt-1 inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">HubSpot CRM</span>
+          </div>
+
+          <!-- Country + state selects -->
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <SelectInput
+                labelText="Country of incorporation"
+                options={countryOptions}
+                bind:value={incorporationCountry}
+                placeholder="Select country…"
+                on:select={onCountrySelect}
+              />
+              <span class="mt-1 inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">HubSpot CRM</span>
             </div>
-            {#if dealType === 'reg-a'}
-              <div class="mt-2 rounded-lg bg-blue-50 p-3 text-xs text-blue-700">
-                <strong>Deal type changed.</strong> Reg A+ fields updated — minimum raise amount and
-                offering circular sections now shown.
+            {#if showRegion}
+              <div>
+                <SelectInput
+                  labelText="{regionLabel} of incorporation"
+                  options={regionOptions}
+                  bind:value={incorporationState}
+                  placeholder="Select {regionLabel.toLowerCase()}…"
+                />
+                <span class="mt-1 inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">HubSpot CRM</span>
               </div>
             {/if}
           </div>
 
-          <!-- Pre-filled fields -->
-          <div class="space-y-3">
-            {#each fields as field}
-              <div class="relative">
-                <div class="flex items-center justify-between">
-                  <label class="mb-1 block text-xs font-medium text-gray-600"
-                    >{field.label}</label
-                  >
-                  {#if field.source && field.source !== 'manual'}
-                    <div class="mb-1 flex items-center gap-1">
-                      <span class="material-symbols-outlined text-sm text-indigo-400"
-                        >auto_awesome</span
-                      >
-                      <Badge
-                        semantic={sourceBadgeColor[field.source]}
-                        label={sourceLabel[field.source]}
-                      />
-                    </div>
-                  {/if}
-                </div>
-
-                {#if field.label === 'SPV structure'}
-                  <div class="relative">
-                    <TextInput
-                      placeholder="e.g. Series LLC, pass-through entity"
-                      value=""
-                    />
-                    <!-- Contextual guidance tooltip -->
-                    <button
-                      class="absolute right-2 top-2 text-gray-400 hover:text-gray-600"
-                      on:mouseenter={() => (showSpvTooltip = true)}
-                      on:mouseleave={() => (showSpvTooltip = false)}
-                      aria-label="Help"
-                    >
-                      <span class="material-symbols-outlined text-base">help_outline</span>
-                    </button>
-                    {#if showSpvTooltip}
-                      <div
-                        class="absolute right-0 top-full z-10 mt-1 w-64 rounded-lg border border-gray-200 bg-white p-3 text-xs leading-relaxed text-gray-600 shadow-lg"
-                      >
-                        <strong>SPV (Special Purpose Vehicle)</strong> — a separate legal entity used
-                        to pool investors. Common for Reg CF offerings where you want to consolidate
-                        your cap table. Leave blank if not using an SPV structure.
-                      </div>
-                    {/if}
+          <!-- Prior raise selection -->
+          <div>
+            <label class="mb-2 block text-sm font-medium text-gray-700">
+              Have you raised capital publicly before?
+            </label>
+            <div class="flex gap-3">
+              <button
+                on:click={() => (priorRaiseValue = 'no')}
+                class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
+                  {priorRaiseValue === 'no' ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
+              >No</button>
+              <button
+                on:click={() => (priorRaiseValue = 'yes')}
+                class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
+                  {priorRaiseValue === 'yes' ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
+              >Yes</button>
+            </div>
+            {#if priorRaise}
+              <div class="mt-3 space-y-3">
+                <div>
+                  <label class="mb-1.5 block text-sm font-medium text-gray-700">
+                    SEC CIK number
+                    <span class="font-normal text-gray-400">(optional)</span>
+                  </label>
+                  <TextInput value="" placeholder="e.g. 0001234567" />
+                  <div class="mt-1 flex items-center gap-1.5">
+                    <span class="inline-flex items-center gap-0.5 rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">HubSpot CRM <span class="opacity-60">?</span></span>
+                    <span class="text-[10px] text-gray-400">Your SEC issuer ID — lets us pull your filing history and fiscal year end</span>
                   </div>
+                </div>
+                <div>
+                  <label class="mb-1.5 block text-sm font-medium text-gray-700">
+                    Prior Form C URL
+                    <span class="font-normal text-gray-400">(optional)</span>
+                  </label>
+                  <TextInput value="" placeholder="e.g. https://www.sec.gov/cgi-bin/browse-edgar?…" />
+                  <div class="mt-1 flex items-center gap-1.5">
+                    <span class="inline-flex items-center gap-0.5 rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">HubSpot CRM <span class="opacity-60">?</span></span>
+                    <span class="text-[10px] text-gray-400">Lets us pre-load your prior offering terms and counsel details</span>
+                  </div>
+                </div>
+              </div>
+            {/if}
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <Button semantic="brand" label="Continue →" on:click={start} />
+        </div>
+      </div>
+    </div>
+
+    <!-- Background lookup modal -->
+    <Modal
+      bind:open={modalOpen}
+      title="Background extraction pipeline"
+      size="sm"
+      on:close={dismiss}
+    >
+      <svelte:fragment slot="body">
+        <div class="space-y-5 px-6 py-5">
+          <p class="text-sm text-gray-500">
+            {allDone
+              ? 'Extraction complete. Structured data is ready to be mapped to intake fields.'
+              : 'Triggered on form submission. These jobs run server-side and resolve before the issuer reaches the relevant intake steps.'}
+          </p>
+
+          <div class="space-y-2">
+            {#each jobs as job}
+              <div
+                class="flex items-center gap-3 rounded-lg border px-3 py-2.5
+                  {job.done ? 'border-green-100 bg-green-50/40' : 'border-gray-100 bg-gray-50'}"
+              >
+                {#if job.done}
+                  <span class="material-symbols-outlined text-base text-green-500">check_circle</span>
+                  <span class="text-sm text-gray-700">{job.result}</span>
                 {:else}
-                  <TextInput
-                    value={field.value}
-                    placeholder={field.value ? undefined : `Enter ${field.label.toLowerCase()}`}
-                  />
+                  <div class="h-4 w-4 flex-shrink-0 animate-spin rounded-full border-2 border-gray-200 border-t-indigo-500"></div>
+                  <span class="text-sm text-gray-500">{job.label}</span>
                 {/if}
               </div>
             {/each}
           </div>
 
-          <div class="flex justify-end gap-3 pt-2">
-            <Button semantic="neutral" label="Save draft" />
-            <Button semantic="brand" label="Submit for compliance check →" />
+          <div class="space-y-2">
+            <p class="text-xs text-gray-500">
+              These checks are required for regulatory compliance. Results feed into the issuer's risk profile and are reviewed internally before the raise is approved to go live.
+            </p>
+              {#each hiddenJobs as job}
+                <div
+                  class="flex items-center gap-3 rounded-lg border px-3 py-2.5
+                    {job.done ? 'border-green-100 bg-green-50/40' : 'border-gray-100 bg-gray-50'}"
+                >
+                  {#if job.done}
+                    <span class="material-symbols-outlined text-base text-green-500">check_circle</span>
+                    <span class="text-sm text-gray-700">{job.result}</span>
+                  {:else}
+                    <div class="h-4 w-4 flex-shrink-0 animate-spin rounded-full border-2 border-gray-200 border-t-indigo-500"></div>
+                    <span class="text-sm text-gray-500">{job.label}</span>
+                  {/if}
+                </div>
+              {/each}
           </div>
         </div>
-      {:else}
-        <!-- ── STATE B: Compliance Pre-check ── -->
-        <div class="max-w-2xl space-y-5">
-          <SectionNotice
-            semantic="warning"
-            title="1 compliance issue found before submission"
-            message="Your intake form was checked against SEC rules before submitting. Review the issue below and resubmit — catching this now avoids a week-10 rework."
+      </svelte:fragment>
+      <svelte:fragment slot="footer">
+        <div class="flex w-full justify-end">
+          <Button
+            semantic="brand"
+            label="Close"
+            on:click={dismiss}
           />
-
-          <!-- Flagged field -->
-          <div class="rounded-xl border border-red-200 bg-red-50/40 p-5">
-            <div class="flex items-start gap-3">
-              <span class="material-symbols-outlined text-xl text-red-500 mt-0.5">error</span>
-              <div class="space-y-2">
-                <div>
-                  <p class="text-sm font-semibold text-red-900">
-                    Offering perks — conflicts with Reg CF rule (17 CFR § 227.204)
-                  </p>
-                  <Badge semantic={BadgeColor.ERROR} label="SEC Rule conflict" />
-                </div>
-                <div class="rounded-lg border border-red-200 bg-white p-3 text-sm text-gray-700">
-                  <p><strong>What you entered:</strong> 10% bonus shares within 30 days</p>
-                  <p class="mt-2">
-                    <strong>Why it conflicts:</strong> Bonus share perks based on investment timing
-                    are considered discriminatory pricing under Reg CF — all investors in the same
-                    round must receive the same terms.
-                  </p>
-                  <p class="mt-2">
-                    <strong>What to change:</strong> Remove the time-based component. You may offer
-                    bonus shares as a perk to all investors equally, or replace with a non-equity perk
-                    (e.g. product discount, early access).
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Passing fields summary -->
-          <div
-            class="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-4 py-3"
-          >
-            <span class="material-symbols-outlined text-base text-green-500">check_circle</span>
-            <span class="text-sm text-green-700 font-medium">9 of 10 fields passed compliance check</span>
-          </div>
-
-          <div class="flex justify-end gap-3">
-            <Button semantic="neutral" label="← Back to form" />
-            <Button semantic="brand" label="Fix and resubmit" />
-          </div>
         </div>
-      {/if}
-    </div>
+      </svelte:fragment>
+    </Modal>
   </div>
 
   {#if $annotationsVisible}
     <AnnotationPanel
       screenNum={2}
-      screenTitle="Smart Intake Form + AI Pre-population"
+      screenTitle="Intake: Seed Inputs + AI Kickoff"
       {annotations}
       {painPoint}
     />

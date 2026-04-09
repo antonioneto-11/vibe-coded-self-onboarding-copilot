@@ -2,154 +2,146 @@
   import {page} from '$app/stores';
   import {annotationsVisible} from './prototypeStore';
 
-  type Screen = {
-    num: number;
-    label: string;
-    shortLabel: string;
-    path: string;
-  };
+  let screenPickerOpen = false;
+
+  $: isWelcome = $page.url.pathname === '/onboarding/new-customer/welcome';
 
   // PROTOTYPE ONLY — master screen list matching PROTOTYPE_BRIEF.md
-  const screens: Screen[] = [
-    {num: 1,  label: 'Onboarding Launchpad',                     shortLabel: 'Launchpad',         path: '/onboarding/new-customer/1'},
-    {num: 2,  label: 'Smart Intake Form + AI Pre-population',    shortLabel: 'Smart Intake',      path: '/onboarding/new-customer/2'},
-    {num: 3,  label: 'Treasury / Stripe Connect Setup',          shortLabel: 'Treasury',          path: '/onboarding/new-customer/3'},
-    {num: 4,  label: 'Due Diligence Upload + BD Review',         shortLabel: 'Due Diligence',     path: '/onboarding/new-customer/4'},
-    {num: 5,  label: 'Simplified BIP Form',                      shortLabel: 'BIP Form',          path: '/onboarding/new-customer/5'},
-    {num: 6,  label: 'Form C Builder with AI Draft',             shortLabel: 'Form C',            path: '/onboarding/new-customer/6'},
-    {num: 7,  label: 'Pre-launch QA / Test-live Mode',           shortLabel: 'Pre-launch QA',     path: '/onboarding/new-customer/7'},
-    {num: 8,  label: 'Company Profile (Canonical Record)',        shortLabel: 'Company Profile',   path: '/onboarding/company-profile'},
-    {num: 9,  label: 'Re-raise Launchpad',                       shortLabel: 'Re-raise',          path: '/onboarding/re-raise/9'},
-    {num: 10, label: 'Re-raise Intake — Change Detection',       shortLabel: 'Re-raise Intake',   path: '/onboarding/re-raise/10'},
-    {num: 11, label: 'IM Dashboard',                             shortLabel: 'IM Dashboard',      path: '/onboarding/im/11'},
-    {num: 12, label: 'AI-drafted Follow-up Email',               shortLabel: 'AI Follow-up',      path: '/onboarding/im/12'},
+  const screenGroups = [
+    {
+      label: 'New Customer Intake',
+      screens: [
+        {num: 1,  label: 'Welcome',                               path: '/onboarding/new-customer/welcome'},
+        {num: 2,  label: 'Seed Inputs + AI Kickoff',              path: '/onboarding/new-customer/2'},
+        {num: 3,  label: 'Team Contacts',                         path: '/onboarding/new-customer/3'},
+        {num: 4,  label: 'Document Uploads + Extraction',         path: '/onboarding/new-customer/4'},
+        {num: 5,  label: 'Offering Structure',                    path: '/onboarding/new-customer/5'},
+        {num: 6,  label: 'Onboarding Hub',                        path: '/onboarding/new-customer/hub'},
+      ],
+    },
+    {
+      label: 'Post-Intake',
+      screens: [
+        {num: 7,  label: 'Onboarding Launchpad',                  path: '/onboarding/new-customer/7'},
+        {num: 8,  label: 'Treasury / Stripe Connect',             path: '/onboarding/new-customer/8'},
+        {num: 9,  label: 'Due Diligence + BD Review',             path: '/onboarding/new-customer/9'},
+        {num: 10, label: 'Simplified BIP Form',                   path: '/onboarding/new-customer/10'},
+        {num: 11, label: 'Form C Builder with AI Draft',          path: '/onboarding/new-customer/11'},
+        {num: 12, label: 'Pre-launch QA / Test-live Mode',        path: '/onboarding/new-customer/12'},
+      ],
+    },
+    {
+      label: 'Company Profile',
+      screens: [
+        {num: 13, label: 'Company Profile (Canonical Record)',    path: '/onboarding/company-profile'},
+      ],
+    },
+    {
+      label: 'Re-raise',
+      screens: [
+        {num: 14, label: 'Re-raise Launchpad',                    path: '/onboarding/re-raise/14'},
+        {num: 15, label: 'Re-raise Intake — Change Detection',    path: '/onboarding/re-raise/15'},
+      ],
+    },
+    {
+      label: 'IM',
+      screens: [
+        {num: 16, label: 'IM Dashboard',                          path: '/onboarding/im/16'},
+        {num: 17, label: 'AI-drafted Follow-up Email',            path: '/onboarding/im/17'},
+      ],
+    },
   ];
 
-  $: pathname = $page.url.pathname;
-  $: isReRaise = pathname.startsWith('/onboarding/re-raise');
-  $: currentJourney = isReRaise ? 're-raise' : 'new-customer';
-
-  $: currentIdx = screens.findIndex(
-    (s) => pathname === s.path || pathname.startsWith(s.path + '/'),
-  );
-  $: currentScreen = currentIdx >= 0 ? screens[currentIdx] : null;
-  $: prevScreen = currentIdx > 0 ? screens[currentIdx - 1] : null;
-  $: nextScreen =
-    currentIdx >= 0 && currentIdx < screens.length - 1
-      ? screens[currentIdx + 1]
-      : null;
-
-  // Separator positions in the screen index (render after these screen numbers)
-  const separatorAfter = new Set([7, 10]);
+  function navigate(path: string) {
+    screenPickerOpen = false;
+    window.location.href = path;
+  }
 </script>
 
-<div class="flex h-full flex-col overflow-hidden">
-  <!-- ── Proto chrome: view / path toggles + annotation toggle ── -->
-  <div
-    class="flex flex-shrink-0 items-center gap-3 border-b border-gray-200 bg-white px-5 py-2.5"
-  >
-    <!-- Path toggle: New Customer / Re-raise -->
-    <div
-      class="flex items-center rounded-md border border-indigo-200 p-0.5 text-xs font-medium"
-    >
-      <a
-        href="/onboarding/new-customer/1"
-        class="rounded px-2.5 py-1 transition-colors {currentJourney === 'new-customer'
-          ? 'bg-indigo-600 text-white'
-          : 'text-indigo-600 hover:bg-indigo-50'}"
-      >
-        New Customer
-      </a>
-      <a
-        href="/onboarding/re-raise/9"
-        class="rounded px-2.5 py-1 transition-colors {currentJourney === 're-raise'
-          ? 'bg-indigo-600 text-white'
-          : 'text-indigo-600 hover:bg-indigo-50'}"
-      >
-        Re-raise
-      </a>
-    </div>
-
-    <div class="flex-1"></div>
-
-    <!-- Annotation toggle -->
-    <button
-      on:click={() => ($annotationsVisible = !$annotationsVisible)}
-      class="flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors {$annotationsVisible
-        ? 'border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100'
-        : 'border-gray-200 text-gray-500 hover:bg-gray-50 hover:text-gray-700'}"
-    >
-      <span class="material-symbols-outlined text-sm leading-none">sticky_note_2</span>
-      Annotations {$annotationsVisible ? 'on' : 'off'}
-    </button>
-  </div>
-
-  <!-- ── Screen index ── -->
-  <div
-    class="flex flex-shrink-0 items-center gap-0.5 overflow-x-auto border-b border-gray-100 bg-gray-50 px-4 py-2"
-  >
-    {#each screens as screen}
-      <a
-        href={screen.path}
-        title={screen.label}
-        class="flex flex-shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs transition-colors {currentScreen?.num ===
-        screen.num
-          ? 'bg-gray-900 font-semibold text-white'
-          : 'text-gray-500 hover:bg-gray-200 hover:text-gray-900'}"
-      >
-        <span
-          class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full text-[10px] font-bold {currentScreen?.num ===
-          screen.num
-            ? 'bg-white text-gray-900'
-            : 'bg-gray-200 text-gray-600'}">{screen.num}</span
-        >
-        <span class="hidden max-w-[96px] truncate xl:inline">{screen.shortLabel}</span>
-      </a>
-      {#if separatorAfter.has(screen.num)}
-        <div class="mx-1.5 h-4 w-px flex-shrink-0 bg-gray-300"></div>
-      {/if}
-    {/each}
-  </div>
-
+<div class="relative flex h-full flex-col overflow-hidden">
   <!-- ── Page slot ── -->
   <div class="flex-1 overflow-hidden">
     <slot />
   </div>
 
-  <!-- ── Next / Back bar ── -->
-  <div
-    class="flex flex-shrink-0 items-center justify-between border-t border-gray-200 bg-white px-6 py-3"
-  >
-    {#if prevScreen}
-      <a
-        href={prevScreen.path}
-        class="flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900"
-      >
-        <span class="material-symbols-outlined text-base leading-none">arrow_back</span>
-        <span>{prevScreen.num}. {prevScreen.shortLabel}</span>
-      </a>
-    {:else}
-      <div></div>
-    {/if}
+  <!-- ── Floating proto controls (hidden on welcome screen) ── -->
+  {#if !isWelcome}
+  <div class="pointer-events-none fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">
+    <!-- Annotations toggle -->
+    <button
+      on:click={() => ($annotationsVisible = !$annotationsVisible)}
+      class="pointer-events-auto flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium shadow-lg ring-1 transition-all {$annotationsVisible
+        ? 'bg-amber-50 text-amber-700 ring-amber-300 hover:bg-amber-100'
+        : 'bg-white text-gray-600 ring-gray-200 hover:bg-gray-50'}"
+    >
+      <span class="material-symbols-outlined text-sm leading-none">sticky_note_2</span>
+      Annotations
+    </button>
 
-    {#if currentScreen}
-      <span class="text-xs text-gray-400"
-        >{currentScreen.num} of {screens.length}</span
-      >
-    {:else}
-      <div></div>
-    {/if}
-
-    {#if nextScreen}
-      <a
-        href={nextScreen.path}
-        class="flex items-center gap-1.5 text-sm text-gray-600 hover:text-gray-900"
-      >
-        <span>{nextScreen.num}. {nextScreen.shortLabel}</span>
-        <span class="material-symbols-outlined text-base leading-none">arrow_forward</span>
-      </a>
-    {:else}
-      <div></div>
-    {/if}
+    <!-- Screen picker -->
+    <button
+      on:click={() => (screenPickerOpen = true)}
+      class="pointer-events-auto flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-medium text-gray-600 shadow-lg ring-1 ring-gray-200 transition-all hover:bg-gray-50"
+    >
+      <span class="material-symbols-outlined text-sm leading-none">grid_view</span>
+      Screens
+    </button>
   </div>
+  {/if}
 </div>
+
+<!-- ── Screen picker overlay ── -->
+{#if screenPickerOpen}
+  <!-- Backdrop -->
+  <div
+    class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm"
+    on:click={() => (screenPickerOpen = false)}
+    on:keydown={(e) => e.key === 'Escape' && (screenPickerOpen = false)}
+    role="button"
+    tabindex="-1"
+    aria-label="Close screen picker"
+  ></div>
+
+  <!-- Panel -->
+  <div
+    class="fixed left-1/2 top-1/2 z-50 w-[640px] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-xl border border-gray-200 bg-white shadow-2xl"
+  >
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+      <span class="text-sm font-semibold text-gray-900">Jump to screen</span>
+      <button
+        on:click={() => (screenPickerOpen = false)}
+        class="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-600"
+        aria-label="Close"
+      >
+        <span class="material-symbols-outlined text-base leading-none">close</span>
+      </button>
+    </div>
+
+    <!-- Screen groups -->
+    <div class="max-h-[70vh] overflow-y-auto p-5">
+      <div class="flex flex-col gap-5">
+        {#each screenGroups as group}
+          <div>
+            <p class="mb-2 text-[10px] font-semibold uppercase tracking-widest text-gray-400">
+              {group.label}
+            </p>
+            <div class="flex flex-col gap-0.5">
+              {#each group.screens as screen}
+                <button
+                  on:click={() => navigate(screen.path)}
+                  class="flex items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-gray-50"
+                >
+                  <span
+                    class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gray-100 text-[11px] font-bold text-gray-500"
+                  >{screen.num}</span>
+                  <span class="text-sm text-gray-700">{screen.label}</span>
+                </button>
+              {/each}
+            </div>
+          </div>
+        {/each}
+      </div>
+    </div>
+  </div>
+{/if}

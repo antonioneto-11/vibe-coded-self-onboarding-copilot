@@ -2,206 +2,309 @@
   import AnnotationPanel from '../../AnnotationPanel.svelte';
   import {annotationsVisible} from '../../prototypeStore';
   import type {AnnotationEntry} from '../../prototypeStore';
-  import {Badge, BadgeColor} from 'Catalyst/components/Badge';
   import {Button} from 'Catalyst/components/Button';
+  import {BaseInput} from 'Catalyst/components/BaseInput';
   import {TextInput} from 'Catalyst/components/TextInput';
-  import {TextArea} from 'Catalyst/components/TextArea';
+  import {SelectInput} from 'Catalyst/components/SelectInput';
+  import type {Option} from 'Catalyst/components/SelectInput';
 
   const annotations: AnnotationEntry[] = [
-    {solution: 'In-product Business Information Packet (BIP)', rank: 'N/A', theme: 2, complexity: 'Medium'},
+    {solution: 'Smart intake form (deal-type adaptive)',                                         rank: 18,    theme: 2, complexity: 'Medium'},
+    {solution: 'AI document intelligence pipeline (ingestion → pre-population → Form C draft)', rank: 3,     theme: 2, complexity: 'High'},
+    {solution: 'Billing contact validation at intake',                                           rank: 'N/A', theme: 2, complexity: 'Low'},
   ];
   const painPoint =
-    '~60% of the original BIP is irrelevant to crowdfunding issuers; busy executives routinely postpone or abandon the PDF form, directly delaying launch.';
+    'Offering structure fields entered manually, often with errors caught at week 10; no standard prep — issuers arrive underprepared and sessions run long or are skipped entirely.';
 
-  // PROTOTYPE ONLY
-  type Section = {id: number; label: string; complete: boolean; fields: Field[]};
-  type Field = {label: string; value?: string; placeholder?: string; type?: 'textarea' | 'text'; helpText?: string; prefilled?: boolean};
+  // Entity name changed
+  let entityChanged = 'no';
 
-  const sections: Section[] = [
+  // Fiscal year end
+  const fyeOptions: Option[] = [
+    {value: 'December 31',  label: 'December 31'},
+    {value: 'March 31',     label: 'March 31'},
+    {value: 'June 30',      label: 'June 30'},
+    {value: 'September 30', label: 'September 30'},
+    {value: 'Other',        label: 'Other'},
+  ];
+  let fyeValue: Option | null = {value: 'December 31', label: 'December 31'};
+
+  // Security type (merged pre-filled + preference)
+  const securityTypes = ['SAFE', 'Convertible Note', 'Common Equity', 'Preferred Equity', 'Not sure yet'];
+  let securityType = 'Common Equity';
+
+  // Pre-populated text fields
+  type SimpleField = {label: string; value: string; source: string; tooltip: string};
+  const simpleFields: SimpleField[] = [
     {
-      id: 1,
-      label: 'Company Information',
-      complete: true,
-      fields: [
-        {label: 'Legal company name', value: 'Acme Corp', prefilled: true},
-        {label: 'Business address', value: '123 Main St, Austin TX 78701', prefilled: true},
-        {label: 'Date incorporated', value: 'March 14, 2021', prefilled: true},
-        {label: 'State of incorporation', value: 'Delaware', prefilled: true},
-      ],
+      label:   'Minimum investment per investor',
+      value:   '$500',
+      source:  'Term sheet (TermSheet_v2.pdf)',
+      tooltip: 'The smallest amount a single investor can contribute to your raise. Reg CF issuers typically set this between $500 and $1,000 for equity offerings.',
     },
     {
-      id: 2,
-      label: 'Financial Information',
-      complete: false,
-      fields: [
-        {label: 'Total assets (most recent fiscal year)', value: '$2,400,000', prefilled: true},
-        {label: 'Total liabilities', value: '$380,000', prefilled: true},
-        {label: 'Annual revenue (most recent)', placeholder: 'e.g. $1,800,000'},
-        {label: 'Net income / (loss)', placeholder: 'e.g. ($250,000)'},
-        {label: 'Cash and cash equivalents', placeholder: 'e.g. $320,000'},
-      ].map(f => ({...f, value: f.value ?? '', helpText: undefined, type: 'text' as const})),
+      label:   'Signing officer',
+      value:   'Jordan Lee',
+      source:  'LinkedIn · company website',
+      tooltip: 'The person authorized to sign offering documents on behalf of your company — usually the CEO or a director.',
     },
     {
-      id: 3,
-      label: 'Officers & Directors',
-      complete: false,
-      fields: [
-        {label: 'CEO / President name', value: 'Jordan Lee', prefilled: true},
-        {label: 'CFO name', placeholder: 'If applicable'},
-        {label: 'Board directors', type: 'textarea', placeholder: 'List names and titles'},
-      ],
-    },
-    {
-      id: 4,
-      label: 'Business Description',
-      complete: false,
-      fields: [
-        {
-          label: 'Describe your business in plain language',
-          type: 'textarea',
-          placeholder: 'What does your company do, who are your customers, and what problem do you solve?',
-          helpText: 'Keep this to 2–3 sentences. The escrow bank needs to understand the nature of your business.',
-        },
-        {
-          label: 'How will you use the funds raised?',
-          type: 'textarea',
-          placeholder: 'e.g. 40% product development, 30% marketing, 20% working capital, 10% operational reserves',
-        },
-      ],
+      label:   'Domain provider',
+      value:   'Cloudflare',
+      source:  'WHOIS lookup',
+      tooltip: 'Your domain registrar. Used to verify your web presence and confirm domain ownership for investor-facing communications.',
     },
   ];
 
-  let activeSection = 2;
-  let showHelp: string | null = null;
+  // Jurisdiction toggles
+  let usSelected   = true;
+  let caSelected   = false;
+  let intlSelected = false;
+
+  // Pre-money valuation — auto-formats with commas
+  let valuationRaw = 8000000;
+  $: valuationFormatted = valuationRaw.toLocaleString('en-US');
+
+  function onValuationInput(e: Event) {
+    const input = e.target as HTMLInputElement;
+    const digits = input.value.replace(/[^0-9]/g, '');
+    valuationRaw = digits ? parseInt(digits, 10) : 0;
+    input.value = valuationRaw.toLocaleString('en-US');
+  }
+
+  // Manual fields
+  let perksConsidered = false;
 </script>
 
 <div class="flex h-full overflow-hidden">
   <div class="flex-1 overflow-auto">
-    <!-- Header -->
     <div class="sticky top-0 z-10 border-b border-gray-200 bg-white px-8 py-4">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
         <div>
-          <h1 class="text-xl font-semibold text-gray-900">Business Information Packet</h1>
-          <p class="mt-0.5 text-xs text-gray-500">
-            Required by your escrow bank · Reg CF only · Section {activeSection} of {sections.length}
-          </p>
+          <h1 class="text-xl font-semibold text-gray-900">Offering structure</h1>
+          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Step 4 of 4</p>
         </div>
-        <Badge semantic={BadgeColor.INFO} label="Simplified for Reg CF" />
-      </div>
-
-      <!-- Section progress -->
-      <div class="mt-4 flex gap-2">
-        {#each sections as s}
-          <button
-            on:click={() => (activeSection = s.id)}
-            class="flex flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-left transition-colors
-              {s.id === activeSection
-              ? 'border-indigo-300 bg-indigo-50'
-              : s.complete
-                ? 'border-green-200 bg-green-50/40'
-                : 'border-gray-100 bg-white'}"
-          >
-            <div
-              class="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full text-xs font-bold
-              {s.complete
-                ? 'bg-green-500 text-white'
-                : s.id === activeSection
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-gray-100 text-gray-400'}"
-            >
-              {#if s.complete}
-                <span class="material-symbols-outlined text-xs">check</span>
-              {:else}
-                {s.id}
-              {/if}
-            </div>
-            <span
-              class="hidden text-xs font-medium truncate xl:block {s.id === activeSection
-                ? 'text-indigo-700'
-                : s.complete
-                  ? 'text-green-700'
-                  : 'text-gray-500'}">{s.label}</span
-            >
-          </button>
-        {/each}
+        <div class="ml-auto flex items-center gap-1.5">
+          {#each [1, 2, 3, 4] as step}
+            <div class="h-1.5 w-8 rounded-full bg-indigo-600"></div>
+          {/each}
+        </div>
       </div>
     </div>
 
-    <div class="p-8">
-      <div class="max-w-xl">
-        {#each sections.filter((s) => s.id === activeSection) as section}
-          <div class="space-y-5">
-            <div class="flex items-center justify-between">
-              <h2 class="text-base font-semibold text-gray-900">
-                Section {section.id}: {section.label}
-              </h2>
-              {#if section.complete}
-                <Badge semantic={BadgeColor.SUCCESS} label="Complete" />
-              {/if}
-            </div>
+    <div class="mx-auto max-w-2xl px-8 py-8">
+      <div class="mb-6 flex items-start gap-3 rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
+        <span class="material-symbols-outlined mt-0.5 text-xl text-indigo-400">edit_note</span>
+        <div>
+          <p class="text-sm font-semibold text-indigo-900">Fill in what you know</p>
+          <p class="mt-0.5 text-xs text-indigo-700">
+            All of these fields can be updated later if you're not sure yet.
+          </p>
+        </div>
+      </div>
+      <div class="space-y-5">
 
-            <div class="space-y-4">
-              {#each section.fields as field}
-                <div class="relative">
-                  <div class="mb-1 flex items-center justify-between">
-                    <label class="text-sm font-medium text-gray-700">{field.label}</label>
-                    {#if field.prefilled}
-                      <span class="flex items-center gap-1 text-[10px] text-indigo-500">
-                        <span class="material-symbols-outlined text-xs">auto_awesome</span>
-                        Pre-filled from intake
-                      </span>
-                    {/if}
-                    {#if field.helpText}
-                      <button
-                        on:mouseenter={() => (showHelp = field.label)}
-                        on:mouseleave={() => (showHelp = null)}
-                        class="text-gray-300 hover:text-gray-500"
-                        aria-label="Help"
-                      >
-                        <span class="material-symbols-outlined text-base">help_outline</span>
-                      </button>
-                    {/if}
-                  </div>
-                  {#if field.type === 'textarea'}
-                    <TextArea
-                      value={field.value ?? ''}
-                      placeholder={field.placeholder ?? ''}
-                    />
-                  {:else}
-                    <TextInput
-                      value={field.value ?? ''}
-                      placeholder={field.placeholder ?? ''}
-                    />
-                  {/if}
-                  {#if showHelp === field.label && field.helpText}
-                    <div
-                      class="absolute right-0 top-full z-10 mt-1 w-60 rounded-lg border border-gray-200 bg-white p-3 text-xs leading-relaxed text-gray-600 shadow-lg"
-                    >
-                      {field.helpText}
-                    </div>
-                  {/if}
+        <!-- Entity name changed -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">Entity name changed in the last 3 years?</label>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                Required for SEC compliance. Any name change in the last 3 years must be disclosed in your offering documents.
+              </div>
+            </div>
+            <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Secretary of State (Delaware)</span>
+          </div>
+          <div class="flex gap-3">
+            <button
+              on:click={() => (entityChanged = 'no')}
+              class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
+                {entityChanged === 'no' ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
+            >No</button>
+            <button
+              on:click={() => (entityChanged = 'yes')}
+              class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
+                {entityChanged === 'yes' ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
+            >Yes</button>
+          </div>
+        </div>
+
+        <!-- Fiscal year end -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">Fiscal year end</label>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                The last day of your company's financial year. Used on your Form C and in financial disclosures. Most companies end on December 31.
+              </div>
+            </div>
+            <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">SEC EDGAR — prior Form C</span>
+          </div>
+          <SelectInput options={fyeOptions} bind:value={fyeValue} placeholder="Select date…" />
+        </div>
+
+        <!-- Security type (merged) -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">Security type</label>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                The type of investment instrument you're offering. This determines how investors participate in your company's growth and affects your Form C filings.
+              </div>
+            </div>
+            <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Term sheet (TermSheet_v2.pdf)</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {#each securityTypes as opt}
+              <button
+                on:click={() => (securityType = opt)}
+                class="rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors
+                  {securityType === opt
+                    ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
+                    : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
+              >{opt}</button>
+            {/each}
+          </div>
+        </div>
+
+        <!-- Editable pre-filled text fields -->
+        {#each simpleFields as field, i}
+          <div>
+            <div class="mb-1.5 flex items-center gap-1.5">
+              <label class="text-sm font-medium text-gray-700">{field.label}</label>
+              <div class="group/tip relative">
+                <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+                <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                  {field.tooltip}
                 </div>
-              {/each}
+              </div>
+              <span class="ml-auto inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">{field.source}</span>
             </div>
-
-            <div class="flex justify-between pt-2">
-              <Button
-                semantic="neutral"
-                label="← Previous section"
-                disabled={activeSection === 1}
-              />
-              {#if activeSection < sections.length}
-                <Button
-                  semantic="brand"
-                  label="Save & continue →"
-                  on:click={() => (activeSection = activeSection + 1)}
-                />
-              {:else}
-                <Button semantic="brand" label="Submit BIP" />
-              {/if}
-            </div>
+            <TextInput value={field.value} placeholder="" />
           </div>
         {/each}
+
+        <!-- Investor IR email -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">Investor IR email</label>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                A dedicated email address for investor questions during your raise. Shown publicly on your campaign page.
+              </div>
+            </div>
+            <span class="ml-auto inline-flex items-center gap-0.5 rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Company website <span class="opacity-60">?</span></span>
+          </div>
+          <TextInput value="invest@acmecorp.com" placeholder="e.g. invest@acmecorp.com" />
+        </div>
+
+        <!-- Investor jurisdiction -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">Investor jurisdiction</label>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                Defines who can invest in your offering. Each jurisdiction has different accreditation rules and regulatory requirements.
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            {#each [
+              {key: 'us',   label: 'US accredited & unaccredited investors',            selected: usSelected,   toggle: () => (usSelected = !usSelected)},
+              {key: 'ca',   label: 'Canadian accredited investors',                     selected: caSelected,   toggle: () => (caSelected = !caSelected)},
+              {key: 'intl', label: 'International accredited & unaccredited investors',  selected: intlSelected, toggle: () => (intlSelected = !intlSelected)},
+            ] as opt}
+              <button
+                on:click={opt.toggle}
+                class="flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors
+                  {opt.selected ? 'border-indigo-200 bg-indigo-50/60' : 'border-gray-100 bg-white hover:bg-gray-50'}"
+              >
+                <div class="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded border
+                  {opt.selected ? 'border-indigo-500 bg-indigo-500' : 'border-gray-300 bg-white'}">
+                  {#if opt.selected}
+                    <span class="material-symbols-outlined text-[10px] font-bold text-white">check</span>
+                  {/if}
+                </div>
+                <span class="text-sm {opt.selected ? 'text-indigo-700' : 'text-gray-700'}">{opt.label}</span>
+              </button>
+            {/each}
+          </div>
+        </div>
+
+        <!-- Ancillary fee -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">
+              Ancillary fee <span class="font-normal text-gray-400">(optional)</span>
+            </label>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                An additional fee charged to investors on top of the standard platform fee. Leave blank if you're not charging one.
+              </div>
+            </div>
+          </div>
+          <TextInput value="" placeholder="0" />
+        </div>
+
+        <!-- Target valuation -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">
+              Pre-money valuation <span class="font-normal text-gray-400">(optional)</span>
+            </label>
+            <span class="inline-flex items-center rounded border border-orange-200 bg-orange-50 px-1.5 py-0.5 text-[10px] font-medium text-orange-700">Term sheet (TermSheet_v2.pdf)</span>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                Your company's estimated value at the time of this raise. Used to calculate investor ownership and set conversion terms.
+              </div>
+            </div>
+          </div>
+          <BaseInput type="text" placeholder="0" value={valuationFormatted} on:input={onValuationInput}>
+            <span slot="prefix" class="flex items-center pl-3 text-sm text-gray-400">$</span>
+          </BaseInput>
+        </div>
+
+        <!-- Investor perks -->
+        <div>
+          <div class="mb-1.5 flex items-center gap-1.5">
+            <label class="text-sm font-medium text-gray-700">Are you considering investor perks?</label>
+            <div class="group/tip relative">
+              <span class="material-symbols-outlined cursor-default text-sm text-gray-300 hover:text-gray-400">info</span>
+              <div class="invisible group-hover/tip:visible pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 rounded-lg bg-gray-800 px-3 py-2 text-xs leading-relaxed text-white shadow-lg">
+                Non-equity incentives offered to investors, such as product discounts or early access. Perks must comply with SEC rules — time-based perks are not permitted under Reg CF.
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-3">
+            <button
+              on:click={() => (perksConsidered = false)}
+              class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
+                {!perksConsidered ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
+            >No</button>
+            <button
+              on:click={() => (perksConsidered = true)}
+              class="rounded-lg border px-4 py-2 text-sm font-medium transition-colors
+                {perksConsidered ? 'border-indigo-300 bg-indigo-50 text-indigo-700' : 'border-gray-200 text-gray-600 hover:border-gray-300'}"
+            >Yes</button>
+          </div>
+        </div>
+
+        <div class="flex justify-between pt-2">
+          <a href="/onboarding/new-customer/4">
+            <Button semantic="neutral" label="← Back" />
+          </a>
+          <a href="/onboarding/new-customer/hub">
+            <Button semantic="brand" label="Next →" />
+          </a>
+        </div>
+
       </div>
     </div>
   </div>
@@ -209,7 +312,7 @@
   {#if $annotationsVisible}
     <AnnotationPanel
       screenNum={5}
-      screenTitle="Simplified BIP Form (Reg CF)"
+      screenTitle="Intake: Offering Structure (AI pre-populated)"
       {annotations}
       {painPoint}
     />

@@ -1,7 +1,8 @@
 // PROTOTYPE ONLY — shared state for the onboarding prototype shell
 import {writable} from 'svelte/store';
 
-export const annotationsVisible = writable(true);
+export const annotationsVisible = writable(false);
+export const hubAnimationPlayed = writable(false);
 
 export type ThemeNumber = 1 | 2 | 3 | 4;
 

@@ -187,7 +187,7 @@
 <body>
 
 <h1>DealMaker Self-Service Onboarding — Future State: New Customer</h1>
-<p class="subtitle">Solution Prioritization Matrix · Discovery sessions: March 30 – April 6, 2026 · For stakeholder alignment and engineering scoping</p>
+<p class="subtitle">Solution Prioritization Matrix · Discovery sessions: March 30 – April 8, 2026 · For stakeholder alignment and engineering scoping</p>
 
 <div class="banner banner-green">
   <strong>Target outcome vs. current state</strong>
@@ -238,6 +238,7 @@
     <td class="cell">
       <span class="tag t-solution">Receives automated DealMaker portal login immediately on deal close — no wait for manual provisioning</span>
       <span class="tag t-solution">Onboarding launchpad visible from Day 0 — full roadmap, projected launch date, and first actions surfaced immediately</span>
+      <span class="tag t-solution">Onboarding cost disclosure: all expected third-party costs (Disqus, Klaviyo, SPV legal fees, Stripe Connect) surfaced at handoff — no mid-onboarding surprises after commitment</span>
       <span class="tag t-issuer">Joins kickoff call</span>
     </td>
     <td class="cell">
@@ -247,6 +248,8 @@
       <span class="tag t-solution">Compliance pre-check: offering terms, perk structures, and pricing validated against BD rules at submission — conflicts flagged immediately, not at week 10</span>
       <span class="tag t-solution">Consolidated DNS record list (Klaviyo, Webflow, portal email) delivered as a single handoff at intake — pre-launch blocker eliminated</span>
       <span class="tag t-solution">Offering structure (SPV, deal type, investor jurisdiction) confirmed and locked early — escrow setup can begin immediately</span>
+      <span class="tag t-solution">Billing contact validation: distinct billing email enforced at intake with inline guidance — prevents invoice misrouting and AR accumulation discovered at first disbursement</span>
+      <span class="tag t-solution">Brand asset collection routed to marketing contact (captured during intake) with pixel-exact format specifications — not to the founder/CEO; eliminates IM reformatting on every deal</span>
     </td>
     <td class="cell">
       <span class="tag t-issuer">Story-finding workshop (target: Day 3)</span>
@@ -260,19 +263,20 @@
       <span class="tag t-beta">In beta now — issuer document upload directly in DealMaker product is actively being tested</span>
       <span class="tag t-solution">Upload due diligence documents directly in DealMaker portal — no SharePoint, no external links, no manual tracking</span>
       <span class="tag t-solution">In-product BD review: feedback tied to specific documents; targeted clarification requests sent via portal notification — no generic emails</span>
-      <span class="tag t-solution">Reg CF only: Simplified in-product Business Information Packet — only crowdfunding-relevant fields shown; pre-filled from intake data where possible</span>
+      <span class="tag t-solution">Plain-language DD guidance: each requirement has a TLDR card (what it is, why DealMaker needs it, how to get it quickly) with Required vs. Optional tagging — eliminates recurring clarifying questions and issuer effort on unnecessary documents</span>
+      <span class="tag t-solution">Reg CF only: Simplified in-product Business Information Packet — only crowdfunding-relevant fields shown; multi-officer flow collects per-person fields (ID, attestation) individually; pre-filled from intake data where possible</span>
       <span class="tag t-solution">SEC EDGAR CIK code: issuers prompted to obtain their EDGAR CIK during due diligence with inline instructions — not left to discover at filing time (currently a 2-week task landing 6+ weeks too late)</span>
       <span class="tag t-ai">Historical shareholder cap table uploaded → AI auto-reformats to required Solo TA format (15–20 hr manual task reduced to ~1 hr)</span>
     </td>
     <td class="cell">
       <span class="tag t-solution">Form C builder available by default — no per-customer DMS activation required; standardized output reduces review overhead</span>
-      <span class="tag t-ai">AI-assisted Form C draft generated from intake data + uploaded documents — issuer and counsel review and refine rather than compile from scratch</span>
+      <span class="tag t-ai">AI document intelligence pipeline: articles of incorporation + intake data → AI extracts and pre-populates fields → generates first draft of Form C for issuer and counsel to review and refine, not compile from scratch</span>
+      <span class="tag t-solution">In-product document redlining: DMS leaves inline comments on Form C and legal docs tied to specific sections; tracked changes enforced — counsel cannot submit full document re-reviews; resubmission gated until all open comments resolved</span>
       <span class="tag t-solution">Subscription agreement auto-generated from intake data — correct addenda (signature page, international investor pages) included automatically based on offering structure confirmed at intake</span>
       <span class="tag t-solution">Escrow 2.0: DealMaker Securities acts as escrow agent — no EBT due diligence PDF; programmatic escrow account opening at company level</span>
     </td>
     <td class="cell">
-      <span class="tag t-solution">Pre-launch test-live portal mode: Zap integrations and email flows configured and tested before Active status — portal not yet publicly accessible to investors</span>
-      <span class="tag t-solution">Portal forecasting and Zap tabs unlocked before Active status — MarServ and comms team unblocked for pre-launch config</span>
+      <span class="tag t-solution">Pre-Active portal unlocking: test-live mode lets Zap integrations and email flows be configured and tested before Active status — portal not yet publicly accessible to investors; forecasting and Zap tabs unlocked from Amending stage so MarServ and comms team are unblocked from Day 1</span>
       <span class="tag t-solution">Stripe Connect: streamlined onboarding; payout destination confirmation replaces full re-entry</span>
       <span class="tag t-issuer">DNS records already live (front-loaded at intake Phase 3) — no last-minute configuration blocker</span>
       <span class="tag t-issuer">Disqus comment board setup (non-MS deals)</span>
@@ -313,17 +317,17 @@
     <td class="row-label">Impl. Manager</td>
     <td class="cell"><span class="tag t-empty">— pre-close —</span></td>
     <td class="cell">
-      <span class="tag t-auto">Onboarding project auto-created in-product from deal type template on Closed Won — no manual Arrows setup</span>
-      <span class="tag t-auto">Portal shell provisioned automatically — no Slack ping to broker dealer team required</span>
-      <span class="tag t-auto">MarServ team members auto-provisioned with correct portal roles when deal configured for Marketing Services — no manual email copy-paste</span>
+      <span class="tag t-auto">Automated deal provisioning on close: portal shell created, issuer login sent, and MarServ team members provisioned with correct roles — one orchestrated workflow on Closed Won; no manual Slack pings, no copy-paste</span>
+      <span class="tag t-auto">Configurable onboarding template auto-applied by deal type (Reg CF / Reg A / Basic × with/without MarServ) — 6 distinct flows maintained by IMs without engineering involvement</span>
+      <span class="tag t-solution">CF + Reg A combined onboarding track: issuers purchasing both deal types onboarded in parallel from Day 1 — no sequential CF-first, Reg A-deferred workflow</span>
       <span class="tag t-im">Join kickoff call</span>
     </td>
     <td class="cell">
       <span class="tag t-solution">Parallel task tracks: company setup, document upload, DNS config, and Creative &amp; Strategy run simultaneously — non-sequential tasks separated from hard dependencies so workstreams don't queue behind each other</span>
-      <span class="tag t-solution">AM/IM onboarding dashboard: real-time intake progress per issuer visible — no manual HubSpot tracking</span>
-      <span class="tag t-auto">Stall detection: if issuer hasn't progressed in X days, IM automatically alerted with the specific step they're blocked on</span>
-      <span class="tag t-ai">AI-drafted follow-up email generated when stall detected — IM reviews and sends, not composes from scratch</span>
-      <span class="tag t-auto">Role-based task routing: BD, TA, and MarServ tasks automatically assigned to correct internal teams — no manual Slack delegation</span>
+      <span class="tag t-solution">IM/AM operations dashboard + onboarding health score: real-time intake progress per issuer visible; composite health signal (days elapsed, % tasks complete, open blockers) surfaces at-risk accounts early — no manual HubSpot tracking</span>
+      <span class="tag t-auto">Issuer engagement &amp; accountability loop: stall detection alerts IM with the specific blocked step → launch date cascade recalculates and surfaces the real cost of delay to issuer → AI-drafted follow-up email ready for IM review in one click</span>
+      <span class="tag t-auto">Internal notifications &amp; automated task routing: BD, TA, and MarServ tasks automatically assigned to correct internal roles; document upload and inactivity alerts replace manual SharePoint polling — no manual Slack delegation</span>
+      <span class="tag t-solution">Deal structure working session scheduled in first 2 weeks: AM + IM work with issuer on securities type, pricing, SPV route, and perk design — pre-session intake questionnaire surfaced in-product; unblocks Form C and escrow setup earlier in the timeline</span>
     </td>
     <td class="cell">
       <span class="tag t-im">Available for issuer questions; monitors progress via dashboard</span>
@@ -331,9 +335,9 @@
     </td>
     <td class="cell">
       <span class="tag t-solution">In-product BD review status visible in dashboard — no email chasing to determine where review stands</span>
-      <span class="tag t-auto">TA automatically notified when issuer submits onboarding package — no manual Slack message required</span>
-      <span class="tag t-solution">Onboarding health score per account: composite signal of days elapsed, % tasks complete, open blockers, document status</span>
-      <span class="tag t-auto">Stall alerts continue throughout; AI-drafted follow-ups available at any stage</span>
+      <span class="tag t-auto">Internal notifications &amp; automated task routing: TA automatically notified when issuer submits onboarding package; document activity alerts surface in real time — no manual Slack or SharePoint polling</span>
+      <span class="tag t-solution">IM/AM operations dashboard + onboarding health score: composite signal of days elapsed, % tasks complete, open BD comments, third-party dependencies outstanding — early warning before issues compound</span>
+      <span class="tag t-auto">Issuer engagement &amp; accountability loop continues throughout: stall alerts active at every stage; AI-drafted follow-ups available on demand</span>
     </td>
     <td class="cell">
       <span class="tag t-im">Monitor Form C and legal document progress via dashboard</span>
@@ -453,9 +457,8 @@
     <td class="cell"><span class="tag t-empty">— not yet active —</span></td>
     <td class="cell">
       <span class="tag t-beta">In beta now — BD review and approval directly in DealMaker product is actively being tested</span>
-      <span class="tag t-solution">In-product review workflow: BD feedback tied to specific documents and fields — no email chains; review thread fully traceable and visible to IM</span>
-      <span class="tag t-auto">Review tasks auto-assigned via role-based routing — no manual IM delegation</span>
-      <span class="tag t-solution">BD marks comments resolved or outstanding; issuer resubmission blocked until all open comments are cleared</span>
+      <span class="tag t-solution">Broker dealer review workflow in-product: BD feedback tied to specific documents and fields — no email chains; review thread fully traceable and visible to IM; issuer resubmission blocked until all open comments are cleared</span>
+      <span class="tag t-auto">Internal notifications &amp; automated task routing: review tasks auto-assigned to BD via role-based routing — no manual IM delegation</span>
     </td>
     <td class="cell">
       <span class="tag t-solution">Significantly fewer revision cycles due to compliance pre-check at intake eliminating the most common late-stage discrepancies</span>
@@ -476,15 +479,14 @@
       <span class="tag t-auto">TA automatically notified when a TA-relevant deal type is detected on close — no manual Slack message required</span>
     </td>
     <td class="cell">
-      <span class="tag t-solution">Auto-issuance configured as default for all new eligible issuers (volume-based, time-based, or loyalty list perks qualify)</span>
-      <span class="tag t-solution">Simplified TA documentation: single contract paragraph authorizing share issuance (replacing 5 separate documents — pending legal approval)</span>
-      <span class="tag t-solution">Issuer-approved email language for share issuance communications collected during intake — not chased manually before each issuance</span>
+      <span class="tag t-solution">Auto-issuance as default for new issuers: all new eligible issuers enrolled automatically (volume-based, time-based, or loyalty list perks qualify); perk eligibility validated at intake</span>
+      <span class="tag t-solution">Simplified TA documentation: single contract paragraph authorizing share issuance (replacing 5 separate documents — pending legal approval); removes primary adoption barrier</span>
+      <span class="tag t-solution">TA email language approval collected at onboarding — prerequisite for auto-issuance; no longer chased manually before each issuance</span>
     </td>
     <td class="cell"><span class="tag t-empty">— not yet active —</span></td>
     <td class="cell">
-      <span class="tag t-auto">TA automatically notified when issuer submits onboarding package — TA review workflow triggered</span>
-      <span class="tag t-auto">Issuer receives automated TA onboarding progress updates in-portal — no manual TA email required</span>
-      <span class="tag t-ai">Historical shareholder cap table auto-reformatted to Solo format via AI — TA reviews clean output, not raw data</span>
+      <span class="tag t-auto">Internal notifications &amp; automated task routing: TA automatically notified when issuer submits onboarding package — TA review workflow triggered; issuer receives automated TA progress updates in-portal</span>
+      <span class="tag t-ai">AI-powered historical shareholder data reformatting: cap table auto-reformatted to Solo TA format via AI (Connor's prompt, 10/10 success rate) — 15–20 hr manual task reduced to ~1 hr</span>
       <span class="tag t-solution">Corporate documents (incorporation, bylaws) sourced from DealMaker portal record — no duplicate collection required from issuer</span>
       <span class="tag t-solution">Client score surfaced to TA at onboarding initiation — high-value Excel clients flagged for proactive engagement; smaller deals follow standard path</span>
     </td>

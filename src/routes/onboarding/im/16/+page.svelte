@@ -290,7 +290,7 @@
 
   {#if $annotationsVisible}
     <AnnotationPanel
-      screenNum={11}
+      screenNum={16}
       screenTitle="IM Dashboard"
       {annotations}
       {painPoint}

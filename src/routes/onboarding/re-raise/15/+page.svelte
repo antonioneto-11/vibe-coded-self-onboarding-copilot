@@ -259,7 +259,7 @@
 
   {#if $annotationsVisible}
     <AnnotationPanel
-      screenNum={10}
+      screenNum={15}
       screenTitle="Re-raise Intake — Change Detection + Bad Actor Check"
       {annotations}
       {painPoint}

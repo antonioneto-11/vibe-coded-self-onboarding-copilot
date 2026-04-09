@@ -82,6 +82,28 @@ Mark any stubbed data or workarounds with a `// PROTOTYPE ONLY` comment.
 - Variant-based components use the `tailwind-variants` (`tv`) pattern with slots
 - Prefer Catalyst components over writing raw HTML/Tailwind — they carry the correct design tokens
 
+### Before writing any UI element, check for an existing Catalyst component
+
+**Always look first.** Common elements that have Catalyst equivalents and must not be reimplemented with raw HTML:
+
+| Need | Use | Import from |
+|---|---|---|
+| Text input | `TextInput` | `Catalyst/components/TextInput` |
+| Dropdown / select | `SelectInput` (takes `options: {value, label}[]`, `bind:value: Option \| null`, `labelText`) | `Catalyst/components/SelectInput` |
+| Toggle button group | `ToggleSelect` (takes `name`, `options`, `bind:value: string`) | `Catalyst/components/ToggleSelect` |
+| File upload zone | `FileDropZone` (takes `bind:file: File \| null`, `hint`, `accept`) | `Catalyst/components/FileDropZone/FileDropZone.svelte` |
+| Tooltip on hover | `Tooltip` (takes `triggeredBy` CSS selector, `label`, `placement`) | `Catalyst/components/Tooltip` |
+| Badge / pill | `Badge` (takes `semantic: BadgeColor`, `label`) | `Catalyst/components/Badge` |
+| Button | `Button` (takes `semantic`, `label`) | `Catalyst/components/Button` |
+| Icon | `Icon` (takes `name` from material-symbols) | `Catalyst/components/Icon/Icon.svelte` |
+| Modal / dialog | `Modal` | `Catalyst/components/Modal` |
+| Textarea | `TextArea` | `Catalyst/components/TextArea` |
+| Notice / alert banner | `SectionNotice` | `Catalyst/components/SectionNotice` |
+
+If a needed component doesn't exist in Catalyst, create a new one in `catalyst/components/` following the existing pattern: a `.svelte` file with `tv()` variants, an `index.ts` exporting the component and its types, and TypeScript strict props via `export let`.
+
+Check `frontend-components/` for higher-level wrappers built on top of Catalyst (e.g. `CountryRegionV2/CountrySelect.svelte`, `CountryRegionV2/RegionSelect.svelte`). These can be imported via the `Components` alias but most make API calls — check before using in a prototype.
+
 ## Keeping the component library up to date
 
 The `catalyst/`, `frontend-components/`, `frontend-utility/`, and `frontend-types/` folders are snapshots from the DealMaker main repo. When the dev team ships new or updated components, run the sync script to pull them in.

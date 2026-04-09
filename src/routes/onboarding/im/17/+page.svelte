@@ -160,7 +160,7 @@ DealMaker Implementation Manager`;
 
   {#if $annotationsVisible}
     <AnnotationPanel
-      screenNum={12}
+      screenNum={17}
       screenTitle="AI-drafted Follow-up Email (Stall Alert)"
       {annotations}
       {painPoint}

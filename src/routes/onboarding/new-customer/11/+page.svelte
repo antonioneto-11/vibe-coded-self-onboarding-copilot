@@ -265,7 +265,7 @@
 
   {#if $annotationsVisible}
     <AnnotationPanel
-      screenNum={6}
+      screenNum={11}
       screenTitle="Form C Builder with AI Draft"
       {annotations}
       {painPoint}

@@ -146,7 +146,7 @@
 
   {#if $annotationsVisible}
     <AnnotationPanel
-      screenNum={9}
+      screenNum={14}
       screenTitle="Re-raise Launchpad"
       {annotations}
       {painPoint}

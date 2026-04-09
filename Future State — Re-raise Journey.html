@@ -197,7 +197,7 @@
 <body>
 
 <h1>DealMaker Self-Service Onboarding — Future State: Re-raise</h1>
-<p class="subtitle">For existing issuers launching a subsequent offering · Reg CF most common · Solution Prioritization Matrix · Discovery complete April 6, 2026</p>
+<p class="subtitle">For existing issuers launching a subsequent offering · Reg CF most common · Solution Prioritization Matrix · Updated April 8, 2026</p>
 
 <div class="banner banner-green">
   <strong>Target outcome vs. current state</strong>
@@ -258,14 +258,16 @@
       <span class="tag t-issuer">Contacts AM to initiate new offering</span>
       <span class="tag t-carry">Logs into existing DealMaker account — credentials retained from prior raise</span>
       <span class="tag t-solution">Onboarding launchpad loads pre-populated re-raise checklist — company data already present; only delta items surfaced</span>
+      <span class="tag t-solution">Onboarding cost disclosure: any new third-party costs for the new offering (new Disqus board, updated Klaviyo plan, platform changes) confirmed at re-raise initiation — no mid-raise surprises</span>
     </td>
     <td class="cell">
-      <span class="tag t-carry">Company profile pre-loaded: team, counsel, auditor, bank/escrow details, investor jurisdiction all carried forward</span>
-      <span class="tag t-solution">Confirms or updates delta only: new offering terms, revised perk structure, updated key dates, any team/counsel changes</span>
-      <span class="tag t-solution">Change detection: system surfaces any discrepancies between new inputs and prior raise data for issuer to review before proceeding</span>
-      <span class="tag t-solution">Conditional bad actor check: "Have any directors or officers changed since your last offering?" — if no, check is skipped entirely; if yes, only new individuals' information collected</span>
+      <span class="tag t-carry">Company data model: company profile pre-loaded with all durable data — team, counsel, auditor, bank/escrow details, investor jurisdiction all carried forward from company-level record</span>
+      <span class="tag t-solution">Re-raise fast path: confirms or updates delta only — new offering terms, revised perk structure, updated key dates, any team/counsel changes; change detection surfaces discrepancies against prior raise data before proceeding</span>
+      <span class="tag t-solution">Conditional bad actor check: "Have any directors or officers changed since your last offering?" — if no, check skipped entirely; if yes, only new individuals' information collected</span>
+      <span class="tag t-solution">Social platform connection health check: Meta, Google, Instagram, and YouTube connections verified active at re-raise initiation — lapses surfaced immediately, not mid-campaign</span>
       <span class="tag t-solution">Document expiry check: bank statement refresh (3-month window) and bad actor check expiry (~12 months) flagged proactively at intake — issuer knows what's required before it becomes a blocker</span>
       <span class="tag t-solution">Compliance pre-check runs on new/updated offering terms and perk structures at intake submission</span>
+      <span class="tag t-solution">Billing contact validation: distinct billing email confirmed or updated at re-raise intake — prevents invoice misrouting on new offering cycle</span>
     </td>
     <td class="cell">
       <span class="tag t-issuer">If re-raise is within ~9 months of prior raise and no rebrand: no story-finding workshop — brand is established. Decision made jointly with creative strategist.</span>
@@ -275,20 +277,21 @@
     </td>
     <td class="cell">
       <span class="tag t-beta">In beta now — issuer document upload directly in DealMaker product is actively being tested</span>
-      <span class="tag t-carry">Prior-raise corporate documents carried forward at company level — no re-upload required for unchanged docs</span>
+      <span class="tag t-carry">Company data model: prior-raise corporate documents carried forward at company level — no re-upload required for unchanged docs</span>
       <span class="tag t-solution">System prompts only for documents that have changed or expired since last raise — no blanket re-submission required</span>
-      <span class="tag t-solution">In-product BD review: same in-product workflow as new customer; feedback tied to specific changed or updated documents only</span>
+      <span class="tag t-solution">Plain-language DD guidance: required vs. optional tagging surfaced for changed or expired documents only — no full re-explanation of unchanged requirements; TLDR cards for any new document types</span>
+      <span class="tag t-solution">Broker dealer review workflow in-product: same workflow as new customer; feedback tied to specific changed or updated documents only; resubmission gated until all open comments resolved</span>
       <span class="tag t-solution">Conditional bad actor check resolved at intake — only new individuals' IDs submitted here if applicable</span>
       <span class="tag t-solution">SEC EDGAR CIK code: system checks whether CIK is already on file from prior raise — only prompts if missing or verification required; no blind re-prompting for returning issuers</span>
     </td>
     <td class="cell">
-      <span class="tag t-carry">Prior Form C pre-populated: ~95% of content carries forward; issuer and counsel update delta only</span>
-      <span class="tag t-ai">AI flags structural changes between new offering inputs and prior Form C — highlights what's different so counsel focuses review effort correctly</span>
+      <span class="tag t-carry">AI document intelligence pipeline: prior Form C pre-populated (~95% carries forward); AI flags structural changes between new offering inputs and prior Form C — counsel updates delta only, not the full document</span>
+      <span class="tag t-solution">In-product document redlining: DMS reviews only changed Form C sections; tracked changes enforced — no full re-review of prior-raise content; resubmission gated until all open comments resolved</span>
       <span class="tag t-solution">Subscription agreement: updated automatically if international investor selection or perk structure has changed — no mid-raise re-upload required</span>
     </td>
     <td class="cell">
-      <span class="tag t-carry">Payout account details carried forward (Escrow 2.0) — no Stripe re-entry for repeat issuer</span>
-      <span class="tag t-solution">Pre-launch test-live portal mode available — Zap integrations and email flows verified pre-launch</span>
+      <span class="tag t-carry">Re-raise fast path: payout account details carried forward (Escrow 2.0) — repeat issuer confirms existing payment destination, not full Stripe re-entry</span>
+      <span class="tag t-solution">Pre-Active portal unlocking: test-live mode available — Zap integrations and email flows verified pre-launch; forecasting and Zap tabs accessible without waiting for Active status</span>
       <span class="tag t-carry">DNS records already live from prior raise — verified, not rebuilt</span>
       <span class="tag t-issuer">New Disqus comment board created for new offering (required per offering)</span>
       <span class="tag t-issuer">Confirm launch readiness in portal</span>
@@ -315,15 +318,14 @@
   <tr class="lane-im">
     <td class="row-label">Impl. Manager</td>
     <td class="cell">
-      <span class="tag t-auto">Re-raise onboarding project auto-created from existing company record — no new template setup, no Arrows project, no data collection required</span>
-      <span class="tag t-auto">MarServ team re-provisioned automatically if deal configured for Marketing Services</span>
+      <span class="tag t-auto">Automated deal provisioning on close: re-raise project auto-created from existing company record; MarServ team re-provisioned automatically if deal configured for Marketing Services — no new template setup, no Arrows project, no manual copy-paste</span>
+      <span class="tag t-auto">Configurable onboarding template auto-applied for re-raise deal type — same IM-maintained templates, shorter delta-only task set</span>
       <span class="tag t-im">Join re-raise kickoff call (brief)</span>
     </td>
     <td class="cell">
-      <span class="tag t-solution">Change detection report surfaced in IM dashboard — IM reviews only what's changed vs. prior raise, not the full company record</span>
-      <span class="tag t-auto">Stall detection active with shorter SLA given compressed re-raise timeline</span>
-      <span class="tag t-ai">AI-drafted follow-up email available if issuer stalls on delta completion</span>
-      <span class="tag t-solution">Launch date cascade active from Day 0 — shows compressed timeline target and flags any slippage in real time</span>
+      <span class="tag t-solution">IM/AM operations dashboard + onboarding health score: change detection report surfaced in dashboard — IM reviews only what's changed vs. prior raise, not the full company record; health score reflects compressed re-raise SLA</span>
+      <span class="tag t-auto">Issuer engagement &amp; accountability loop: stall detection active with shorter SLA → launch date cascade flags slippage in real time → AI-drafted follow-up email ready for IM review if issuer stalls on delta completion</span>
+      <span class="tag t-solution">Deal structure working session (if new offering type or structure): AM + issuer confirm new securities type, pricing, and perk design — condensed session for returning issuers; not required if offering structure is unchanged</span>
     </td>
     <td class="cell">
       <span class="tag t-im">Available for questions; monitors creative progress via dashboard</span>
@@ -382,6 +384,7 @@
       <span class="tag t-creative">If recent re-raise: skip story-finding workshop; deliver updated campaign brief and revised perk summary only</span>
       <span class="tag t-creative">If 9+ months or rebrand: full creative process — story-finding workshop, full campaign brief, full creative assets</span>
       <span class="tag t-creative">Decision made jointly with issuer; creative strategist owns the call</span>
+      <span class="tag t-solution">Re-raise creative asset library: per-company versioned creative assets with performance tagging surfaced at re-raise start — team defaults to confirmed top-performers as controls, adds new angles; no manual cross-referencing of prior dashboards and Drive folders</span>
     </td>
     <td class="cell">
       <span class="tag t-creative">Confirm perk / term alignment with due diligence inputs</span>
@@ -439,12 +442,11 @@
     <td class="cell"><span class="tag t-empty">— not yet active —</span></td>
     <td class="cell">
       <span class="tag t-beta">In beta now — BD review and approval directly in DealMaker product is actively being tested</span>
-      <span class="tag t-solution">In-product review workflow: BD reviews only changed or expired documents — not the full prior-raise DD package</span>
-      <span class="tag t-auto">Review tasks auto-assigned via role-based routing</span>
-      <span class="tag t-solution">Significantly lighter review scope than new customer — most corporate structure docs are evergreen</span>
+      <span class="tag t-solution">Broker dealer review workflow in-product: BD reviews only changed or expired documents — not the full prior-raise DD package; significantly lighter review scope as most corporate structure docs are evergreen</span>
+      <span class="tag t-auto">Internal notifications &amp; automated task routing: review tasks auto-assigned to BD via role-based routing — no manual IM delegation</span>
     </td>
     <td class="cell">
-      <span class="tag t-solution">Form C delta review in-product: BD reviews only changed sections — tracked changes enforced so diff is immediately clear</span>
+      <span class="tag t-solution">In-product document redlining for Form C delta: BD reviews only changed sections; tracked changes enforced — counsel cannot re-submit full documents; resubmission gated until all open comments resolved</span>
       <span class="tag t-solution">Fewer revision cycles due to compliance pre-check catching perk/term changes at intake</span>
     </td>
     <td class="cell">
@@ -469,8 +471,7 @@
     </td>
     <td class="cell"><span class="tag t-empty">— not yet active —</span></td>
     <td class="cell">
-      <span class="tag t-auto">TA automatically notified when issuer submits onboarding package — TA review workflow triggered</span>
-      <span class="tag t-auto">Issuer receives automated TA progress updates in-portal — no manual TA email</span>
+      <span class="tag t-auto">Internal notifications &amp; automated task routing: TA automatically notified when issuer submits onboarding package — TA review workflow triggered; issuer receives automated TA progress updates in-portal</span>
       <span class="tag t-ta">TA reads new Form C to verify share structure changes and compliance (AI-assisted review flagging material changes)</span>
     </td>
     <td class="cell"><span class="tag t-empty">— not yet active —</span></td>
