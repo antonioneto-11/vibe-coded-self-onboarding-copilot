@@ -4,6 +4,6 @@
 
   // PROTOTYPE ONLY — /onboarding redirects to the first screen
   onMount(() => {
-    goto('/onboarding/new-customer/1');
+    goto('/onboarding/new-customer/welcome');
   });
 </script>

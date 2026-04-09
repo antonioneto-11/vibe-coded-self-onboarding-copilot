@@ -4,6 +4,6 @@
 
   // PROTOTYPE ONLY — root redirects to the first prototype screen
   onMount(() => {
-    goto('/onboarding/new-customer/1');
+    goto('/onboarding/new-customer/welcome');
   });
 </script>

@@ -1,6 +1,14 @@
 <script lang="ts">
   import {page} from '$app/stores';
-  import {hubAnimationPlayed} from './onboarding/prototypeStore';
+  import {fade} from 'svelte/transition';
+  import {hubAnimationPlayed, showCompanySpotlight} from './onboarding/prototypeStore';
+
+  let spotlightBubbleVisible = false;
+  $: if ($showCompanySpotlight) {
+    setTimeout(() => (spotlightBubbleVisible = true), 500);
+  } else {
+    spotlightBubbleVisible = false;
+  }
   import CatalystApp from 'Catalyst/components/CatalystApp/CatalystApp.svelte';
   import {NavBrand} from 'Catalyst/components/NavBrand';
   import {NavCollapseButton} from 'Catalyst/components/NavCollapseButton';
@@ -15,6 +23,7 @@
   import '../app.css';
 
   let isPrimaryNavCollapsed = false;
+  let companyMenuOpen = false;
 
   $: pathname = $page.url.pathname;
 
@@ -31,10 +40,11 @@
   // PROTOTYPE ONLY — nav hidden during the intake flow (first group); reappears at Launchpad
   const intakePaths = [
     '/onboarding/new-customer/welcome',
-    '/onboarding/new-customer/2',
-    '/onboarding/new-customer/3',
-    '/onboarding/new-customer/4',
-    '/onboarding/new-customer/5',
+    '/onboarding/new-customer/get-started',
+    '/onboarding/new-customer/company-details',
+    '/onboarding/new-customer/team-contacts',
+    '/onboarding/new-customer/documents',
+    '/onboarding/new-customer/offering',
   ];
   $: isHub = pathname === '/onboarding/new-customer/hub';
   $: isIntake = intakePaths.some((p) => pathname.startsWith(p));
@@ -63,6 +73,15 @@
     if (!hubNavAnimationDone) hubNavVisible = false;
   }
 </script>
+
+{#if $showCompanySpotlight}
+  <div
+    transition:fade={{ duration: 400 }}
+    class="fixed inset-0 z-40 bg-black/50"
+    on:click={() => showCompanySpotlight.set(false)}
+    role="presentation"
+  ></div>
+{/if}
 
 <CatalystApp>
   <div class="flex h-screen overflow-hidden bg-gray-50">
@@ -93,15 +112,84 @@
               selected={isActive('/onboarding')}
               style="darker"
             />
+            {#if $hubAnimationPlayed}
+              <SidebarItem
+                collapse={isPrimaryNavCollapsed}
+                href="#"
+                icon="home"
+                label="Home"
+                selected={false}
+                style="darker"
+              />
+              <SidebarItem
+                collapse={isPrimaryNavCollapsed}
+                href="#"
+                icon="handshake"
+                label="Deals"
+                selected={false}
+                style="darker"
+              />
+              <SidebarItem
+                collapse={isPrimaryNavCollapsed}
+                href="#"
+                icon="crowdsource"
+                label="Contacts"
+                selected={false}
+                style="darker"
+              />
+              <SidebarItem
+                collapse={isPrimaryNavCollapsed}
+                href="#"
+                icon="matter"
+                label="Engage"
+                selected={false}
+                style="darker"
+              />
+            {/if}
           </SidebarGroup>
         </Sidebar>
 
-        <NavCompanySelector
-          slot="footer"
-          collapse={isPrimaryNavCollapsed}
-          {selectedContext}
-          type="button"
-        />
+        <svelte:fragment slot="footer">
+          <div class="relative {$showCompanySpotlight ? 'z-50' : ''}">
+            <NavCompanySelector
+              collapse={isPrimaryNavCollapsed}
+              {selectedContext}
+              type="button"
+              on:click={() => {
+                if ($showCompanySpotlight) showCompanySpotlight.set(false);
+                companyMenuOpen = !companyMenuOpen;
+              }}
+            />
+            {#if companyMenuOpen && !isPrimaryNavCollapsed}
+              <div class="absolute bottom-full left-0 mb-1 w-56 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+                <a
+                  href="/onboarding/company-profile"
+                  on:click={() => (companyMenuOpen = false)}
+                  class="flex items-center gap-2.5 px-4 py-3 text-sm text-gray-700 hover:bg-gray-50"
+                >
+                  <span class="material-symbols-outlined text-base text-gray-400">domain</span>
+                  Company profile
+                </a>
+              </div>
+            {/if}
+
+            {#if spotlightBubbleVisible && !isPrimaryNavCollapsed}
+              <!-- Callout bubble -->
+              <div transition:fade={{ duration: 250 }} class="absolute bottom-full left-0 mb-3 w-60 rounded-xl bg-gray-900 px-4 py-3 text-white shadow-xl">
+                <p class="text-xs font-semibold">Company setup complete</p>
+                <p class="mt-1 text-xs leading-relaxed text-gray-300">Update your company information here anytime — it applies to all your deals.</p>
+                <div class="mt-2.5 flex justify-end">
+                  <button
+                    on:click={() => showCompanySpotlight.set(false)}
+                    class="text-xs font-medium text-indigo-400 hover:text-indigo-300"
+                  >Got it</button>
+                </div>
+                <!-- Arrow pointing down -->
+                <div class="absolute -bottom-1.5 left-6 h-3 w-3 rotate-45 bg-gray-900"></div>
+              </div>
+            {/if}
+          </div>
+        </svelte:fragment>
       </NavPrimaryLevel>
     </nav>
     </div>

@@ -97,10 +97,10 @@
       <div class="flex items-center gap-3">
         <div>
           <h1 class="text-xl font-semibold text-gray-900">Upload company documents</h1>
-          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Company setup · Step 3 of 3</p>
+          <p class="mt-0.5 text-xs text-gray-500">Acme Corp · Company setup · Step 4 of 4</p>
         </div>
         <div class="ml-auto flex items-center gap-1.5">
-          {#each [1, 2, 3] as step}
+          {#each [1, 2, 3, 4] as step}
             <div class="h-1.5 w-8 rounded-full bg-indigo-600"></div>
           {/each}
         </div>
@@ -202,7 +202,7 @@
       </div>
 
       <div class="mt-6 flex justify-between">
-        <a href="/onboarding/new-customer/3">
+        <a href="/onboarding/new-customer/team-contacts">
           <Button semantic="neutral" label="← Back" />
         </a>
         <a href="/onboarding/new-customer/hub">

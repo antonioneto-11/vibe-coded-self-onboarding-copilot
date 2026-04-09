@@ -1,6 +1,6 @@
 <script lang="ts">
   import {page} from '$app/stores';
-  import {annotationsVisible} from './prototypeStore';
+  import {annotationsVisible, showCompanySpotlight} from './prototypeStore';
 
   let screenPickerOpen = false;
 
@@ -12,22 +12,23 @@
       label: 'New Customer Intake',
       screens: [
         {num: 1,  label: 'Welcome',                               path: '/onboarding/new-customer/welcome'},
-        {num: 2,  label: 'Seed Inputs + AI Kickoff',              path: '/onboarding/new-customer/2'},
-        {num: 3,  label: 'Team Contacts',                         path: '/onboarding/new-customer/3'},
-        {num: 4,  label: 'Document Uploads + Extraction',         path: '/onboarding/new-customer/4'},
-        {num: 5,  label: 'Offering Structure',                    path: '/onboarding/new-customer/5'},
+        {num: 2,  label: 'Seed Inputs + AI Kickoff',              path: '/onboarding/new-customer/get-started'},
+        {num: 3,  label: 'Company Details',                       path: '/onboarding/new-customer/company-details'},
+        {num: 4,  label: 'Document Uploads + Extraction',         path: '/onboarding/new-customer/documents'},
+        {num: 5,  label: 'Offering Structure',                    path: '/onboarding/new-customer/offering'},
         {num: 6,  label: 'Onboarding Hub',                        path: '/onboarding/new-customer/hub'},
       ],
     },
     {
       label: 'Post-Intake',
       screens: [
-        {num: 7,  label: 'Onboarding Launchpad',                  path: '/onboarding/new-customer/7'},
-        {num: 8,  label: 'Treasury / Stripe Connect',             path: '/onboarding/new-customer/8'},
-        {num: 9,  label: 'Due Diligence + BD Review',             path: '/onboarding/new-customer/9'},
-        {num: 10, label: 'Simplified BIP Form',                   path: '/onboarding/new-customer/10'},
-        {num: 11, label: 'Form C Builder with AI Draft',          path: '/onboarding/new-customer/11'},
-        {num: 12, label: 'Pre-launch QA / Test-live Mode',        path: '/onboarding/new-customer/12'},
+        {num: 7,  label: 'Onboarding Launchpad',                  path: '/onboarding/new-customer/launchpad'},
+        {num: 8,  label: 'Treasury / Stripe Connect',             path: '/onboarding/new-customer/payment'},
+        {num: 9,  label: 'Due Diligence + BD Review',             path: '/onboarding/new-customer/due-diligence'},
+        {num: 10, label: 'Simplified BIP Form',                   path: '/onboarding/new-customer/bip'},
+        {num: 11, label: 'Form C Builder with AI Draft',          path: '/onboarding/new-customer/form-c'},
+        {num: 12, label: 'Pre-launch QA / Test-live Mode',        path: '/onboarding/new-customer/pre-launch'},
+        {num: 13, label: 'Creative & Strategy',                   path: '/onboarding/new-customer/creative-strategy'},
       ],
     },
     {
@@ -66,7 +67,7 @@
 
   <!-- ── Floating proto controls (hidden on welcome screen) ── -->
   {#if !isWelcome}
-  <div class="pointer-events-none fixed bottom-6 right-6 z-40 flex flex-col items-end gap-2">
+  <div class="pointer-events-none fixed bottom-6 right-6 flex flex-col items-end gap-2 {$showCompanySpotlight ? 'z-30' : 'z-40'}">
     <!-- Annotations toggle -->
     <button
       on:click={() => ($annotationsVisible = !$annotationsVisible)}

@@ -107,7 +107,7 @@
       </div>
     </div>
 
-    <div class="p-8 space-y-8 max-w-3xl">
+    <div class="p-8 space-y-8 max-w-3xl mx-auto">
 
       <!-- Team members -->
       <section>

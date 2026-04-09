@@ -78,7 +78,7 @@
       icon: 'rocket_launch',
       steps: 3,
       locked: false,
-      path: '/onboarding/new-customer/2',
+      path: '/onboarding/new-customer/get-started',
       group: 'company',
     },
     {
@@ -87,7 +87,7 @@
       icon: 'find_in_page',
       steps: 1,
       locked: true,
-      path: '/onboarding/new-customer/9',
+      path: '/onboarding/new-customer/due-diligence',
       group: 'company',
     },
     {
@@ -96,7 +96,7 @@
       icon: 'account_balance',
       steps: 1,
       locked: true,
-      path: '/onboarding/new-customer/8',
+      path: '/onboarding/new-customer/payment',
       group: 'company',
     },
     {
@@ -105,7 +105,7 @@
       icon: 'tune',
       steps: 1,
       locked: true,
-      path: '/onboarding/new-customer/5',
+      path: '/onboarding/new-customer/offering',
       group: 'offering',
     },
     {
@@ -123,7 +123,7 @@
       icon: 'description',
       steps: 2,
       locked: true,
-      path: '/onboarding/new-customer/10',
+      path: '/onboarding/new-customer/bip',
       group: 'offering',
     },
     {
@@ -132,7 +132,7 @@
       icon: 'checklist',
       steps: 1,
       locked: true,
-      path: '/onboarding/new-customer/12',
+      path: '/onboarding/new-customer/pre-launch',
       group: 'offering',
     },
   ];

@@ -5,7 +5,6 @@
   export let screenNum: number;
   export let screenTitle: string;
   export let annotations: AnnotationEntry[];
-  export let painPoint: string;
 
   const themeLabels: Record<ThemeNumber, string> = {
     1: 'Onboarding in the Product',
@@ -73,15 +72,23 @@
             </div>
           </div>
         </div>
+
+        <!-- Pain points -->
+        {#if ann.painPoints}
+          <div class="rounded-md border border-dashed border-red-100 bg-red-50/50 px-2.5 py-2 space-y-1">
+            <p class="text-[9px] font-semibold uppercase tracking-wider text-red-400">Pain points addressed</p>
+            <p class="text-xs text-gray-600 leading-relaxed">{ann.painPoints}</p>
+          </div>
+        {/if}
+
+        <!-- Rationale -->
+        {#if ann.rationale}
+          <div class="rounded-md border border-dashed border-indigo-100 bg-indigo-50/50 px-2.5 py-2 space-y-1">
+            <p class="text-[9px] font-semibold uppercase tracking-wider text-indigo-400">Why here, why now</p>
+            <p class="text-xs text-gray-600 leading-relaxed">{ann.rationale}</p>
+          </div>
+        {/if}
       </div>
     {/each}
-
-    <!-- Pain point -->
-    {#if painPoint}
-      <div class="rounded-lg border border-dashed border-gray-200 bg-white p-3 space-y-1">
-        <p class="text-[9px] font-semibold uppercase tracking-wider text-gray-400">Pain point eliminated</p>
-        <p class="text-xs text-gray-600 leading-relaxed">{painPoint}</p>
-      </div>
-    {/if}
   </div>
 </aside>
