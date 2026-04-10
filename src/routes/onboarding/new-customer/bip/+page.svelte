@@ -579,7 +579,7 @@
                       <div class="flex gap-1">
                         {#each [{v: 'yes', l: 'Yes'}, {v: 'no', l: 'No'}] as opt}
                           <button
-                            on:click={() => { owner.isSigner = opt.v as 'yes' | 'no'; owners = [...owners]; }}
+                            on:click={() => { owner.isSigner = opt.v; owners = [...owners]; }}
                             class="flex-1 rounded-md border px-2 py-1 text-xs font-medium transition-colors
                               {owner.isSigner === opt.v
                                 ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
@@ -615,7 +615,7 @@
                 <div class="ml-4 flex flex-shrink-0 gap-1">
                   {#each [{v: 'yes', l: 'Yes'}, {v: 'no', l: 'No'}] as opt}
                     <button
-                      on:click={() => (hasNRA = opt.v as 'yes' | 'no')}
+                      on:click={() => (hasNRA = opt.v)}
                       class="rounded-md border px-3 py-1 text-xs font-medium transition-colors
                         {hasNRA === opt.v
                           ? opt.v === 'yes' ? 'border-red-300 bg-red-50 text-red-700' : 'border-green-300 bg-green-50 text-green-700'
@@ -709,7 +709,7 @@
                     <div class="flex gap-2">
                       {#each [{v: 'ssn', l: 'Social Security (SSN)'}, {v: 'itin', l: 'ITIN'}, {v: 'none', l: 'None'}] as opt}
                         <button
-                          on:click={() => { person.taxIdType = opt.v as TaxIdType; individuals = [...individuals]; }}
+                          on:click={() => { person.taxIdType = opt.v; individuals = [...individuals]; }}
                           class="rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors
                             {person.taxIdType === opt.v
                               ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
@@ -729,7 +729,7 @@
                       <div class="flex gap-1">
                         {#each [{v: 'yes', l: 'Yes'}, {v: 'no', l: 'No'}] as opt}
                           <button
-                            on:click={() => { person.usCitizen = opt.v as YesNo; individuals = [...individuals]; }}
+                            on:click={() => { person.usCitizen = opt.v; individuals = [...individuals]; }}
                             class="rounded-md border px-3 py-1 text-xs font-medium transition-colors
                               {person.usCitizen === opt.v
                                 ? 'border-indigo-300 bg-indigo-50 text-indigo-700'
@@ -784,7 +784,7 @@
                       <div class="flex flex-shrink-0 gap-1">
                         {#each [{v: 'yes', l: 'Yes'}, {v: 'no', l: 'No'}] as opt}
                           <button
-                            on:click={() => { person.cannabis = opt.v as YesNo; individuals = [...individuals]; }}
+                            on:click={() => { person.cannabis = opt.v; individuals = [...individuals]; }}
                             class="rounded-md border px-3 py-1 text-xs font-medium transition-colors
                               {person.cannabis === opt.v
                                 ? opt.v === 'yes' ? 'border-red-300 bg-red-50 text-red-700' : 'border-green-300 bg-green-50 text-green-700'
@@ -800,7 +800,7 @@
                       <div class="flex flex-shrink-0 gap-1">
                         {#each [{v: 'yes', l: 'Yes'}, {v: 'no', l: 'No'}] as opt}
                           <button
-                            on:click={() => { person.pep = opt.v as YesNo; individuals = [...individuals]; }}
+                            on:click={() => { person.pep = opt.v; individuals = [...individuals]; }}
                             class="rounded-md border px-3 py-1 text-xs font-medium transition-colors
                               {person.pep === opt.v
                                 ? opt.v === 'yes' ? 'border-red-300 bg-red-50 text-red-700' : 'border-green-300 bg-green-50 text-green-700'
