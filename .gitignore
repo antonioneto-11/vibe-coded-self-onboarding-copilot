@@ -6,3 +6,9 @@ node_modules/
 !.env.example
 vite.config.ts.timestamp-*
 next-best-action/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
