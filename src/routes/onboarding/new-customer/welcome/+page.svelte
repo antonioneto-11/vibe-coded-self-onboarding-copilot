@@ -175,7 +175,7 @@
           : 'opacity-0 translate-y-3'}"
       >
         <h1 class="text-4xl font-bold tracking-tight text-gray-900">
-          Welcome to DealMaker, Acme Corp.
+          Welcome to DealMaker, Acme Corp.!
         </h1>
       </div>
 
