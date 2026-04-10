@@ -51,6 +51,12 @@
         {num: 17, label: 'AI-drafted Follow-up Email',            path: '/onboarding/im/17'},
       ],
     },
+    {
+      label: 'New Prototypes',
+      screens: [
+        {num: 0, label: 'Copilot Portal',                         path: '/copilot'},
+      ],
+    },
   ];
 
   function navigate(path: string) {
